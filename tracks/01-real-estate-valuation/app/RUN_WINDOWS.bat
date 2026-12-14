@@ -51,8 +51,8 @@ echo [OK] Dependencies installed.
 
 rem --- 4) Train the model only if it is missing ---
 if not exist "artifacts\model.pkl" (
-  echo [..] Training model with Optuna (one time, a few minutes)...
-  "%VPY%" -m backend.train --trials 60
+  echo [..] Training ensemble model (one time, a few minutes)...
+  "%VPY%" -m backend.train
   if errorlevel 1 (
     echo [ERROR] Model training failed.
     pause
