@@ -3,53 +3,100 @@
  "dropped": 150,
  "train_n": 680,
  "holdout_n": 170,
- "model": "LightGBM (Optuna TPE, 5-fold CV in train)",
- "MedAPE_pct": 23.7,
- "within_15_pct": 34.7,
- "within_25_pct": 54.1,
+ "model": "Ensemble LightGBM+HistGB+ExtraTrees, rich features, in-fold target encoding, conformal intervals",
+ "ensemble_weights": {
+  "lgb": 0.5,
+  "hgb": 0.4,
+  "et": 0.1
+ },
+ "cv_MedAPE_pct": 20.2,
+ "MedAPE_pct": 15.4,
+ "within_10_pct": 34.7,
+ "within_15_pct": 49.4,
+ "within_25_pct": 68.8,
  "log_resid_q80": 0.461,
+ "log_resid_q90": 0.605,
+ "conformal80_holdout_coverage_pct": 88.2,
+ "conformal90_holdout_coverage_pct": 96.5,
+ "unseen_compound_MedAPE_pct": 29.2,
+ "before_MedAPE_pct": 23.7,
  "by_city": {
   "Ain Sokhna": {
    "n": 16,
-   "MedAPE_pct": 19.4
+   "MedAPE_pct": 11.9
   },
   "Alexandria": {
    "n": 34,
-   "MedAPE_pct": 28.0
+   "MedAPE_pct": 17.6
   },
   "Cairo": {
    "n": 13,
-   "MedAPE_pct": 40.2
+   "MedAPE_pct": 21.9
   },
   "Madinaty": {
    "n": 8,
-   "MedAPE_pct": 14.4
+   "MedAPE_pct": 9.7
   },
   "Mostakbal City": {
    "n": 9,
-   "MedAPE_pct": 23.9
+   "MedAPE_pct": 19.9
   },
   "New Cairo": {
    "n": 24,
-   "MedAPE_pct": 40.1
+   "MedAPE_pct": 11.0
   },
   "New Capital": {
    "n": 15,
-   "MedAPE_pct": 18.6
+   "MedAPE_pct": 32.7
   },
   "North Coast": {
    "n": 21,
-   "MedAPE_pct": 24.1
+   "MedAPE_pct": 16.8
   },
   "Red Sea": {
    "n": 8,
-   "MedAPE_pct": 11.3
+   "MedAPE_pct": 3.9
   },
   "Sheikh Zayed": {
    "n": 15,
-   "MedAPE_pct": 13.6
+   "MedAPE_pct": 6.6
   }
  },
- "baseline_ridge_MedAPE_pct": 23.8,
- "note": "Holdout = real asking listings; asking != sale price. Not transaction accuracy."
+ "by_type": {
+  "Apartment": {
+   "n": 92,
+   "MedAPE_pct": 11.4
+  },
+  "Chalet": {
+   "n": 26,
+   "MedAPE_pct": 13.1
+  },
+  "Townhouse": {
+   "n": 8,
+   "MedAPE_pct": 9.7
+  },
+  "Villa": {
+   "n": 24,
+   "MedAPE_pct": 24.3
+  }
+ },
+ "by_finish": {
+  "Fully Finished": {
+   "n": 66,
+   "MedAPE_pct": 11.4
+  },
+  "Semi-Finished": {
+   "n": 13,
+   "MedAPE_pct": 14.4
+  },
+  "Super Lux": {
+   "n": 12,
+   "MedAPE_pct": 20.8
+  },
+  "Unknown": {
+   "n": 73,
+   "MedAPE_pct": 16.7
+  }
+ },
+ "note": "Holdout = real asking listings; asking != sale price. 99% within +-1% is not achievable on asking data; see ACCURACY_99_PLAN_AR.md."
 }
