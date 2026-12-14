@@ -1,0 +1,669 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "day": 0,
+   "date": "2026-12-07",
+   "source": "Youm7 (example)",
+   "medium": "news",
+   "text": "وزير المالية: الدين العام في مسار نزولي ونستهدف خفضه تدريجيًا",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [],
+   "evidence_neg": [],
+   "topic": "debt",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 2,
+   "day": 0,
+   "date": "2026-12-07",
+   "source": "Facebook comment (example)",
+   "medium": "social",
+   "text": "الضرايب غالية قوي ومش قادرين ندفع كده",
+   "sentiment": "negative",
+   "score": -4,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "غالي",
+    "غالية",
+    "مش قادر",
+    "مش قادرين"
+   ],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 3,
+   "day": 0,
+   "date": "2026-12-07",
+   "source": "X post (example)",
+   "medium": "social",
+   "text": "منظومة الفاتورة الإلكترونية شغالة كويس وشكرًا على التطوير",
+   "sentiment": "positive",
+   "score": 2,
+   "evidence_pos": [
+    "كويس",
+    "شكرًا"
+   ],
+   "evidence_neg": [],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 4,
+   "day": 0,
+   "date": "2026-12-07",
+   "source": "YouTube comment (example)",
+   "medium": "social",
+   "text": "الجمارك أفرجت عن البضاعة بسرعة، تحسن واضح",
+   "sentiment": "positive",
+   "score": 2,
+   "evidence_pos": [
+    "تحسن",
+    "واضح"
+   ],
+   "evidence_neg": [],
+   "topic": "customs",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 5,
+   "day": 1,
+   "date": "2026-12-08",
+   "source": "Al-Ahram (example)",
+   "medium": "news",
+   "text": "مصلحة الضرائب تعلن مد مهلة تقديم الإقرارات",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [],
+   "evidence_neg": [],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 6,
+   "day": 1,
+   "date": "2026-12-08",
+   "source": "Facebook comment (example)",
+   "medium": "social",
+   "text": "ليه السيستم بيقع كل مرة؟ دي مشكلة كبيرة وعايزين حل",
+   "sentiment": "negative",
+   "score": -2,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "مشكلة",
+    "بيقع"
+   ],
+   "topic": "services",
+   "complaint": true,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 7,
+   "day": 1,
+   "date": "2026-12-08",
+   "source": "TikTok transcript (example)",
+   "medium": "video",
+   "text": "بيقولوا الضريبة هتبقى 30% على كل حاجة، ربنا يستر",
+   "sentiment": "negative",
+   "score": -1,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "ربنا يستر"
+   ],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 8,
+   "day": 1,
+   "date": "2026-12-08",
+   "source": "X post (example)",
+   "medium": "social",
+   "text": "الدعم وصل لمستحقيه وده كويس جدًا",
+   "sentiment": "positive",
+   "score": 1,
+   "evidence_pos": [
+    "كويس"
+   ],
+   "evidence_neg": [],
+   "topic": "subsidies",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 9,
+   "day": 2,
+   "date": "2026-12-09",
+   "source": "Cairo24 (example)",
+   "medium": "news",
+   "text": "الجمارك: تسهيلات جديدة للمستوردين وتقليل زمن الإفراج",
+   "sentiment": "negative",
+   "score": -1,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "مش تسهيلات"
+   ],
+   "topic": "customs",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 10,
+   "day": 2,
+   "date": "2026-12-09",
+   "source": "Facebook comment (example)",
+   "medium": "social",
+   "text": "الأسعار ولعت والمرتب مش مكفي، زهقنا",
+   "sentiment": "negative",
+   "score": -3,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "زهقنا",
+    "ولعت",
+    "مش مكفي"
+   ],
+   "topic": "wages",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 11,
+   "day": 2,
+   "date": "2026-12-09",
+   "source": "YouTube comment (example)",
+   "medium": "social",
+   "text": "تصريح الوزير عن الأجور كان واضح ومطمئن",
+   "sentiment": "positive",
+   "score": 2,
+   "evidence_pos": [
+    "مطمئن",
+    "واضح"
+   ],
+   "evidence_neg": [],
+   "topic": "minister",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 12,
+   "day": 2,
+   "date": "2026-12-09",
+   "source": "Instagram comment (example)",
+   "medium": "social",
+   "text": "عندي شكوى: التطبيق بيهنج ومش عارف أقدم الإقرار",
+   "sentiment": "negative",
+   "score": -2,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "بيهنج",
+    "شكوى"
+   ],
+   "topic": "taxes",
+   "complaint": true,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 13,
+   "day": 3,
+   "date": "2026-12-10",
+   "source": "Youm7 (example)",
+   "medium": "news",
+   "text": "وزير المالية يتابع ملف الدين ويؤكد الالتزام بالسداد",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [],
+   "evidence_neg": [],
+   "topic": "debt",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 14,
+   "day": 3,
+   "date": "2026-12-10",
+   "source": "X post (example)",
+   "medium": "social",
+   "text": "الضريبة 30% جاية في الطريق يا جماعة، استعدوا",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [],
+   "evidence_neg": [],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 15,
+   "day": 3,
+   "date": "2026-12-10",
+   "source": "Facebook comment (example)",
+   "medium": "social",
+   "text": "سمعت إن الضريبة هتبقى 30%، الكلام ده صح؟",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [],
+   "evidence_neg": [],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 16,
+   "day": 3,
+   "date": "2026-12-10",
+   "source": "TikTok transcript (example)",
+   "medium": "video",
+   "text": "الضريبة الجديدة 30% هتخرب بيوتنا، ظلم كبير",
+   "sentiment": "negative",
+   "score": -2,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "ظلم",
+    "هتخرب"
+   ],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 17,
+   "day": 3,
+   "date": "2026-12-10",
+   "source": "Facebook comment (example)",
+   "medium": "social",
+   "text": "مش وحش شغل الجمارك المرة دي، الإفراج كان سريع",
+   "sentiment": "positive",
+   "score": 2,
+   "evidence_pos": [
+    "سريع",
+    "مش وحش"
+   ],
+   "evidence_neg": [],
+   "topic": "customs",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 18,
+   "day": 4,
+   "date": "2026-12-11",
+   "source": "Al-Masry Al-Youm (example)",
+   "medium": "news",
+   "text": "المالية: لا زيادة في ضريبة القيمة المضافة، النسبة ثابتة 14%",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [],
+   "evidence_neg": [],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 19,
+   "day": 4,
+   "date": "2026-12-11",
+   "source": "X post (example)",
+   "medium": "social",
+   "text": "يعني الضريبة 30% كانت إشاعة؟ الحمد لله",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [
+    "الحمد لله"
+   ],
+   "evidence_neg": [
+    "إشاعة"
+   ],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 20,
+   "day": 4,
+   "date": "2026-12-11",
+   "source": "Facebook comment (example)",
+   "medium": "social",
+   "text": "شكرًا على التوضيح، كده الصورة وضحت وكويس إنكم رديتوا",
+   "sentiment": "positive",
+   "score": 3,
+   "evidence_pos": [
+    "كويس",
+    "شكرًا",
+    "وضحت"
+   ],
+   "evidence_neg": [],
+   "topic": "other",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 21,
+   "day": 4,
+   "date": "2026-12-11",
+   "source": "YouTube comment (example)",
+   "medium": "social",
+   "text": "لسه عندي مشكلة في الفاتورة الإلكترونية، محتاج دعم فني",
+   "sentiment": "negative",
+   "score": -1,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "مشكلة"
+   ],
+   "topic": "taxes",
+   "complaint": true,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 22,
+   "day": 5,
+   "date": "2026-12-12",
+   "source": "Cairo24 (example)",
+   "medium": "news",
+   "text": "حزمة حماية اجتماعية جديدة وزيادة الدعم للأسر الأولى بالرعاية",
+   "sentiment": "positive",
+   "score": 1,
+   "evidence_pos": [
+    "حماية"
+   ],
+   "evidence_neg": [],
+   "topic": "subsidies",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 23,
+   "day": 5,
+   "date": "2026-12-12",
+   "source": "Facebook comment (example)",
+   "medium": "social",
+   "text": "الدعم زاد وده خبر ممتاز، ربنا يبارك",
+   "sentiment": "positive",
+   "score": 2,
+   "evidence_pos": [
+    "ممتاز",
+    "ربنا يبارك"
+   ],
+   "evidence_neg": [],
+   "topic": "subsidies",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 24,
+   "day": 5,
+   "date": "2026-12-12",
+   "source": "X post (example)",
+   "medium": "social",
+   "text": "الأجور لسه قليلة والأسعار غالية، محتاجين زيادة حقيقية",
+   "sentiment": "negative",
+   "score": -3,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "غالي",
+    "غالية",
+    "قليلة"
+   ],
+   "topic": "wages",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 25,
+   "day": 5,
+   "date": "2026-12-12",
+   "source": "Instagram comment (example)",
+   "medium": "social",
+   "text": "اقتراح: اعملوا فيديوهات شرح بسيطة للضرايب",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [],
+   "evidence_neg": [],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": true,
+   "synthetic": true
+  },
+  {
+   "id": 26,
+   "day": 6,
+   "date": "2026-12-13",
+   "source": "Youm7 (example)",
+   "medium": "news",
+   "text": "وزير المالية: إيرادات الضرائب ارتفعت والتحول الرقمي مستمر",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [],
+   "evidence_neg": [],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 27,
+   "day": 6,
+   "date": "2026-12-13",
+   "source": "Facebook comment (example)",
+   "medium": "social",
+   "text": "الخدمة اتحسنت وبقت أسرع، برافو",
+   "sentiment": "positive",
+   "score": 4,
+   "evidence_pos": [
+    "تحسن",
+    "اتحسنت",
+    "برافو",
+    "أسرع"
+   ],
+   "evidence_neg": [],
+   "topic": "services",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true
+  },
+  {
+   "id": 28,
+   "day": 6,
+   "date": "2026-12-13",
+   "source": "X post (example)",
+   "medium": "social",
+   "text": "الدين بيزيد وده مقلق جدًا، عايزين شفافية أكتر",
+   "sentiment": "negative",
+   "score": -1,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "مقلق"
+   ],
+   "topic": "debt",
+   "complaint": false,
+   "suggestion": true,
+   "synthetic": true
+  }
+ ],
+ "rumor_flags": [
+  {
+   "id": 7,
+   "day": 1,
+   "date": "2026-12-08",
+   "source": "TikTok transcript (example)",
+   "medium": "video",
+   "text": "بيقولوا الضريبة هتبقى 30% على كل حاجة، ربنا يستر",
+   "sentiment": "negative",
+   "score": -1,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "ربنا يستر"
+   ],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true,
+   "claim": 30,
+   "official": {
+    "id": "OFF-1",
+    "date": "2026-12-11",
+    "source": "MoF statement (example)",
+    "topic": "taxes",
+    "text": "ضريبة القيمة المضافة ثابتة عند 14% ولا زيادة مقررة",
+    "numbers": [
+     14
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "day": 3,
+   "date": "2026-12-10",
+   "source": "X post (example)",
+   "medium": "social",
+   "text": "الضريبة 30% جاية في الطريق يا جماعة، استعدوا",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [],
+   "evidence_neg": [],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true,
+   "claim": 30,
+   "official": {
+    "id": "OFF-1",
+    "date": "2026-12-11",
+    "source": "MoF statement (example)",
+    "topic": "taxes",
+    "text": "ضريبة القيمة المضافة ثابتة عند 14% ولا زيادة مقررة",
+    "numbers": [
+     14
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "day": 3,
+   "date": "2026-12-10",
+   "source": "Facebook comment (example)",
+   "medium": "social",
+   "text": "سمعت إن الضريبة هتبقى 30%، الكلام ده صح؟",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [],
+   "evidence_neg": [],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true,
+   "claim": 30,
+   "official": {
+    "id": "OFF-1",
+    "date": "2026-12-11",
+    "source": "MoF statement (example)",
+    "topic": "taxes",
+    "text": "ضريبة القيمة المضافة ثابتة عند 14% ولا زيادة مقررة",
+    "numbers": [
+     14
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "day": 3,
+   "date": "2026-12-10",
+   "source": "TikTok transcript (example)",
+   "medium": "video",
+   "text": "الضريبة الجديدة 30% هتخرب بيوتنا، ظلم كبير",
+   "sentiment": "negative",
+   "score": -2,
+   "evidence_pos": [],
+   "evidence_neg": [
+    "ظلم",
+    "هتخرب"
+   ],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true,
+   "claim": 30,
+   "official": {
+    "id": "OFF-1",
+    "date": "2026-12-11",
+    "source": "MoF statement (example)",
+    "topic": "taxes",
+    "text": "ضريبة القيمة المضافة ثابتة عند 14% ولا زيادة مقررة",
+    "numbers": [
+     14
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "day": 4,
+   "date": "2026-12-11",
+   "source": "X post (example)",
+   "medium": "social",
+   "text": "يعني الضريبة 30% كانت إشاعة؟ الحمد لله",
+   "sentiment": "neutral",
+   "score": 0,
+   "evidence_pos": [
+    "الحمد لله"
+   ],
+   "evidence_neg": [
+    "إشاعة"
+   ],
+   "topic": "taxes",
+   "complaint": false,
+   "suggestion": false,
+   "synthetic": true,
+   "claim": 30,
+   "official": {
+    "id": "OFF-1",
+    "date": "2026-12-11",
+    "source": "MoF statement (example)",
+    "topic": "taxes",
+    "text": "ضريبة القيمة المضافة ثابتة عند 14% ولا زيادة مقررة",
+    "numbers": [
+     14
+    ]
+   }
+  }
+ ],
+ "spikes": [
+  {
+   "topic": "taxes",
+   "day": 3,
+   "count": 3,
+   "baseline": 1.67,
+   "z": 2.83
+  }
+ ]
+}
