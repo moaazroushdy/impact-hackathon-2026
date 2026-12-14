@@ -34,10 +34,9 @@ def _load_state():
         bundle = pickle.load(fh)
     STATE.update(rows=rows, dropped=dropped, **bundle)
     # fair value for every real listing (portfolio optimizer input)
-    X = feature_frame(rows)
-    for c, cats in bundle["categories"].items():
-        X[c] = X[c].cat.set_categories(cats)
-    fair = bundle["model"].predict(X)
+    from .train import predict_ensemble, _prep
+    X = _prep(rows, bundle["te_maps"], bundle["categories"])
+    fair, _ = predict_ensemble(bundle["models"], bundle["weights"], X)
     for r, f in zip(rows, fair):
         r["fair_ppm"] = float(math.exp(f))
 
@@ -62,6 +61,16 @@ class PredictIn(BaseModel):
     bath: float = Field(default=2, ge=0, le=20)
     finish: str = "Fully Finished"
     completion: str = "Ready"
+    district: str = "Other"
+    compound: str = "Other"
+    developer: str = "Other"
+    furnished: str = "Unknown"
+    seller: str = "Unknown"
+    installment_years: float = Field(default=0, ge=0, le=20)
+    down_payment_pct: float | None = Field(default=None, ge=0, le=100)
+    delivery: str = ""
+    lat: float | None = None
+    lon: float | None = None
 
 
 class ForecastIn(BaseModel):
@@ -95,16 +104,16 @@ class OptimizeIn(BaseModel):
 
 
 def _predict_ppm(subject):
-    X = feature_frame([subject])
-    for c, cats in STATE["categories"].items():
-        X[c] = X[c].cat.set_categories(cats)
-    return float(math.exp(STATE["model"].predict(X)[0])), X
+    from .train import predict_ensemble, _prep
+    X = _prep([subject], STATE["te_maps"], STATE["categories"])
+    log_ppm, _ = predict_ensemble(STATE["models"], STATE["weights"], X)
+    return float(math.exp(log_ppm[0])), X
 
 
 def _shap_top(X, n=6):
     try:
         import shap
-        values = shap.TreeExplainer(STATE["model"]).shap_values(X)[0]
+        values = shap.TreeExplainer(STATE["models"]["lgb"]).shap_values(X)[0]
         pairs = sorted(zip(X.columns, values), key=lambda p: -abs(p[1]))[:n]
         return [dict(feature=f, shap_log=round(float(v), 3),
                      direction="raises" if v > 0 else "lowers") for f, v in pairs]
@@ -127,13 +136,21 @@ def meta():
         types=sorted({r["ptype"] for r in rows}),
         finishes=sorted({r["finish"] for r in rows}),
         completions=sorted({r["completion"] for r in rows}),
+        districts=sorted({r["district_g"] for r in rows}),
+        compounds=sorted({r["compound_g"] for r in rows}),
+        developers=sorted({r["developer_g"] for r in rows}),
         metrics=STATE["metrics"], best_params=STATE["best_params"])
 
 
 @app.post("/predict")
 def predict(body: PredictIn):
     subject = subject_row(body.city, body.ptype, body.area, body.bed,
-                          body.bath, body.finish, body.completion)
+                          body.bath, body.finish, body.completion,
+                          district_g=body.district, compound_g=body.compound,
+                          developer_g=body.developer, furnished=body.furnished,
+                          seller=body.seller, years=body.installment_years,
+                          down=body.down_payment_pct, delivery=body.delivery,
+                          lat=body.lat, lon=body.lon)
     model_ppm, X = _predict_ppm(subject)
     tier, pool = comp_pool(STATE["rows"], body.city, body.ptype)
     comps, solver = optimal_comparables(pool, body.area, body.bed, body.ptype)
@@ -152,7 +169,7 @@ def predict(body: PredictIn):
         interval_80_egp=[round(lo * body.area), round(hi * body.area)],
         confidence_grade=grade, evidence_tier=tier, pool_n=len(pool),
         blend=dict(model_ppm=round(model_ppm), comparables_median_ppm=round(comp_ppm),
-                   weights="50% LightGBM (Optuna-tuned) + 50% OR-Tools comparables"),
+                   weights="50% ensemble (LightGBM+HistGB+ExtraTrees) + 50% OR-Tools comparables"),
         comparables_solver=solver,
         comparables=[public_comp(c) for c in comps],
         shap_top_factors=_shap_top(X),
@@ -267,6 +284,17 @@ INDEX_SHELL = """<!DOCTYPE html>
 <div><label>حمّام</label><input id="bath" type="number" value="2" min="0" max="20"></div></div>
 <label>التشطيب</label><select id="finish"></select>
 <label>حالة الإتمام</label><select id="completion"></select>
+<label>الحي</label><select id="district"></select>
+<label>الكمبوند</label><select id="compound"></select>
+<label>المطوّر</label><select id="developer"></select>
+<div class="row">
+<div><label>سنوات التقسيط</label><input id="years" type="number" value="0" min="0" max="20"></div>
+<div><label>المقدم %</label><input id="down" type="number" placeholder="10" min="0" max="100"></div>
+<div><label>التسليم (YYYY-MM)</label><input id="delivery" type="text" placeholder="2028-06"></div></div>
+<div class="row">
+<div><label>مفروش؟</label><select id="furnished"><option>Unknown</option><option>Yes</option><option>No</option></select></div>
+<div><label>البائع</label><select id="seller"><option>Unknown</option><option>Developer</option><option>Resale</option><option>Agent</option></select></div>
+<div><label>خط العرض/الطول</label><input id="latlon" type="text" placeholder="30.03,31.47"></div></div>
 <button id="predictBtn">احسب القيمة والدليل</button><div class="err" id="err"></div>
 <h2 style="margin-top:28px">🎯 محفظة مثلى بالميزانية</h2>
 <label>الميزانية النقدية (ج.م)</label>
