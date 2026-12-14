@@ -1,0 +1,13 @@
+test_customs_declines (prototype.test_assistant.TestMizan.test_customs_declines) ... ok
+test_deadlines_states (prototype.test_assistant.TestMizan.test_deadlines_states) ... ok
+test_dispute_countdown_17 (prototype.test_assistant.TestMizan.test_dispute_countdown_17) ... ok
+test_eligibility_bands (prototype.test_assistant.TestMizan.test_eligibility_bands) ... ok
+test_english_cap_cited (prototype.test_assistant.TestMizan.test_english_cap_cited) ... ok
+test_every_answer_cited (prototype.test_assistant.TestMizan.test_every_answer_cited) ... ok
+test_expired_law5_warns (prototype.test_assistant.TestMizan.test_expired_law5_warns) ... ok
+test_pii_rejected (prototype.test_assistant.TestMizan.test_pii_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK

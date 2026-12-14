@@ -1,77 +1,153 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قيمة QIMA — RE-01</title>
+<title>قيمة QIMA — كل رقم له دليل</title>
 <style>
-:root{--k:1;--bg:#0b1220;--fg:#eef3ff;--mut:#9fb0d0;--acc:#ffd166;--acc2:#2dd4bf;--bad:#ff6b6b;--card:#14203a}
-body.light{--bg:#f6f5f0;--fg:#17233c;--mut:#5a6a8a;--card:#fff;--acc:#b8860b;--acc2:#0f766e}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--fg);overflow:hidden}
-.slide{position:absolute;inset:0;padding:6vh 8vw;display:none;flex-direction:column;justify-content:center}
-.slide.on{display:flex}h1{font-size:clamp(2rem,6vw,4.2rem);line-height:1.25;margin:.2em 0}
-h2{font-size:clamp(1.6rem,4.4vw,3rem);line-height:1.35;margin:.2em 0}.big{font-size:clamp(3rem,10vw,7rem);color:var(--acc);font-weight:800}
-p,li{font-size:clamp(1.05rem,2.2vw,1.5rem);color:var(--mut);line-height:1.7}.acc{color:var(--acc)}.teal{color:var(--acc2)}.bad{color:var(--bad)}
-.cards{display:flex;gap:1rem;flex-wrap:wrap}.card{background:var(--card);border:1px solid #3455;border-radius:16px;padding:1.1rem 1.3rem;flex:1;min-width:210px}
-.card b{font-size:1.35rem;color:var(--fg)}#bar{position:fixed;bottom:0;right:0;height:5px;background:var(--acc);transition:width .3s;z-index:9}
-#hud{position:fixed;bottom:12px;left:16px;color:var(--mut);font-size:.85rem;z-index:9}
-#notes{position:fixed;bottom:0;left:0;right:0;background:#000d;color:#ffe9a8;padding:1rem 2rem;font-size:1.1rem;line-height:1.8;display:none;z-index:10;max-height:38vh;overflow:auto}
-#grid{position:fixed;inset:0;background:var(--bg);z-index:11;display:none;padding:4vh 6vw;overflow:auto}
-#grid div{padding:.6rem;border-bottom:1px solid #3455;cursor:pointer;font-size:1.1rem}
-input,select{font-size:1.1rem;padding:.5rem;border-radius:8px}button{font-size:1.1rem;padding:.6rem 1.4rem;border-radius:10px;background:var(--acc);border:0;cursor:pointer;font-weight:700}
-table{border-collapse:collapse}td,th{border:1px solid #3455;padding:.45rem .8rem;font-size:1.05rem}
-@media(max-width:640px){.slide{padding:4vh 6vw}}
+:root{--k:0;--gold:#c9a227;--gold2:#e8c766;--red:#e5484d;--green:#2fbf71;--cyan:#38bdf8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;
+background:color-mix(in srgb,#0b0b10 calc(100% - var(--k)*100%),#f6f5f0 calc(var(--k)*100%));
+color:color-mix(in srgb,#f5f1e8 calc(100% - var(--k)*100%),#17171f calc(var(--k)*100%));overflow:hidden}
+#bar{position:fixed;top:0;right:0;height:5px;background:var(--gold);z-index:9;transition:width .4s}
+header{position:fixed;top:10px;inset-inline:14px;display:flex;justify-content:space-between;z-index:8;font-size:14px;opacity:.92}
+button{background:transparent;color:inherit;border:1px solid var(--gold);border-radius:20px;padding:5px 13px;cursor:pointer;font:inherit}
+button.on{background:var(--gold);color:#111;font-weight:700}
+main{height:100vh;display:flex;align-items:center;justify-content:center;padding:64px 5vw 84px}
+.slide{display:none;max-width:1060px;width:100%;animation:up .45s}@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.slide.act{display:block}h1{font-size:clamp(30px,5.2vw,58px);line-height:1.25;margin:.2em 0}
+h1 em{color:var(--gold2);font-style:normal}.sub{font-size:clamp(17px,2.3vw,24px);opacity:.88;line-height:1.7}
+.big{font-size:clamp(52px,10vw,118px);font-weight:900;color:var(--gold2);line-height:1.05}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.card{border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:16px;padding:18px;cursor:pointer;
+background:color-mix(in srgb,#ffffff calc(4% + var(--k)*60%),transparent)}
+.card:hover{transform:translateY(-3px)}.card b{font-size:26px;color:var(--gold2);display:block}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.bars{direction:ltr;text-align:left;margin-top:14px}.brow{display:grid;grid-template-columns:130px 1fr 150px;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.track{height:20px;background:#8883;border-radius:6px;position:relative}.fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--red);opacity:.75}
+.fill.cash{background:var(--green);opacity:.95}
+input[type=range]{width:220px;accent-color:var(--gold)}label{font-size:16px}
+#notes{position:fixed;bottom:52px;inset-inline:5vw;background:#000d;color:#ffe9a8;border:1px solid var(--gold);
+border-radius:14px;padding:14px 18px;display:none;z-index:9;font-size:17px;line-height:1.7}
+footer{position:fixed;bottom:10px;inset-inline:14px;display:flex;justify-content:space-between;align-items:center;z-index:8;font-size:14px}
+#modal,#overview{position:fixed;inset:0;background:#000c;display:none;z-index:20;align-items:center;justify-content:center;padding:20px}
+.box{background:#17171f;color:#f5f1e8;border:1px solid var(--gold);border-radius:18px;max-width:760px;width:100%;padding:26px;max-height:88vh;overflow:auto}
+#overview .box{max-width:960px}.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.ov div{border:1px solid #555;border-radius:10px;padding:10px;cursor:pointer;font-size:14px}
+canvas.fx{position:fixed;inset:0;z-index:15;pointer-events:none}
+.kbd{border:1px solid #888;border-radius:5px;padding:0 6px;font-size:12px}
+@media(max-width:480px){main{padding:58px 16px 96px}.brow{grid-template-columns:86px 1fr 104px;font-size:12px}header .hide{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div id="deck"></div><div id="bar"></div><div id="hud">← → تنقّل · N ملاحظات · D ثيم · G نظرة عامة · F ملء الشاشة</div>
-<div id="notes"></div><div id="grid"></div>
+<div id="bar"></div>
+<header><div><b>قيمة QIMA</b> <span class="hide">· كل رقم له دليل</span></div>
+<div class="row" style="margin:0"><button data-persona="judge" class="on">لجنة تحكيم</button><button data-persona="official">مسؤول حكومي</button><button data-persona="engineer">مهندس</button>
+<button id="theme">☀/☾ D</button></div></header>
+<main id="stage"></main>
+<div id="notes"></div>
+<footer><div><button id="prev">→ السابق</button> <button id="play">▶ تشغيل</button> <button id="next">التالي ←</button>
+<span class="hide"> <span class="kbd">N</span> سكربت <span class="kbd">G</span> نظرة عامة <span class="kbd">L</span> ليزر <span class="kbd">A</span> حبر <span class="kbd">F</span> ملء شاشة</span></div>
+<div id="count"></div></footer>
+<div id="modal"><div class="box" id="modalBox"></div></div>
+<div id="overview"><div class="box"><h2>الرحلة — العناوين وحدها تحكي القصة</h2><div class="ov" id="ovGrid"></div></div></div>
+<canvas class="fx" id="fx"></canvas>
 <script>
+const $=s=>document.querySelector(s);
 const S=[
-{h:"شقة واحدة… وقيمتين رسميتين فرقهم ٤٠٪. مين الصح؟",b:`<p>نفس الوحدة، نفس الشارع، لجنتين مختلفتين. <span class="bad">ولا واحدة معاها دليل</span> يقدر يصمد قدام طعن.</p>`,
- n:"قول كده: تخيّل شقة ١٥٠ متر في التجمع. لجنة قدّرتها بـ٥ مليون، ولجنة تانية بـ٧ مليون. المواطن طعن… والدولة خسرت وقت وفلوس وثقة. [سكتة ثانيتين] المشكلة مش في الموظف، المشكلة إن مفيش نظام يدّيله رقم بدليله."},
-{h:"النهاردة هتشوف ٣ حاجات: رقم بدليله، وسعر تقسيط بيتحوّل لقيمة حقيقية، وخريطة أسعار حية.",b:`<p>الرحلة: المشكلة ← الحل ← الديمو ← الدقة ← الطلب. <span class="acc">القصة الأول، المصطلحات بعدين. قاطعني في أي وقت.</span></p>`,
- n:"قول كده: في خمس دقايق هوريك إزاي الجهة الحكومية تاخد قيمة سوقية وإيجارية في ثواني، ومعاها المقارنات والعوامل ودرجة الثقة."},
-{h:"سعر الإعلان بيكدب مرتين: تقسيط اسمي، وخليط تشطيب وإعادة بيع.",b:`<div class="big">100 ← 57.5</div><p>سعر قائمة بالتقسيط ٨ سنين قيمته الحالية <b class="acc">٥٧.٥٪ بس</b> من الرقم الاسمي (خصم ١٨٪). أي نموذج يتدرّب على الرقم الاسمي <span class="bad">بيبالغ في التقييم منهجيًا</span>.</p>`,
- n:"قول كده: دي أهم نقطة. المطوّر بيبيع بالتقسيط، السعر الاسمي منتفخ. لو درّبت نموذجك عليه زي ما هو، هتقيّم غلط كل مرة. إحنا بنحوّل كل سعر لقيمته النقدية الحالية قبل أي حاجة."},
-{h:"قيمة QIMA: كل رقم له دليل — حزمة تدقيق مع كل تقدير.",b:`<div class="cards"><div class="card"><b>القيمة + النطاق</b><p>سوقي وإيجاري، فاصل ثقة ٨٠٪، درجة A–D</p></div><div class="card"><b>المقارنات والعوامل</b><p>٨ مقارنات معدّلة، مصدر وتاريخ، عوامل بالعربي</p></div><div class="card"><b>خريطة المناطق المتجانسة</b><p>متوسط ج.م/م² حسب الاستخدام، تحديث شهري</p></div></div><p>سكني · تجاري · إداري · صناعي · فندقي · أراضٍ — واجهة عربية، API، تطبيق ميداني أوفلاين.</p>`,
- n:"قول كده: اسم النظام قيمة. مش بيدّيك رقم ويمشي، بيدّيك ملف: الرقم، والمقارنات اللي وراه، والعوامل، ودرجة الثقة، ونسخة النموذج والبيانات. ده اللي يصمد قدام لجنة أو محكمة، ومتوافق مع إرشادات معايير التقييم المصرية قرار ١٩١ لسنة ٢٠٢٦."},
-{h:"المحرك: نموذج هيدوني + مقارنات + عدم يقين صادق، مش صندوق أسود.",b:`<svg viewBox="0 0 900 190" width="100%"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#ffd166"/></marker></defs>
-<g font-size="21" fill="currentColor" text-anchor="middle">
-<rect x="10" y="60" width="170" height="70" rx="14" fill="#2dd4bf33"/><text x="95" y="102">بيانات عامة</text>
-<rect x="235" y="60" width="190" height="70" rx="14" fill="#ffd16633"/><text x="330" y="102">تطبيع نقدي PV</text>
-<rect x="480" y="60" width="190" height="70" rx="14" fill="#2dd4bf33"/><text x="575" y="102">LightGBM + مقارنات</text>
-<rect x="720" y="60" width="170" height="70" rx="14" fill="#ffd16633"/><text x="805" y="102">حزمة التدقيق</text>
-<path d="M185 95 H228" stroke="#ffd166" stroke-width="3" marker-end="url(#a)"/><path d="M430 95 H473" stroke="#ffd166" stroke-width="3" marker-end="url(#a)"/><path d="M675 95 H713" stroke="#ffd166" stroke-width="3" marker-end="url(#a)"/></g></svg>
-<p>SHAP للعوامل · MAPIE لفواصل الثقة · PostGIS للمناطق · تحقق مكاني صارم ضد التسريب.</p>`,
- n:"قول كده: البيانات من بوابات عقارية باحترام الشروط، وخرائط مفتوحة، وإحصاء رسمي، ومزادات مدن جديدة كنقطة حقيقة. النموذج مفتوح المصدر مجرّب في تقييم ضريبي حقيقي بره مصر، وإحنا بنبني طبقة مصر والعربي والتدقيق."},
-{h:"جرّب بنفسك: غيّر المدخلات وشوف الرقم والدليل بيتحركوا إزاي.",b:`<p>المساحة م² <input id="area" type="number" value="150" min="30"> المنطقة
-<select id="zone"><option value="51478">التجمع</option><option value="27194">مدينة نصر</option><option value="32432">٦ أكتوبر</option><option value="21141">المنصورة</option></select>
-<button onclick="demo()">قيّم</button></p><p id="out" class="acc" style="font-size:1.6rem"></p>
-<p>أرقام توضيحية من النموذج الأولي العامل (بيانات اصطناعية موسومة): ١٥٠م² تجمع = ٧٬٧٢١٬٦٦٨ ج.م، ثقة B، إيجار ٣٠٬٨٨٧ ج.م/شهر.</p>`,
- n:"[ديمو] قول كده: ده النموذج الأولي شغال فعلًا، بيانات اصطناعية موسومة بوضوح للعرض. غيّر المنطقة قدامهم وخليهم يشوفوا الرقم والإيجار ودرجة الثقة."},
-{h:"لما المقارنات تقلّ، بنوسّع النطاق ونقول كده — مش بنزوّر الدقة.",b:`<div class="cards"><div class="card"><b>نفس المنطقة</b><p>ثقة عالية A/B</p></div><div class="card"><b>← نفس المدينة</b><p>تنبيه توسيع + خفض ثقة</p></div><div class="card"><b>← مناطق متجانسة قريبة</b><p>درجة D = زيارة ميدانية</p></div></div>`,
- n:"قول كده: قرية صغيرة أو مصنع نادر؟ النظام بيوسّع البحث خطوة خطوة، وبيعلن ده، ودرجة الثقة بتنزل، وعند D بيطلب زيارة ميدانية بالتطبيق الأوفلاين. الصدق ده هو اللي بيبني ثقة الجهة."},
-{h:"الدقة هي اللي هتتحكّموا بيها — فإحنا بنقيسها وبننشرها لكل منطقة.",b:`<table><tr><th>المقياس</th><th>النموذج الأولي (اصطناعي)</th><th>هدف MVP</th></tr>
-<tr><td>MedAPE</td><td>٨.٥٪</td><td>≤١٠٪ سكني القاهرة الكبرى</td></tr>
-<tr><td>داخل ±١٥٪</td><td>٧٦.٣٪</td><td>≥٧٠٪ على بيانات حقيقية</td></tr>
-<tr><td>تغطية فاصل ٨٠٪</td><td>—</td><td>≈٨٠٪ فعليًا</td></tr></table>
-<p>تحقق مكاني + مزادات/بيوع معلومة القيمة + مقاييس IAAO (COD/PRD).</p>`,
- n:"قول كده: الرقم اللي شايفه من بيانات اصطناعية، مش ادعاء دقة حقيقية. في المرحلة التانية بنقيس على بيوع معلومة ومزادات، وبننشر النتيجة لكل منطقة واستخدام، الحلو والوحش."},
-{h:"القيمة = نتيجة مضمونة الدليل، في ثواني، من غير ما تغيّر شغلك.",b:`<div class="cards"><div class="card"><b>النتيجة ↑</b><p>عدالة ضريبية ونزاعات أقل</p></div><div class="card"><b>الاحتمالية ↑</b><p>حزمة تدقيق + دقة منشورة</p></div><div class="card"><b>الوقت ↓</b><p>أيام لجان ← ثواني استرشادي</p></div><div class="card"><b>الجهد ↓</b><p>API وتطبيق ميداني، الإنسان يقرر</p></div></div>`,
- n:"قول كده: معادلة القيمة ببساطة: نتيجة أكبر، وثقة أعلى بالدليل، ووقت وجهد أقل. والقرار النهائي يفضل للموظف، النظام بيدّيه سلاح مش بيستبدله."},
-{h:"٤ أسابيع في المرحلة التانية: بيانات، نموذج، واجهة عربية، فيديو وتقرير.",b:`<p>أسبوعان بيانات وتطبيع ← أسبوع نموذج ودقة ← أسبوع واجهة وخريطة وAPI. نموذج ترخيص حكومي + اشتراك تحديث شهري = استدامة.</p>`,
- n:"قول كده: الخطة واقعية لأن النموذج الأولي شغال النهاردة والمكونات مفتوحة ومجرّبة. المخاطر معروفة: سعر إعلان مش سعر بيع، وبيانات ريفية قليلة، وكل واحدة ليها علاج معلن."},
-{h:"الشقة اللي بدأنا بيها؟ دلوقتي ليها رقم واحد… وملف دليل كامل.",b:`<div class="big">كل رقم له دليل.</div><p>طلبنا: اختارونا للمرحلة التانية، وخلّونا نبني قيمة لمصر. اسألوني أصعب سؤال.</p>`,
- n:"قول كده: نرجع للشقة الأولى. بدل قيمتين متضاربتين، قيمة واحدة بنطاق وثقة ومقارنات ومصدر وتاريخ. كل رقم له دليل. شكرًا، واسألوني أصعب سؤال عندكم. [سكتة]"}
-];
-let i=0;const deck=document.getElementById('deck'),notes=document.getElementById('notes'),grid=document.getElementById('grid');
-deck.innerHTML=S.map((s,j)=>`<section class="slide" id="s${j}"><h2>${s.h}</h2>${s.b}</section>`).join('');
-grid.innerHTML='<h2>النظرة العامة — العناوين تحكي القصة</h2>'+S.map((s,j)=>`<div onclick="go(${j});grid.style.display='none'">${j+1}. ${s.h}</div>`).join('');
-function go(j){i=Math.max(0,Math.min(S.length-1,j));document.querySelectorAll('.slide').forEach((e,k)=>e.classList.toggle('on',k===i));
-notes.textContent='🎤 '+S[i].n;document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';}
-function demo(){const a=+document.getElementById('area').value,z=+document.getElementById('zone').value;
-document.getElementById('out').textContent=`القيمة الاسترشادية: ${(a*z).toLocaleString('ar-EG')} ج.م · إيجار شهري ≈ ${Math.round(a*z*.048/12).toLocaleString('ar-EG')} ج.م · ثقة B (توضيحي)`;}
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' ')go(i+1);if(e.key==='ArrowRight')go(i-1);
-if(e.key==='n'||e.key==='N')notes.style.display=notes.style.display==='block'?'none':'block';
-if(e.key==='d'||e.key==='D')document.body.classList.toggle('light');
-if(e.key==='g'||e.key==='G')grid.style.display=grid.style.display==='block'?'none':'block';
-if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();});
-document.addEventListener('click',e=>{if(!['BUTTON','INPUT','SELECT'].includes(e.target.tagName))go(i+1)});
-go(0);demo();
+{t:"نفس الشقة… قيمتان رسميتان فرقُهما ٤٠٪",h:`<div class="sub">١٥٠ م² في القاهرة الجديدة. لجنة قالت رقمًا، ولجنة قالت رقمًا آخر.</div><h1>مين الصح؟<br><em>ولا واحد يقدر يثبت.</em></h1><div class="sub">[صمت ثانيتين] المشكلة مش الرقم… المشكلة إن الرقم مالوش دليل.</div>`,
+n:"قول كده: «نفس الشقة، قيمتين رسميتين فرقهم أربعين في المية. مين الصح؟» [pause ثانيتين] «ولا واحد يقدر يثبت — لأن الرقم مالوش دليل. إحنا قيمة QIMA، وهنخلي كل رقم له دليل.» (٠:٠٠–٠:٤٥)",p:{judge:"الأثر: نزاع وعدالة ضريبية.",official:"ده موقفك قدام لجنة الطعن.",engineer:"غياب audit trail هو البج الحقيقي."}},
+{t:"الأسعار المعلنة بتكذب مرتين — والتقسيط هو الكذبة الكبيرة",h:`<h1>سعر القائمة <em>مش</em> القيمة</h1><div class="big">٥٧٫٥٪</div><div class="sub">القيمة الحالية لخطة ٨ سنوات، مقدم ١٠٪، خصم ١٨٪ — من السعر الاسمي. من يدرّب نموذجًا على أسعار المطورين الاسمية يبالغ منهجيًا في تقييم ما تحت الإنشاء.</div>`,
+n:"«تخيّل سعر مكتوب عليه مليون، بس هتدفعه على تمن سنين. قيمته النهاردة؟ سبعة وخمسين ونص في المية بس.» تشبيه: مرتب سنة كاملة مقدمًا مش زي مرتب كل شهر. (٠:٤٥–١:٣٠)",p:{judge:"ابتكار قابل للقياس، مش شعار.",official:"قيمتك الحالية هي اللي تتحاسب عليها.",engineer:"PV annuity قبل التدريب، لا بعده."}},
+{t:"في بيانات حقيقية: القاهرة الجديدة ٨٣٬٣٣٣ قائمة ← ٥٤٬٨٣٩ نقديًا",h:`<h1>الفرق مش نظري — <em>مقاس</em></h1><div class="bars" id="bars"></div><div class="sub">وسيط عينة حقيقية ٨٥٠ إعلانًا صالحًا (CC-BY-4.0). أحمر=قائمة، أخضر=نقدي مكافئ بعد تحويل التقسيط.</div>`,
+n:"«دي مش أرقام من عندنا: ألف إعلان حقيقي من PropertyFinder وNawy وغيرهم، تمنمية وخمسين صالح بعد تنظيف موثق.» امشِ على الأعمدة مدينة مدينة. (١:٣٠–٢:٣٠)",p:{judge:"بيانات حقيقية بمصدر وترخيص.",official:"خريطة أسعار شهرية بدل جداول قديمة.",engineer:"dedupe + outlier trim موثقان في DATA_CARD."}},
+{t:"قبل ما أكمل: تتوقع خطأ النموذج كام؟",h:`<h1>خمّن… <em>وبعدين نحكم</em></h1><div class="row"><button class="vote">٥٪</button><button class="vote">١٥٪</button><button class="vote">٢٥٪</button><button class="vote">٤٠٪</button></div><div class="sub" id="voteOut">صوّت الأول — الإجابة في الشريحة الجاية. [تفاعل]</div>`,
+n:"«قبل ما أوريك النتيجة، خمّن: خطأ نموذج بسيط على بيانات حقيقية متلخبطة كام؟» [اسأل القاعة] سيب التوتر يشتغل. (٢:٣٠–٣:٠٠)",p:{judge:"تنبؤ قبل كشف = انتباه.",official:"شارك برقمك.",engineer:"baseline قبل أي GBM."}},
+{t:"الصدق أولًا: MedAPE ‏٢٣٫٨٪ اليوم — والهدف ≤١٠٪",h:`<h1>مش هنخترع دقة <em>ما قسناهاش</em></h1><div class="grid">
+<div class="card" data-m="holdout"><b>٢٣٫٨٪</b>MedAPE على ١٧٠ إعلانًا حقيقيًا محتجَزًا</div>
+<div class="card" data-m="apt"><b>٢٠٫٥٪</b>شقق فقط (٥٠١ إعلان)</div>
+<div class="card" data-m="target"><b>≤١٠٪</b>هدف المرحلة الثانية: LightGBM + جغرافيا + بيانات أوسع</div></div>
+<div class="sub">أسعار عرض لا بيع فعلي — بنقولها قبل ما تسأل. اضغط أي بطاقة للتفاصيل.</div>`,
+n:"«الإجابة: أربعة وعشرين في المية تقريبًا بنموذج ridge بسيط. فرقنا عن غيرنا إننا بننشر الرقم اللي هتحكموا بيه علينا، وخطة نزوله لعشرة في المية.» (٣:٠٠–٤:٠٠)",p:{judge:"مصداقية = نقاط تقنية وجدوى.",official:"فترة ثقة صادقة تحمي قرارك.",engineer:"spatial CV + IAAO COD/PRD في الخطة."}},
+{t:"الحل: قيمة في ثوانٍ + حزمة تدقيق لكل رقم",h:`<h1>رقم… <em>ومعه دليله</em></h1><div class="grid">
+<div class="card" data-m="audit"><b>حزمة تدقيق</b>قيمة + فترة ٨٠٪ + درجة A–D</div>
+<div class="card" data-m="comps"><b>٨ مقارنات حقيقية</b>بالمصدر والتاريخ، قائمة←نقدي</div>
+<div class="card" data-m="factors"><b>عوامل بالعربية</b>SHAP مترجمة لهيكل الرقابة المالية 191/2026</div>
+<div class="card" data-m="map"><b>خريطة مناطق متجانسة</b>بسلوك السعر، تُحدّث شهريًا</div></div>`,
+n:"تشبيه: «زي حكم محكمة مسبَّب، مش رقم على ورقة.» مثال حي: شقة ١٥٠م² تجمع = ٦٬٨١٥٬٥٥٠ ج.م، درجة A. (٤:٠٠–٥:٣٠)",p:{judge:"ابتكار: defensibility لا accuracy فقط.",official:"تدافع بيها قدام لجنة ومحكمة.",engineer:"model+data version على كل تقدير."}},
+{t:"جرّب بنفسك: غيّر خطة التقسيط وشوف القيمة الحقيقية",h:`<h1>الفوضى تحت <em>إيدك</em></h1>
+<div class="row"><label>سنوات التقسيط <input type="range" id="yrs" min="1" max="15" value="8"> <b id="yrsV">8</b></label>
+<label>المقدم٪ <input type="range" id="down" min="0" max="50" value="10"> <b id="downV">10</b></label>
+<label>خصم٪ <input type="range" id="rate" min="5" max="30" value="18"> <b id="rateV">18</b></label></div>
+<div class="big" id="pvOut">٥٧٫٥٪</div><div class="sub" id="pvSub">من كل ١٠٠ ج.م قائمة… القيمة الحالية ٥٧٫٥ ج.م</div>`,
+n:"[ديمو] حرّك السلايدرز: «كل ما السنين تزيد، الرقم الاسمي يكبر والقيمة الحقيقية تصغر. دي اللعبة اللي بنكشفها حسابيًا.» (٥:٣٠–٦:٣٠)",p:{judge:"S.T.A.R. moment تفاعلي.",official:"جرّب خطة أي مطور.",engineer:"annuity PV، معدل خصم قابل للمعايرة بـ CBE."}},
+{t:"لما البيانات قليلة بنقول كده — درجة D وعلم زيارة",h:`<h1>لا رقم <em>زائف الدقة</em> أبدًا</h1><div class="sub">وحدة في المنصورة (خارج العينة): النظام يوسّع البحث مدينة←نوع←مصر كلها، يخفض الثقة إلى <b style="color:var(--red)">D</b>، ويرفع علم زيارة ميدانية. التوسيع معلن، مش مخفي.</div>
+<div class="grid"><div class="card" data-m="widen"><b>توسيع معلن</b>كل خطوة ظاهرة للمستخدم</div><div class="card" data-m="field"><b>تطبيق ميداني</b>يعمل دون اتصال، يزامن لاحقًا</div></div>`,
+n:"«أخطر نموذج هو اللي واثق وهو غلطان. إحنا بنعلن جهلنا بدرجة D.» دي لحظة الثقة. (٦:٣٠–٧:٣٠)",p:{judge:"honest uncertainty = ابتكار حكومي.",official:"تعرف إمتى تنزل معاينة.",engineer:"conformal + widening penalty."}},
+{t:"مبني على أفضل مفتوح المصدر — بتراخيص معلنة",h:`<h1>مش بنعيد اختراع العجلة، <em>ولا بنسرقها</em></h1><div class="grid">
+<div class="card" data-m="oss"><b>LightGBM 19,077★</b>MIT · SHAP 25,926★ · FastAPI 105,380★</div>
+<div class="card" data-m="agpl"><b>OpenAVMKit / Cook County</b>مرجع نمط فقط — بوابة ترخيص AGPL صريحة</div>
+<div class="card" data-m="geo"><b>OSMnx + PostGIS + H3</b>خصائص جغرافية ومناطق سعر</div></div>
+<div class="sub">نجوم وتراخيص موثقة من GitHub API بتاريخ 2026-12-14 — GITHUB_RESEARCH.md</div>`,
+n:"«كل مكوّن بترخيصه ونجومه موثق. والـ AGPL بنتعامل معاه ببوابة قرار، مش نسخ صامت.» (٧:٣٠–٨:٣٠)",p:{judge:"licence literacy.",official:"لا مفاجآت قانونية.",engineer:"permissive core قابل للتسليم الحكومي."}},
+{t:"الأثر: خطأ صغير في المتر × ٤٢ مليون وحدة = مليارات",h:`<h1>العدالة الضريبية <em>حساب</em>، مش شعار</h1><div class="grid">
+<div class="card" data-m="capmas"><b>٢١٢ ألف وحدة</b>منفذة 2024/25 بـ٢٤٥٫٣ مليار ج.م (CAPMAS)</div>
+<div class="card" data-m="anchors"><b>٨٣٬٣٣٣ ج.م/م²</b>وسيط مصر جديد، Tarteel ديسمبر 2026 (٨٦٨ مشروعًا)</div>
+<div class="card" data-m="law"><b>قانون 88/2025</b>رقم قومي للعقار — QIMA طبقة القيمة فوقه</div></div>`,
+n:"«مخزون اتنين وأربعين مليون وحدة. انحراف منهجي صغير في المتر يبقى مليارات وعدالة أو ظلم.» (٨:٣٠–٩:٣٠)",p:{judge:"أثر ٣٠٪ بأرقام رسمية.",official:"قاعدة أعدل ونزاعات أقل.",engineer:"تكامل Property ID مستقبلًا."}},
+{t:"٤ أسابيع MVP — وطلب واحد واضح",h:`<h1>ادّونا جهة تجريبية <em>ومحافظة واحدة</em></h1><div class="sub">أسبوع بيانات ← أسبوع نموذج ← أسبوع منتج عربي/API/خريطة ← أسبوع إثبات على مزادات NUCA وقيم معلومة. ميزانية المرحلة ≈٤٤٥–٤٩٥ ألف ج.م (افتراضات معلنة). المخاطر: عرض≠بيع، ToS، بيانات ريفية رقيقة — كلها بخطة تخفيف في SUBMISSION.md.</div>`,
+n:"معادلة القيمة: نتيجة كبيرة، احتمال نجاح مدعوم ببروتوتايب شغال، أول فوز في ٤ أسابيع، مجهود أقل على الجهة (API لا تغيير إجراءات). (٩:٣٠–١٠:٣٠)",p:{judge:"جدوى + استدامة ترخيص سنوي.",official:"تجربة محدودة المخاطر.",engineer:"نطاق مقصوص بلا زحف."}},
+{t:"كل رقم له دليل",h:`<div class="big">كل رقم<br>له دليل.</div><div class="sub">نرجع للشقة الأولى: دلوقتي عندها قيمة، وفترة ثقة، ومقارنات، ومصدر، وتاريخ. شكرًا — واسألوني أصعب سؤال.</div>`,
+n:"إغلاق الحلقة: «الشقة اللي بدأنا بيها… دلوقتي رقمها له دليل.» [pause] «شكرًا، واسألوني أصعب سؤال.» وبعدين اسكت. (١٠:٣٠–١١:٠٠ + أسئلة)",p:{judge:"طلب + خط أخير قابل للتكرار.",official:"قرارك محمي بالدليل.",engineer:"audit pack لكل estimate."}}];
+const M={holdout:"<h2>الاحتجاز الحقيقي</h2><p>680 تدريب / 170 اختبار، بذرة ثابتة. MedAPE 23.8%، داخل ±15%: ‏32.4%، داخل ±25%: ‏51.2%. عبر 5 بذور: 24.2–27.5%. أسعار عرض، لا معاملات.</p>",
+apt:"<h2>شقق فقط</h2><p>501 شقة: MedAPE 20.5%، داخل ±15%: ‏44.6%. التجانس يرفع الدقة — لذلك نماذج منفصلة لكل عائلة استخدام في المرحلة الثانية.</p>",
+target:"<h2>طريق ≤10%</h2><p>LightGBM + خصائص OSM (مترو/مدرسة/مستشفى) + عمر/دور/تشطيب أدق + بيانات أوسع + مراسي مزادات NUCA. هدف معلن، لا وعد مقاس بعد.</p>",
+audit:"<h2>حزمة التدقيق</h2><p>قيمة + فترة 80% معايرة conformal + درجة A–D + عوامل عربية + 8 مقارنات + إصدار نموذج/بيانات + تجاوز بشري بسبب موثق.</p>",
+comps:"<h2>مقارنات حقيقية</h2><p>مثال: Hyde Park قائمة 89,045 ج.م/م² على 10 سنوات ← نقدي 43,575. المصدر والتاريخ على كل مقارنة.</p>",
+factors:"<h2>عوامل بالعربية</h2><p>SHAP لكل وحدة، مترجمة ومُهيكلة وفق إرشادات معايير التقييم المصرية (قرار 191/2026 كما ورد بالمسار).</p>",
+map:"<h2>مناطق متجانسة</h2><p>تجميع بسلوك السعر لا الحدود الإدارية فقط؛ وسيط ج.م/م² حسب الاستخدام، تحديث شهري، تصدير لاستبدال الجداول القديمة.</p>",
+widen:"<h2>بروتوكول التوسيع</h2><p>نفس المدينة+النوع ← نفس المدينة ← مصر كلها، مع خفض درجة الثقة وتوسيع الفترة في كل خطوة — معلن في الواجهة.</p>",
+field:"<h2>تطبيق ميداني</h2><p>PWA يعمل دون اتصال: صور وخصائص ونطاق استرشادي من نموذج منطقة مخزّن، ثم مزامنة لحزمة تدقيق كاملة.</p>",
+oss:"<h2>نواة permissive</h2><p>LightGBM MIT، SHAP MIT، MAPIE BSD-3، FastAPI MIT، MLflow Apache-2.0 — قابلة للتسليم الحكومي دون copyleft.</p>",
+agpl:"<h2>بوابة AGPL</h2><p>OpenAVMKit (101★) وCook County (73★) مرجع نمط/حوكمة فقط حتى قرار ترخيص صريح: فتح كودنا أو ترخيص تجاري أو إعادة تنفيذ الأنماط.</p>",
+geo:"<h2>جغرافيا</h2><p>OSMnx لمسافات المترو/المدارس/المستشفيات (OSM ODbL)، PostGIS للمناطق، H3 لخلايا خريطة السعر، MapLibre للواجهة.</p>",
+capmas:"<h2>CAPMAS</h2><p>212 ألف وحدة منفذة 2024/25 باستثمارات 245.3 مليار ج.م؛ مخزون ~42 مليون وحدة، 3.018 مليون إيجار قديم. تحقق من المصدر الأولي قبل الاستخدام الرسمي.</p>",
+anchors:"<h2>مراسي ديسمبر 2026</h2><p>Tarteel: وسيط 83,377 (868 مشروعًا)، مقدم وسيط 10%، تقسيط 8 سنوات. Touch It: 10,935 وحدة. Ahlan: حسب النوع. كلها في market_anchors_2026-12.csv.</p>",
+law:"<h2>قانون 88/2025</h2><p>رقم قومي موحد للعقار وقاعدة بيانات مركزية بقيادة CAPMAS، مع قانون حماية البيانات 151/2020. QIMA طبقة قيمة استرشادية فوق الهوية، لا بديل عنها.</p>"};
+const PM=[["Alexandria",54464,47544],["New Cairo",83333,54839],["North Coast",98708,82315],["Sheikh Zayed",91525,68182],["New Capital",56803,47213],["6th of October",62650,54912],["Cairo",73800,63818],["Madinaty",64178,62587]];
+let i=0,persona="judge",playing=null;
+function render(){const s=S[i];$("#stage").innerHTML=`<section class="slide act"><div class="sub" style="color:var(--gold2)">${i+1}/${S.length} · ${s.t}</div>${s.h}<div class="sub" style="margin-top:14px">🎯 ${s.p[persona]}</div></section>`;
+$("#count").textContent=(i+1)+" / "+S.length;$("#bar").style.width=((i+1)/S.length*100)+"%";
+$("#notes").innerHTML="<b>قول كده:</b> "+s.n;
+document.querySelectorAll("[data-m]").forEach(c=>c.onclick=()=>{ $("#modalBox").innerHTML=M[c.dataset.m]+'<p><button onclick="document.querySelector(\'#modal\').style.display=\'none\'">إغلاق</button></p>';$("#modal").style.display="flex";});
+document.querySelectorAll(".vote").forEach(b=>b.onclick=()=>{$("#voteOut").textContent="سجّلنا تخمينك: "+b.textContent+" — الإجابة في الشريحة الجاية.";});
+const bars=$("#bars");if(bars){const mx=100000;bars.innerHTML=PM.map(([c,l,cash])=>`<div class="brow"><span>${c}</span><span class="track"><span class="fill" style="width:${l/mx*100}%"></span><span class="fill cash" style="width:${cash/mx*100}%"></span></span><span>${l.toLocaleString()} → ${cash.toLocaleString()}</span></div>`).join("");}
+const pv=()=>{const y=+$("#yrs").value,d=+$("#down").value,r=+$("#rate").value;
+$("#yrsV").textContent=y;$("#downV").textContent=d;$("#rateV").textContent=r;
+const n=y*12,m=r/1200,f=d/100+((1-d/100)/n)*(1-Math.pow(1+m,-n))/m;
+$("#pvOut").textContent=(f*100).toFixed(1)+"%";$("#pvSub").textContent=`من كل 100 ج.م قائمة على ${y} سنوات بمقدم ${d}% وخصم ${r}%… القيمة الحالية ${(f*100).toFixed(1)} ج.م`;};
+["yrs","down","rate"].forEach(id=>{const e=document.getElementById(id);if(e)e.oninput=pv;});if($("#yrs"))pv();}
+function go(d){i=Math.min(S.length-1,Math.max(0,i+d));render();}
+$("#next").onclick=()=>go(1);$("#prev").onclick=()=>go(-1);
+$("#play").onclick=e=>{if(playing){clearInterval(playing);playing=null;e.target.textContent="▶ تشغيل";}
+else{playing=setInterval(()=>{if(i<S.length-1)go(1);else $("#play").click();},9000);e.target.textContent="⏸ إيقاف";}};
+document.querySelectorAll("[data-persona]").forEach(b=>b.onclick=()=>{persona=b.dataset.persona;
+document.querySelectorAll("[data-persona]").forEach(x=>x.classList.toggle("on",x===b));render();});
+let k=0;function theme(){k=k?0:1;document.documentElement.style.setProperty("--k",k);}
+$("#theme").onclick=theme;
+$("#ovGrid").innerHTML=S.map((s,j)=>`<div data-j="${j}"><b>${j+1}.</b> ${s.t}</div>`).join("");
+document.querySelectorAll("#ovGrid div").forEach(d=>d.onclick=()=>{i=+d.dataset.j;$("#overview").style.display="none";render();});
+$("#modal").onclick=e=>{if(e.target.id==="modal")e.target.style.display="none";};
+let laser=false,ink=false;const cv=$("#fx"),ctx=cv.getContext("2d");
+function size(){cv.width=innerWidth;cv.height=innerHeight;}size();addEventListener("resize",size);
+let last=null;addEventListener("pointermove",e=>{if(!laser&&!ink)return;
+ctx.strokeStyle=laser?"#e5484d":"#e8c766";ctx.lineWidth=laser?3:4;ctx.lineCap="round";
+if(last){ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(e.clientX,e.clientY);ctx.stroke();}
+last=[e.clientX,e.clientY];if(laser)setTimeout(()=>ctx.clearRect(0,0,cv.width,cv.height),350);});
+addEventListener("pointerup",()=>last=null);
+addEventListener("keydown",e=>{const key=e.key.toLowerCase();
+if(e.key==="ArrowLeft"||e.key===" ")go(1);else if(e.key==="ArrowRight")go(-1);
+else if(key==="d")theme();else if(key==="n")$("#notes").style.display=$("#notes").style.display==="block"?"none":"block";
+else if(key==="g")$("#overview").style.display=$("#overview").style.display==="flex"?"none":"flex";
+else if(key==="f")document.documentElement.requestFullscreen();
+else if(key==="l"){laser=!laser;ink=false;}else if(key==="a"){ink=!ink;laser=false;}
+else if(key==="c")ctx.clearRect(0,0,cv.width,cv.height);
+else if(key==="p"){document.querySelector("header").style.display=document.querySelector("header").style.display==="none"?"flex":"none";}});
+render();
 </script></body></html>

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "law5-window",
+  "label_ar": "مهلة قانون 5 لسنة 2025",
+  "label_en": "Law 5/2025 window",
+  "date": "2025-08-12",
+  "law": "Law 5/2025",
+  "source_url": "https://eta.gov.eg/ar/news/thlath-ayam-fqt-wtnthy-mhlt-alastfadt-mn-altshylat-aldrybyt-almqrrt-wfqana-llqanwn-rqm-5-lsnt"
+ },
+ {
+  "id": "dispute-152",
+  "label_ar": "آخر موعد لطلبات لجان إنهاء المنازعات الجديدة",
+  "label_en": "Last day for new dispute-settlement applications",
+  "date": "2026-12-31",
+  "law": "Law 152/2026",
+  "source_url": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.152.of_.2026.pdf"
+ },
+ {
+  "id": "natural-return",
+  "label_ar": "إقرار الأشخاص الطبيعيين (سنوي)",
+  "label_en": "Natural persons annual return",
+  "date": "2027-03-31",
+  "law": "Law 206/2020 Art.31",
+  "source_url": "https://npiegypt.com/ar/articles/guides/egypt-tax-compliance-calendar"
+ },
+ {
+  "id": "juridical-return",
+  "label_ar": "إقرار الأشخاص الاعتبارية (سنة مالية تنتهي 31 ديسمبر)",
+  "label_en": "Juridical persons return (FY ending 31 Dec)",
+  "date": "2027-04-30",
+  "law": "Law 206/2020 Art.31",
+  "source_url": "https://npiegypt.com/ar/articles/guides/egypt-tax-compliance-calendar"
+ },
+ {
+  "id": "books-2028",
+  "label_ar": "التطبيق الكلي للدفاتر المنتظمة (إلغاء التقديري)",
+  "label_en": "Full regular-books application",
+  "date": "2028-01-01",
+  "law": "Law 150/2026 / ETA announcement",
+  "source_url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf"
+ }
+]

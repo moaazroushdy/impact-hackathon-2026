@@ -81,3 +81,14 @@ and shows its math.
 تتعلم من أخطائها. القرار يبقى بشريًا — البوصلة تتذكر وتقيّم وتُظهر حسابها.
 
 **الفريق.** [الأسماء والأدوار: اقتصاد كلي ومالية عامة، معالجة لغة عربية، هندسة بيانات، منتج.]
+
+---
+## Evidence update (2026-12-14, verified — paste with concept note)
+Real data already pulled: 25,136 WDI observations / 1,368 Egypt indicators
+(2000–2025), IMF WEO 282 obs (debt 86.8% GDP 2025), EIA Brent, peers
+MAR/JOR/TUN. Fiscal-gap proof: WDI cash deficit = 0 Egypt values; central-gov
+debt only 2007; revenue/expense end 2015. Backtest (expanding window, zero
+lookahead): inflation AR(1) MAE 6.12pp, growth 1.16pp (2008–2025, n=18).
+Prototype: indicator explorer + scenario what-if + accountability log,
+9 unit tests, screenshots. Details: data/DATA_CARD.md, GITHUB_RESEARCH.md,
+submission/SUBMISSION.md.

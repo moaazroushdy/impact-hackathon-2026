@@ -1,0 +1,18 @@
+source,date,area,metric,value,unit,n,url,note
+Tarteel Market Index,2026-12-01,Egypt (new projects),median price,83377,EGP/m2,868 projects,https://www.tarteelestate.com/en/price-index,developer published starting prices; median down 10%; median installment 8y
+Tarteel Market Index,2026-12-01,New Cairo,median price,78340,EGP/m2,211 projects,https://www.tarteelestate.com/en/blog/market-report-2026-12,IQR 50788-108410
+Tarteel Market Index,2026-12-01,Sheikh Zayed,median price,85000,EGP/m2,118 projects,https://www.tarteelestate.com/en/blog/market-report-2026-12,IQR 48988-117160
+Tarteel Market Index,2026-12-01,New Administrative Capital,median price,65192,EGP/m2,163 projects,https://www.tarteelestate.com/en/blog/market-report-2026-12,IQR 42355-95045
+Tarteel Market Index,2026-12-01,North Coast,median price,111601,EGP/m2,86 projects,https://www.tarteelestate.com/en/blog/market-report-2026-12,IQR 69192-145395
+Touch It Property,2026-12-13,New Cairo,median asking,88700,EGP/m2,2892 units,https://touchitproperty.com/en/blog/egypt-property-market-report-2026/,developer 91800 resale 83800; total analysed 10935
+Touch It Property,2026-12-13,New Capital,median asking,52100,EGP/m2,1017 units,https://touchitproperty.com/en/blog/egypt-property-market-report-2026/,developer 52900 resale 48700
+Touch It Property,2026-12-13,Giza West Cairo,median asking,91000,EGP/m2,1759 units,https://touchitproperty.com/en/blog/egypt-property-market-report-2026/,developer 105700 resale 78900
+Ahlan Homes,2026-12-14,New Cairo apartments,median asking,74488,EGP/m2,1734 units,https://www.ahlanhomes.com/price-index,IQR 57818-97639
+Ahlan Homes,2026-12-14,Sheikh Zayed apartments,median asking,64513,EGP/m2,433 units,https://www.ahlanhomes.com/price-index,IQR 48000-106711
+Ahlan Homes,2026-12-14,New Cairo offices,median asking,182091,EGP/m2,384 units,https://www.ahlanhomes.com/price-index,commercial/admin anchor
+Ahlan Homes,2026-12-14,New Cairo retail,median asking,263063,EGP/m2,261 units,https://www.ahlanhomes.com/price-index,commercial anchor
+NUCA via official real estate platform blog,2025 (accessed 2026-12-14),New Cairo B3 commercial/admin land,offer price,46435,EGP/m2,3656 m2,https://blogs.realestate.gov.eg/news/investment-opportunity-for-sale-in-new-cairo-for-commercial-and-administrative-use/,land transaction-anchor candidate
+Bayt Al-Watan 11th offering booklet summary,2026,New Cairo 4th district residential land,offer price,25800,EGP/m2,351 plots,https://www.bta33kar.com/news/bayt-al-watan-new-cairo-2026-practical-guide-to-the-11th-land-offering,USD payment; verify in official booklet before use
+CAPMAS Annual Housing Bulletin via TechnoTime,2026-08-17,Egypt 2024/2025,housing units executed,212000,units,,https://www.technotime.net/16038,investments EGP 245.3bn; 2023/2024 was 158900 units / EGP 152bn
+CAPMAS via FAB market insights,2025-08-12,Egypt,housing units stock,42000000,units approx,,https://www.bankfab.com/-/media/fab-uds/investment-banking/market-insights/daily-morning-news/2025/august/20250812.pdf?view=1,old-rent 3.018m units; cite CAPMAS primary in final
+Law 88/2025 summary (ADSERO),2025-07-07,Egypt,national real-estate ID + database,1,framework,,https://adsero.me/egypt-introduces-comprehensive-national-real-estate-identification-law/,CAPMAS leads Property ID; PDPL 151/2020 applies

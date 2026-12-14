@@ -1,0 +1,12 @@
+{
+ "source": "ASTD (GPL-2.0) aggregate counts only, text NOT redistributed",
+ "url": "https://github.com/mahmoudnabil/ASTD",
+ "fetched_at": "2026-12-14",
+ "lines": 10006,
+ "label_counts": {
+  "OBJ": 6691,
+  "POS": 799,
+  "NEG": 1684,
+  "NEUTRAL": 832
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "checked_at": "2026-12-14",
+ "repos": [
+  {
+   "repo": "CAMeL-Lab/camel_tools",
+   "stars": 603,
+   "forks": 103,
+   "license": "MIT",
+   "pushed_at": "2026-10-14T17:27:54Z",
+   "archived": false,
+   "description": "A suite of Arabic natural language processing tools developed by the CAMeL Lab at New York University Abu Dhabi.",
+   "url": "https://github.com/CAMeL-Lab/camel_tools"
+  },
+  {
+   "repo": "CAMeL-Lab/CAMeLBERT",
+   "stars": 60,
+   "forks": 14,
+   "license": "MIT",
+   "pushed_at": "2024-06-21T05:12:11Z",
+   "archived": false,
+   "description": "Code and models for \"The Interplay of Variant, Size, and Task Type in Arabic Pre-trained Language Models\". EACL 2021, WANLP.",
+   "url": "https://github.com/CAMeL-Lab/CAMeLBERT"
+  },
+  {
+   "repo": "UBC-NLP/marbert",
+   "stars": 121,
+   "forks": 17,
+   "license": null,
+   "pushed_at": "2021-09-02T18:02:00Z",
+   "archived": false,
+   "description": "UBC ARBERT and MARBERT Deep Bidirectional Transformers for Arabic ",
+   "url": "https://github.com/UBC-NLP/marbert"
+  },
+  {
+   "repo": "aub-mind/arabert",
+   "stars": 744,
+   "forks": 153,
+   "license": null,
+   "pushed_at": "2022-10-17T00:26:39Z",
+   "archived": false,
+   "description": "Pre-trained Transformers for Arabic Language Understanding and Generation (Arabic BERT, Arabic GPT2, Arabic ELECTRA)",
+   "url": "https://github.com/aub-mind/arabert"
+  },
+  {
+   "repo": "openai/whisper",
+   "stars": 114697,
+   "forks": 13899,
+   "license": "MIT",
+   "pushed_at": "2026-08-31T17:19:19Z",
+   "archived": false,
+   "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+   "url": "https://github.com/openai/whisper"
+  },
+  {
+   "repo": "SYSTRAN/faster-whisper",
+   "stars": 27495,
+   "forks": 2394,
+   "license": "MIT",
+   "pushed_at": "2026-11-25T18:03:50Z",
+   "archived": false,
+   "description": "Faster Whisper transcription with CTranslate2",
+   "url": "https://github.com/SYSTRAN/faster-whisper"
+  },
+  {
+   "repo": "opensearch-project/OpenSearch",
+   "stars": 14147,
+   "forks": 3032,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-13T21:38:42Z",
+   "archived": false,
+   "description": "🔎 Open source distributed and RESTful search engine.",
+   "url": "https://github.com/opensearch-project/OpenSearch"
+  },
+  {
+   "repo": "miniflux/v2",
+   "stars": 10035,
+   "forks": 996,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-13T22:32:41Z",
+   "archived": false,
+   "description": "Minimalist and opinionated feed reader",
+   "url": "https://github.com/miniflux/v2"
+  },
+  {
+   "repo": "mahmoudnabil/ASTD",
+   "stars": 44,
+   "forks": 22,
+   "license": "GPL-2.0",
+   "pushed_at": "2015-08-07T11:35:18Z",
+   "archived": false,
+   "description": null,
+   "url": "https://github.com/mahmoudnabil/ASTD"
+  },
+  {
+   "repo": "iabufarha/ArSarcasm-v2",
+   "stars": 13,
+   "forks": 3,
+   "license": "MIT",
+   "pushed_at": "2022-01-26T12:57:21Z",
+   "archived": false,
+   "description": "ArSarcasm-v2 is an extension to the original ArSarcasm dataset. It was used for the shared task on sarcasm detection and sentiment analysis, which is a part of WANLP 2021.",
+   "url": "https://github.com/iabufarha/ArSarcasm-v2"
+  },
+  {
+   "repo": "huggingface/transformers",
+   "stars": 169810,
+   "forks": 35491,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-14T09:10:53Z",
+   "archived": false,
+   "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
+   "url": "https://github.com/huggingface/transformers"
+  },
+  {
+   "repo": "explosion/spaCy",
+   "stars": 34145,
+   "forks": 4759,
+   "license": "MIT",
+   "pushed_at": "2026-12-09T18:54:01Z",
+   "archived": false,
+   "description": "💫 Industrial-strength Natural Language Processing (NLP) in Python",
+   "url": "https://github.com/explosion/spaCy"
+  },
+  {
+   "repo": "facebookresearch/fastText",
+   "stars": 26489,
+   "forks": 4835,
+   "license": "MIT",
+   "pushed_at": "2024-03-22T21:40:44Z",
+   "archived": true,
+   "description": "Library for fast text representation and classification.",
+   "url": "https://github.com/facebookresearch/fastText"
+  },
+  {
+   "repo": "UKPLab/sentence-transformers",
+   "stars": 19378,
+   "forks": 3106,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-11T09:00:56Z",
+   "archived": false,
+   "description": "State-of-the-Art Embeddings, Retrieval, and Reranking",
+   "url": "https://github.com/huggingface/sentence-transformers"
+  }
+ ]
+}

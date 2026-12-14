@@ -1,0 +1,801 @@
+source,code,indicator_en,indicator_ar,unit,country,year,value
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2000,-0.972570273448986
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2001,-0.401718427655422
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2002,0.730979150171549
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2003,4.66231377245509
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2004,4.97788419534309
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2005,2.34529559888579
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2006,2.45322162862231
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2007,0.315552631578947
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2008,-0.868821887213847
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2009,-1.7707391095759
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2010,-2.05668307641306
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2011,-2.32378812632193
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2012,-2.49788021735236
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2013,-1.22513249838744
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2014,-1.94849131455399
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2015,-5.23529137853431
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2016,-6.16465951871263
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2017,-3.19681566782461
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2018,-2.93164483711978
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2019,-3.20758543154937
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2020,-3.70903990583373
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2021,-4.38240299812
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2022,-2.2100904275198
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2023,-3.17338763053557
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2024,-5.68596234093522
+World Bank WDI,BN.CAB.XOKA.GD.ZS,Current account balance (% GDP),الحساب الجاري,% GDP,EGY,2025,-3.81547628555514
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2000,1.23699720670391
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2001,0.527384722609423
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2002,0.759753233043019
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2003,0.295683832335329
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2004,1.59083618380383
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2005,5.99551598885794
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2006,9.34856726566294
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2007,8.87633606337272
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2008,5.8314126186488
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2009,3.54835118019574
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2010,2.91601657550141
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2011,-0.204542848807527
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2012,1.00234071774049
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2013,1.45343420769727
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2014,1.50925042253521
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2015,2.10258128401326
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2016,2.43856278142762
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2017,2.98301550917695
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2018,3.10040077579187
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2019,2.82732944960686
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2020,1.52462948997172
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2021,1.20617861055665
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2022,2.39118080969079
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2023,2.48546400695984
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2024,11.9719351009449
+World Bank WDI,BX.KLT.DINV.WD.GD.ZS,FDI net inflows (% GDP),الاستثمار الأجنبي المباشر,% GDP,EGY,2025,4.23066505478546
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2000,2.85661217289033
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2001,3.01123334262615
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2002,3.39780812879388
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2003,3.68782754491018
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2004,4.24041046775191
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2005,5.59589671309192
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2006,4.96108547838757
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2007,5.86930961331901
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2008,5.33969849246231
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2009,3.7799170984456
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2010,5.68677117520305
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2011,6.06988425351907
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2012,6.89188511375172
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2013,6.18272925177381
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2014,6.40402291079812
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2015,5.56383108965179
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2016,5.59207795083782
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2017,9.96018840777921
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2018,9.71698574857486
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2019,8.40388463187991
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2020,7.71274724506713
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2021,7.4144321712116
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2022,5.94293350334715
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2023,4.93326946835969
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2024,7.59757024437157
+World Bank WDI,BX.TRF.PWKR.DT.GD.ZS,Personal remittances received (% GDP),تحويلات العاملين,% GDP,EGY,2025,11.3667005342464
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2000,29.1131629897976
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2001,28.9519148015051
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2002,34.7758073358793
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2003,37.9647391187506
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2004,39.932777399896
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2005,34.1709865390891
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2006,28.7198171663694
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2007,26.2754193898617
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2008,20.6509779642834
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2009,18.6989882049007
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2010,17.1398328233133
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2011,15.3045735135741
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2012,14.6882170370204
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2013,16.5535232659838
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2014,13.9974510758591
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2015,15.4051981741087
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2016,21.0925125171645
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2017,34.6919180019951
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2018,38.8030756564648
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2019,37.3489969946404
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2020,35.590128380727
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2021,35.4226186491885
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2022,35.3929466188598
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2023,44.4302765478944
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2024,41.9892220045772
+World Bank WDI,DT.DOD.DECT.GN.ZS,External debt stocks (% GNI),الدين الخارجي,% GNI,EGY,2025,47.0125531003821
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2000,9.82184245423005
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2001,11.3351186768631
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2002,12.129230120039
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2003,13.0019618837427
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2004,8.02054452496271
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2005,7.11055001524523
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2006,6.33500589645902
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2007,6.06217473515417
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2008,5.69173482221757
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2009,6.50737885638473
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2010,6.20585586236374
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2011,7.90373143898773
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2012,6.63780065733429
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2013,7.63424208287306
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2014,12.6710840180894
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2015,9.9839043978676
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2016,19.5077376049778
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2017,15.374609552091
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2018,16.3202291993064
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2019,16.5785458613963
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2020,30.6174389186683
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2021,31.0927324067646
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2022,23.1340191259293
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2023,30.3947236888145
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2024,49.1184794573476
+World Bank WDI,DT.TDS.DECT.EX.ZS,Total debt service (% exports),خدمة الدين,% exports,EGY,2025,29.8063248600311
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2000,-23.171586326496
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2001,-17.8384305035007
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2002,-19.2749309841277
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2003,-19.3177818006608
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2004,-11.4646376712171
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2005,-22.4873418367752
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2006,-20.9366266869949
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2007,-19.3303597950051
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2008,-21.0799337182716
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2009,-16.9654067497651
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2010,-15.282542001041
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2011,-9.09167679579822
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2012,-3.82393802190275
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2013,0.751073873510622
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2014,8.09014484118877
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2015,12.8611145617055
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2016,19.0539897872735
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2017,14.1299263679386
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2018,4.99573458891528
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2019,-0.517452285416386
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2020,-0.499057284767575
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2021,1.30172122687443
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2022,7.30609515892947
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2023,15.5883427701565
+World Bank WDI,EG.IMP.CONS.ZS,"Energy imports, net (% energy use)",صافي واردات الطاقة,% energy use,EGY,2024,26.3658861735418
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2000,13785040867.624
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2001,13598234040.4968
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2002,14076054422.9979
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2003,14603576021.3741
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2004,15338514716.8957
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2005,21856784928.5555
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2006,26006845068.1543
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2007,32214421786.3476
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2008,34330505048.3925
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2009,34896678266.342
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2010,37028506134.5559
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2011,18637541110.4777
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2012,15672467970.7727
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2013,16536236826.4074
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2014,14926998051.7397
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2015,15858887325.7755
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2016,23642691705.9677
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2017,36400242555.8255
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2018,41839242990.7097
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2019,44568837112.0669
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2020,38972812936.6707
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2021,39824388217.3615
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2022,32143926008.4606
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2023,33070180836.1374
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2024,44921341018.4659
+World Bank WDI,FI.RES.TOTL.CD,Total reserves (current US$),الاحتياطي الدولي,US$,EGY,2025,48875494539.2689
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2000,6.92773642731753
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2001,7.45748900818792
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2002,8.25026634670868
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2003,8.55089573372284
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2004,6.63684137548041
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2005,7.32906037591455
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2006,7.36480504492886
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2007,6.95056522562451
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2008,5.97060049450949
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2009,7.35827452765158
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2010,6.70121378987163
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2011,3.28531568230902
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2012,2.48779534146602
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2013,2.73003963526373
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2014,2.21204888604566
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2015,2.59707505474828
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2016,3.88541069587349
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2017,5.72306111855627
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2018,5.85734270401284
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2019,5.83923947440236
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2020,5.56473451430895
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2021,4.38225643427728
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2022,3.32738146369501
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2023,3.87390992001781
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2024,4.53950764706677
+World Bank WDI,FI.RES.TOTL.MO,Total reserves (months of imports),الاحتياطي,months imports,EGY,2025,4.35960492991794
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2000,76.7418994413408
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2001,82.3782826874826
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2002,87.8365003958828
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2003,96.6788502994012
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2004,96.6786258633835
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2005,97.137842448468
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2006,97.3873117113486
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2007,96.2064140574651
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2008,88.4042515689559
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2009,83.1559011993859
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2010,80.7455617272054
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2011,75.7939119305135
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2012,69.7154590593826
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2013,74.6118357615808
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2014,75.4426483751864
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2015,77.9858778916977
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2016,98.136132366497
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2017,87.6024678721874
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2018,77.765221186773
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2019,73.4545303449416
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2020,79.9747249270848
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2021,87.3864940734796
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2022,94.3926097523093
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2023,87.4174690822081
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2024,83.6993696393462
+World Bank WDI,FM.LBL.BMNY.GD.ZS,Broad money (% GDP),السيولة المحلية,% GDP,EGY,2025,77.3467530741677
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2000,2.68380535348546
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2001,2.26975720475955
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2002,2.73723855000334
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2003,4.50777636319303
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2004,11.2706193320519
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2005,4.86939696871988
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2006,7.64452644526434
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2007,9.31896905799229
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2008,18.3168316831684
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2009,11.7634954386443
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2010,11.2651882653185
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2011,10.0649259874818
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2012,7.11172943343082
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2013,9.4697198106492
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2014,10.0702154687481
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2015,10.370490343517
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2016,13.8136062148289
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2017,29.5066083940038
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2018,14.4014657807421
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2019,9.15279959324803
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2020,5.04493288977538
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2021,5.21404940513042
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2022,13.8956609775177
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2023,33.8847763115546
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2024,28.2705899322082
+World Bank WDI,FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",التضخم (أسعار المستهلك),%,EGY,2025,14.0735136645933
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2000,13.2158333333333
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2001,13.2916666666666
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2002,13.7916666666666
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2003,13.5333333333333
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2004,13.375
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2005,13.1416666666666
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2006,12.6
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2007,12.5083333333333
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2008,12.325
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2009,11.975
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2010,11.0083333333333
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2011,11.0333333333333
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2012,12.0
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2013,12.2916666666666
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2014,11.7083333333333
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2015,11.625
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2016,13.6
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2017,18.175
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2018,18.3166666666666
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2019,16.1166666666666
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2020,11.3666666666666
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2021,9.425
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2022,10.5833333333333
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2023,17.7583333333333
+World Bank WDI,FR.INR.LEND,Lending interest rate (%),سعر فائدة الإقراض,%,EGY,2024,24.2916666666666
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2000,8.919600974251
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2001,11.2145133756356
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2002,10.3000319450926
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2003,6.3270259482789
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2004,1.52690342781043
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2005,6.52364099101758
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2006,4.88079671780393
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2007,-0.0776285947741143
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2008,0.107853155649855
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2009,0.710036320532945
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2010,0.818721618042144
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2011,-0.563878054302818
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2012,-6.26271950290427
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2013,3.29215715259605
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2014,0.414129139682314
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2015,1.54106846010719
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2016,6.9220113553922
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2017,-8.75819408123533
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2018,-2.35870301322634
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2019,2.19909578209043
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2020,4.88781543118292
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2021,4.36620669861811
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2022,0.142669652322023
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2023,-5.64166239964291
+World Bank WDI,FR.INR.RINR,Real interest rate (%),سعر الفائدة الحقيقي,%,EGY,2024,-7.03099094109377
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2000,51.9532784475154
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2001,54.9311402286033
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2002,54.6553972024281
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2003,53.897628742515
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2004,54.0429142798269
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2005,51.1654340531105
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2006,49.2909797353084
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2007,45.5152215665951
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2008,42.7975137803462
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2009,36.0927133507004
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2010,33.0722952214189
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2011,31.1549232899382
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2012,27.3884497295039
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2013,26.2224394958043
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2014,25.6066805392918
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2015,26.3163937603049
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2016,34.1348626252639
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2017,27.0698246737254
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2018,24.2952790707642
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2019,22.8487308972761
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2020,25.7894742547866
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2021,28.2307543894277
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2022,30.847002116672
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2023,29.2578215393463
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2024,27.5692279729149
+World Bank WDI,FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% GDP),الائتمان للقطاع الخاص,% GDP,EGY,2025,25.8412480093151
+World Bank WDI,GC.DOD.TOTL.GD.ZS,Central government debt (% GDP),دين الحكومة المركزية,% GDP,EGY,2007,85.7885338345865
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2002,24.349696489839
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2003,25.4311377245509
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2004,24.6404286008654
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2005,24.2916620241411
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2006,28.1389833252388
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2007,27.1170918367347
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2008,27.6239352317141
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2009,26.9200729226636
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2010,24.7838223106249
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2011,21.9307417402086
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2012,20.2282199796979
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2013,21.4163083207912
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2014,19.8767136150235
+World Bank WDI,GC.REV.XGRT.GD.ZS,"Revenue, excl. grants (% GDP)",الإيرادات بدون منح,% GDP,EGY,2015,20.9886247391464
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2002,13.4077593032462
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2003,13.3499401197605
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2004,13.8359777457243
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2005,14.068635097493
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2006,15.8295127084345
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2007,15.3498523093448
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2008,15.3205248464545
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2009,15.6613605833813
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2010,14.1300762473065
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2011,14.0086354022318
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2012,12.3849047590613
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2013,13.4980649322726
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2014,12.2201408450704
+World Bank WDI,GC.TAX.TOTL.GD.ZS,Tax revenue (% GDP),الإيرادات الضريبية,% GDP,EGY,2015,12.5192110970171
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2002,21.1293696468899
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2003,21.7613016242789
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2004,22.1977525551979
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2005,22.4232384374299
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2006,19.7871999381574
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2007,18.6561837177481
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2008,16.4592981937796
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2009,15.1640682237685
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2010,20.5023891270984
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2011,25.2846525842816
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2012,26.7728204319723
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2013,33.5278975911524
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2014,30.6852322625376
+World Bank WDI,GC.XPN.INTP.RV.ZS,Interest payments (% revenue),مدفوعات الفوائد,% revenue,EGY,2015,33.25445457568
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2002,19.665065282244
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2003,20.7925477377687
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2004,21.0859853332209
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2005,20.2089647363532
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2006,17.2010542481219
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2007,17.560305150653
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2008,15.0853305376009
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2009,13.958581501277
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2010,17.8615837104332
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2011,19.0798082369558
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2012,19.4397903688734
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2013,22.5897666592664
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2014,22.7221711517273
+World Bank WDI,GC.XPN.INTP.ZS,Interest payments (% expense),مدفوعات الفوائد من المصروفات,% expense,EGY,2015,24.2332160259881
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2002,27.2483504882555
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2003,27.3324550898204
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2004,26.8903770863383
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2005,27.3888579387187
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2006,32.7636716852841
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2007,29.3352309344791
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2008,30.3182043551089
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2009,30.0771253118403
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2010,28.8602519476214
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2011,29.1899277952009
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2012,28.6894966262614
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2013,32.2017308105784
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2014,32.9206291079812
+World Bank WDI,GC.XPN.TOTL.GD.ZS,Expense (% GDP),المصروفات,% GDP,EGY,2015,30.2303694913867
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2000,2.5512651398
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2001,2.9855685603
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2002,3.2784547965
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2003,3.1772852701
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2004,2.8775312365
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2005,2.7142204066
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2006,2.6062186026
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2007,2.3796346751
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2008,2.1807854854
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2009,2.0326450431
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2010,1.9529670517
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2011,1.8370255114
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2012,1.6481757927
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2013,1.610056977
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2014,1.6896948357
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2015,1.7231474283
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2016,1.6666051524
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2017,1.4220317003
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2018,1.2499661964
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2019,1.1809717968
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2020,1.1224755033
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2021,1.1220092714
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2022,1.0147559656
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2023,0.8089187071
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2024,0.6667691706
+World Bank WDI,MS.MIL.XPND.GD.ZS,Military expenditure (% GDP),الإنفاق العسكري,% GDP,EGY,2025,0.6055802166
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2000,11.2025874742723
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2001,11.318650683022
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2002,12.5890736342043
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2003,12.6706586826347
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2004,12.7549969091284
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2005,12.7390900649954
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2006,12.2875182127246
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2007,11.3319011815252
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2008,10.8877721943049
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2009,11.3509882939935
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2010,11.163600198906
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2011,11.4506600539713
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2012,11.1781214545889
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2013,11.3523973339067
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2014,11.849765258216
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2015,11.7598919759401
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2016,11.4268841809995
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2017,9.57903662572827
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2018,7.94222279370794
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2019,7.2855611150822
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2020,7.5399018301206
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2021,7.55804355330102
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2022,7.26809053235575
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2023,6.78850660732221
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2024,6.27031988169153
+World Bank WDI,NE.CON.GOVT.ZS,Govt final consumption (% GDP),الاستهلاك الحكومي,% GDP,EGY,2025,5.44546266582856
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2000,16.2011173184358
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2001,17.4797881237803
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2002,18.3161784111903
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2003,21.7964071856287
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2004,28.2299608489594
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2005,30.3435468895079
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2006,29.9498138254816
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2007,30.249731471536
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2008,33.0429927414852
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2009,24.9568221070812
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2010,21.3492458146859
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2011,20.5674276128656
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2012,16.3969666208873
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2013,17.0178456245969
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2014,14.2441314553991
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2015,13.1838454928598
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2016,10.3454639403558
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2017,15.0140868185672
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2018,17.984655608418
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2019,16.6440314510365
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2020,12.4727757370868
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2021,10.5611502153652
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2022,15.0870258208479
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2023,19.1060913405676
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2024,16.3762422101126
+World Bank WDI,NE.EXP.GNFS.ZS,Exports of goods & services (% GDP),الصادرات,% GDP,EGY,2025,19.8200284513845
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2000,22.8168185827698
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2001,22.330638416504
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2002,22.6708894167326
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2003,24.3832335329341
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2004,29.5899443643107
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2005,32.6090993500464
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2006,31.5687226809131
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2007,34.828141783029
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2008,38.6376326074819
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2009,31.596622529265
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2010,26.5871042599039
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2011,24.6882065494858
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2012,24.3148026512211
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2013,23.3551924317351
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2014,22.6760563380282
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2015,21.6620974671631
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2016,19.9010851110947
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2017,27.8180475395935
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2018,27.9263640649779
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2019,24.4799857040743
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2020,19.6534798296655
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2021,19.295823265447
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2022,21.8960790564233
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2023,21.3443094314355
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2024,23.2245098772607
+World Bank WDI,NE.IMP.GNFS.ZS,Imports of goods & services (% GDP),الواردات,% GDP,EGY,2025,31.5143194274435
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2000,3.9444069943829
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2001,1.86769984238948
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2002,3.16557906647942
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2003,6.77749360596222
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2004,11.6699083416978
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2005,6.21272950687732
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2006,7.35997773068566
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2007,12.5957398239341
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2008,12.2039844619929
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2009,11.1855422667248
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2010,10.1068646296619
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2011,11.6629763517622
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2012,19.4828774699412
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2013,8.7126745748715
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2014,11.2476245030618
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2015,9.93088973044884
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2016,6.24566313330115
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2017,29.5184798350164
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2018,21.1748208165379
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2019,13.6180959117792
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2020,6.17693409749245
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2021,4.84715643253217
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2022,10.4257892437454
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2023,24.7990758719001
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2024,33.6915042171892
+World Bank WDI,NY.GDP.DEFL.KD.ZG,GDP deflator inflation,تضخم معامل انكماش الناتج,%,EGY,2025,24.9630903162388
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2000,99838543960.0763
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2001,96684636118.5984
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2002,85146067415.7303
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2003,80288461538.4615
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2004,78782467532.4675
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2005,89660339660.3397
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2006,107426086956.522
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2007,130437828371.278
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2008,162818181818.182
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2009,189147005444.646
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2010,218983666061.706
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2011,235989672977.625
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2012,279116666666.667
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2013,288434108527.132
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2014,305595408895.265
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2015,329366576819.407
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2016,332441717791.411
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2017,248362771739.13
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2018,262588632526.73
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2019,318678815489.749
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2020,383817841547.099
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2021,424671765455.704
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2022,476747720364.742
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2023,395926071447.591
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2024,389059910593.1
+World Bank WDI,NY.GDP.MKTP.CD,GDP (current US$),الناتج المحلي,US$,EGY,2025,365254630179.737
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2000,6.37000382991766
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2001,3.53525197391507
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2002,2.39020402675627
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2003,3.19345473756772
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2004,4.09207161019908
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2005,4.4717444710621
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2006,6.84383819369884
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2007,7.08782742675582
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2008,7.15628356711522
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2009,4.67359980000663
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2010,5.14723485746742
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2011,1.76457194806041
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2012,2.22619979818487
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2013,2.18546605363386
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2014,2.91591188052836
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2015,4.37201907781687
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2016,4.34664345601914
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2017,4.18122099961562
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2018,5.33110861887155
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2019,5.55209307084222
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2020,3.55016483883115
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2021,3.29064601193245
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2022,6.58784560870467
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2023,3.76028052279247
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2024,2.3991692678251
+World Bank WDI,NY.GDP.MKTP.KD.ZG,GDP growth (annual %),نمو الناتج المحلي,%,EGY,2025,4.39201068570188
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2000,1366.09274372613
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2001,1295.1374184163
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2002,1116.82884626213
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2003,1031.27556291284
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2004,991.255689145253
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2005,1105.53920713903
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2006,1298.97900203124
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2007,1547.74170735909
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2008,1896.21594269779
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2009,2161.63964573927
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2010,2455.08194645282
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2011,2590.64384891965
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2012,2996.0677072015
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2013,3025.52563552448
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2014,3133.39102265541
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2015,3306.98159414141
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2016,3270.6287768197
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2017,2395.10333299491
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2018,2484.70315630508
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2019,2962.98892023003
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2020,3511.11381026379
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2021,3827.35415374308
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2022,4233.30783744856
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2023,3456.78965212363
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2024,3338.47371043679
+World Bank WDI,NY.GDP.PCAP.CD,GDP per capita (current US$),نصيب الفرد من الناتج,US$,EGY,2025,3085.80712036204
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2000,3.47205
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2001,3.973
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2002,4.49966666666666
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2003,5.850875
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2004,6.19624166666666
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2005,5.77883333333333
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2006,5.73316666666666
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2007,5.63543333333333
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2008,5.43249999999999
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2009,5.54455330862977
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2010,5.6219429176105
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2011,5.93282765151515
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2012,6.05605833333333
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2013,6.87032499999999
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2014,7.07760856060606
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2015,7.69125833333333
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2016,10.0254007885464
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2017,17.7825335150635
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2018,17.7672904218106
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2019,16.7705818428763
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2020,15.7591729166666
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2021,15.6445272777113
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2022,19.1604397412204
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2023,30.626413698031
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2024,45.29926
+World Bank WDI,PA.NUS.FCRF,Official exchange rate (EGP/US$),سعر الصرف الرسمي,EGP/US$,EGY,2025,49.2277558333333
+World Bank WDI,SE.XPD.TOTL.GD.ZS,Govt expenditure on education (% GDP),الإنفاق على التعليم,% GDP,EGY,2003,4.94563007354736
+World Bank WDI,SE.XPD.TOTL.GD.ZS,Govt expenditure on education (% GDP),الإنفاق على التعليم,% GDP,EGY,2004,4.67072010040283
+World Bank WDI,SE.XPD.TOTL.GD.ZS,Govt expenditure on education (% GDP),الإنفاق على التعليم,% GDP,EGY,2005,4.79442977905273
+World Bank WDI,SE.XPD.TOTL.GD.ZS,Govt expenditure on education (% GDP),الإنفاق على التعليم,% GDP,EGY,2006,4.00178003311157
+World Bank WDI,SE.XPD.TOTL.GD.ZS,Govt expenditure on education (% GDP),الإنفاق على التعليم,% GDP,EGY,2007,3.68460988998413
+World Bank WDI,SE.XPD.TOTL.GD.ZS,Govt expenditure on education (% GDP),الإنفاق على التعليم,% GDP,EGY,2008,3.76082992553711
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2000,1.73206902
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2001,1.84800243
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2002,1.8990773
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2003,1.66768789
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2004,1.57912993
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2005,1.5893116
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2006,1.74427283
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2007,1.56855941
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2008,1.53611362
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2009,1.53461063
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2010,1.36768734
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2011,1.47460115
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2012,1.28014243
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2013,1.36696446
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2014,1.41039252
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2015,1.58139753
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2016,1.56636381
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2017,1.65595341
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2018,1.35182929
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2019,1.29722774
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2020,1.32617092
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2021,1.73679698
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2022,1.68629062
+World Bank WDI,SH.XPD.GHED.GD.ZS,Domestic govt health expenditure (% GDP),الإنفاق الحكومي على الصحة,% GDP,EGY,2023,1.57523489
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2000,8.98
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2001,9.26
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2002,10.01
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2003,10.91
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2004,10.32
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2005,11.049
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2006,10.49
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2007,8.8
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2008,8.517
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2009,9.087
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2010,8.757
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2011,11.849
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2012,12.597
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2013,13.154
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2014,13.105
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2015,13.052
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2016,12.45
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2017,11.767
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2018,9.855
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2019,7.851
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2020,7.974
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2021,7.441
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2022,6.546
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2023,6.753
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2024,6.817
+World Bank WDI,SL.UEM.TOTL.ZS,Unemployment (% labour force),البطالة,%,EGY,2025,6.781
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2000,73083284.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2001,74652029.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2002,76239137.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2003,77853548.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2004,79477443.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2005,81101004.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2006,82700403.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2007,84276225.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2008,85864789.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2009,87501636.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2010,89196072.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2011,91093059.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2012,93161001.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2013,95333553.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2014,97528654.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2015,99597342.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2016,101644589.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2017,103696057.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2018,105682094.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2019,107553158.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2020,109315124.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2021,110957008.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2022,112618250.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2023,114535772.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2024,116538258.0
+World Bank WDI,SP.POP.TOTL,"Population, total",السكان,persons,EGY,2025,118365995.0
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2000,25.2034726323746
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2001,26.0571570364759
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2002,27.8437606403488
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2003,25.0155801266211
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2004,22.5458565929967
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2005,20.0824862300595
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2006,19.0625220502884
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2007,20.4260386290611
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2008,17.8963919007814
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2009,17.8887870071632
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2010,19.1408398397826
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2011,23.7536654802803
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2012,22.4231286293974
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2013,17.5098909058737
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2014,20.8840359685848
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2015,19.4566174058816
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2016,20.3753156142534
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2017,20.284907436335
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2018,18.3309787934642
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2019,20.9318510685966
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2020,23.1079323874633
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2021,21.2684759245502
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2022,22.1214154443618
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2023,21.6972770278526
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2024,20.4434848356971
+World Bank WDI,TM.VAL.FOOD.ZS.UN,Food imports (% merchandise imports),واردات الغذاء,% merch. imports,EGY,2025,19.053134525845
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2000,7.58487691222193
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2001,4.92428812378692
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2002,3.97551517938764
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2003,5.16802502540454
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2004,8.57255289794661
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2005,13.5031593280445
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2006,16.3478325168947
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2007,14.7468482737958
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2008,10.7997951338663
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2009,9.86243816096906
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2010,13.4491771950164
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2011,14.8901167103602
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2012,18.6900763693542
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2013,13.9359908409495
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2014,13.7497269031516
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2015,15.6945972404555
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2016,15.1702855048148
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2017,17.3208889263006
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2018,17.1786739821232
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2019,13.9684984857126
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2020,9.8589254351278
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2021,12.0821091359056
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2022,15.4996428099948
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2023,14.9839933486814
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2024,17.9457381562454
+World Bank WDI,TM.VAL.FUEL.ZS.UN,Fuel imports (% merchandise imports),واردات الوقود,% merch. imports,EGY,2025,21.4408088834064
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2000,41.9128863608293
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2001,40.4973736835231
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2002,33.5758472614446
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2003,43.0771531636003
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2004,43.1044662663056
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2005,51.2725247920002
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2006,55.4576130325556
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2007,52.2178046042278
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2008,43.9609378227177
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2009,28.5311081758902
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2010,28.675015261694
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2011,29.2504485443273
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2012,30.1290625343441
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2013,26.0844601901547
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2014,23.3551757931695
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2015,17.8713832773737
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2016,13.7657934284608
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2017,19.3528393471568
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2018,24.5436332078061
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2019,26.465801966271
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2020,20.6229583667758
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2021,31.6971100561669
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2022,35.9532117277136
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2023,18.1531616111814
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2024,12.4540426829027
+World Bank WDI,TX.VAL.FUEL.ZS.UN,Fuel exports (% merchandise exports),صادرات الوقود,% merch. exports,EGY,2025,9.78541200531768

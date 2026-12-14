@@ -1,0 +1,4 @@
+# QC — legendary (15 gates) + interactive
+Story: outcome/throughline ✓ hook-first (no title/agenda) ✓ But/Therefore ✓ headline=takeaway ✓ analogy (radar/غرفة عمليات) mapped+limits ✓ Hormozi value eq ✓ Egyptian script+timing in presenter notes (N) ✓ prediction interaction ✓ chaos what-if (rumor spike) ✓ persona lens (executive/analyst) ✓ dual theme --k (D) ✓ presenter tools Space/←/→/R/G/N/P/F/L/A/C ✓ open loop breadcrumb ✓ honesty: real numbers labelled, 46% not hidden ✓
+Render QC: console check + mobile 390x844 + desktop 1440x900 screenshots in screenshots/ (see below, filled after run).
+Render QC DONE 2026-12-14: JS syntax OK (node), 14 slides, Chromium headless screenshots viewed desktop 1440x900 + mobile 390x844 + dashboard; RTL ligatures intact, no JS console errors in DOM dump (only headless infra noise); 1 active slide.

@@ -1,0 +1,4142 @@
+[
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": -0.972570273448986
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": -0.401718427655422
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 0.730979150171549
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 4.66231377245509
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 4.97788419534309
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 2.34529559888579
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 2.45322162862231
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 0.315552631578947
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": -0.868821887213847
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": -1.7707391095759
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": -2.05668307641306
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": -2.32378812632193
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": -2.49788021735236
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": -1.22513249838744
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": -1.94849131455399
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": -5.23529137853431
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": -6.16465951871263
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": -3.19681566782461
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": -2.93164483711978
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": -3.20758543154937
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": -3.70903990583373
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": -4.38240299812
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": -2.2100904275198
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": -3.17338763053557
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": -5.68596234093522
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": -3.81547628555514
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2000,
+  "value": 0.325990723323388
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2001,
+  "value": -0.26772984203237
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2002,
+  "value": 5.23147049546403
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2003,
+  "value": 11.7553354258968
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2004,
+  "value": 0.343467252781521
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2005,
+  "value": -18.0414274312333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2006,
+  "value": -11.4627147425135
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2007,
+  "value": -16.800812979254
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2008,
+  "value": -8.00749721112247
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2009,
+  "value": -4.5268849336116
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2010,
+  "value": -6.23104500049183
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2011,
+  "value": -9.05634436432945
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2012,
+  "value": -13.5170565963848
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2013,
+  "value": -9.25155039516619
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2014,
+  "value": -6.43399981653877
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2015,
+  "value": -8.18461267567613
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2016,
+  "value": -8.81657895710528
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2017,
+  "value": -9.64699161865137
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2018,
+  "value": -6.24582575623596
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2019,
+  "value": -1.58889950651918
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2020,
+  "value": -5.22619044169867
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2021,
+  "value": -7.33213017137508
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2022,
+  "value": -7.39189539188182
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2023,
+  "value": -3.25589967062863
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2024,
+  "value": -5.33366328480028
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2000,
+  "value": -1.10387975127873
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2001,
+  "value": 3.67558331729074
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2002,
+  "value": 3.13718804047294
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2003,
+  "value": 2.72583245907781
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2004,
+  "value": 1.46649924876604
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2005,
+  "value": 1.51129572542934
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2006,
+  "value": 1.85973036169922
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2007,
+  "value": -0.140355839695734
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2008,
+  "value": -4.44740512293749
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2009,
+  "value": -4.91456971921293
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2010,
+  "value": -3.89149487244855
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2011,
+  "value": -7.26703537698177
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2012,
+  "value": -8.95034696939186
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2013,
+  "value": -6.77731894447503
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2014,
+  "value": -5.53783287947428
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2015,
+  "value": -1.95690775142638
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2016,
+  "value": -3.74613174513
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2017,
+  "value": -3.10210665362038
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2018,
+  "value": -4.87290163435468
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2019,
+  "value": -3.4182057355437
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2020,
+  "value": -1.12759931996509
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2021,
+  "value": -2.35786783699057
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2022,
+  "value": -3.6574911910038
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2023,
+  "value": -1.04767760599469
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2024,
+  "value": -1.23072108998601
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2025,
+  "value": -2.49808221535456
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2000,
+  "value": -3.82558496867723
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2001,
+  "value": -3.80893714007523
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2002,
+  "value": -3.22389381333493
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2003,
+  "value": -2.66077074311871
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2004,
+  "value": -1.41663593407068
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2005,
+  "value": -0.927371928635411
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2006,
+  "value": -1.80172304518295
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2007,
+  "value": -2.35618464912072
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2008,
+  "value": -3.81468880111158
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2009,
+  "value": -2.83909252656908
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2010,
+  "value": -4.55447131361941
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2011,
+  "value": -7.03556585573608
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2012,
+  "value": -7.86572520912914
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2013,
+  "value": -7.96677847902678
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2014,
+  "value": -8.87794509825976
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2015,
+  "value": -8.57094815049073
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2016,
+  "value": -8.52887305480806
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2017,
+  "value": -10.0143611259515
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2018,
+  "value": -10.7946228980082
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2019,
+  "value": -8.04912453318916
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2020,
+  "value": -6.01234016088557
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2021,
+  "value": -5.88456562547467
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2022,
+  "value": -8.83429553808935
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2023,
+  "value": -2.33716071115365
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2024,
+  "value": -1.60260258927968
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2025,
+  "value": -2.31787417954113
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 2.85661217289033
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 3.01123334262615
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 3.39780812879388
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 3.68782754491018
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 4.24041046775191
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 5.59589671309192
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 4.96108547838757
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 5.86930961331901
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 5.33969849246231
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 3.7799170984456
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 5.68677117520305
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 6.06988425351907
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 6.89188511375172
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 6.18272925177381
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 6.40402291079812
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 5.56383108965179
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 5.59207795083782
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 9.96018840777921
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 9.71698574857486
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 8.40388463187991
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 7.71274724506713
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 7.4144321712116
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 5.94293350334715
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 4.93326946835969
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 7.59757024437157
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 11.3667005342464
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2000,
+  "value": 21.8080584126561
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2001,
+  "value": 22.4083736569479
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2002,
+  "value": 22.2799575387991
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2003,
+  "value": 21.5889440701648
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2004,
+  "value": 20.0447416233052
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2005,
+  "value": 19.2300797705476
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2006,
+  "value": 18.5557449837945
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2007,
+  "value": 19.4406271031937
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2008,
+  "value": 13.6839707888596
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2009,
+  "value": 12.6179763220543
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2010,
+  "value": 11.9954471861487
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2011,
+  "value": 11.2864912876408
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2012,
+  "value": 11.041223056681
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2013,
+  "value": 14.107057003016
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2014,
+  "value": 15.714081206619
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2015,
+  "value": 12.6157089214122
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2016,
+  "value": 10.0132712596055
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2017,
+  "value": 9.73297910366162
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2018,
+  "value": 9.42740941956724
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2019,
+  "value": 9.38334460357812
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2020,
+  "value": 10.0541975196234
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2021,
+  "value": 10.0035867297427
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2022,
+  "value": 8.91675179878051
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2023,
+  "value": 7.76858564852626
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "JOR",
+  "year": 2024,
+  "value": 7.55927870742229
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2000,
+  "value": 5.02345468358438
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2001,
+  "value": 7.43967629886293
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2002,
+  "value": 6.11156372569397
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2003,
+  "value": 6.22773774912632
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2004,
+  "value": 6.38416480969727
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2005,
+  "value": 6.66528634990451
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2006,
+  "value": 7.18383815903753
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2007,
+  "value": 7.74080962542177
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2008,
+  "value": 6.77086122930319
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2009,
+  "value": 6.19753894558595
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2010,
+  "value": 6.36744217640963
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2011,
+  "value": 6.59181438537164
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2012,
+  "value": 6.08571534011656
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2013,
+  "value": 5.94586343171536
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2014,
+  "value": 6.53793335615207
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2015,
+  "value": 6.2524269134956
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2016,
+  "value": 5.72134559064724
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2017,
+  "value": 5.75583694617319
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2018,
+  "value": 5.43376597358728
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2019,
+  "value": 5.40068574715694
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2020,
+  "value": 6.10953091862088
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2021,
+  "value": 7.67928536986343
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2022,
+  "value": 8.51110257085938
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2023,
+  "value": 8.0456838833246
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2024,
+  "value": 7.78840277046277
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "MAR",
+  "year": 2025,
+  "value": 7.48822220209894
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2000,
+  "value": 3.70667246965086
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2001,
+  "value": 4.20173772010119
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2002,
+  "value": 4.62505818398393
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2003,
+  "value": 4.55401146418396
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2004,
+  "value": 4.59003431419085
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2005,
+  "value": 4.31539618298049
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2006,
+  "value": 4.39262875850702
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2007,
+  "value": 4.40894710281036
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2008,
+  "value": 4.40701942168731
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2009,
+  "value": 4.52066560776586
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2010,
+  "value": 4.4654169829179
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2011,
+  "value": 4.16533721221501
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2012,
+  "value": 4.78893888412121
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2013,
+  "value": 4.70471677441915
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2014,
+  "value": 4.66786649981485
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2015,
+  "value": 4.3062419406206
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2016,
+  "value": 4.10560044761404
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2017,
+  "value": 4.48331805727785
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2018,
+  "value": 3.97992085606504
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2019,
+  "value": 4.26980521845833
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2020,
+  "value": 5.36706286105133
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2021,
+  "value": 6.30339440555567
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2022,
+  "value": 6.24650668661797
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2023,
+  "value": 5.95811983250858
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2024,
+  "value": 6.33501731969714
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2025,
+  "value": 6.74185603546748
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 2.68380535348546
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 2.26975720475955
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 2.73723855000334
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 4.50777636319303
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 11.2706193320519
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 4.86939696871988
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 7.64452644526434
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": 9.31896905799229
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 18.3168316831684
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 11.7634954386443
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 11.2651882653185
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": 10.0649259874818
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": 7.11172943343082
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 9.4697198106492
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 10.0702154687481
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 10.370490343517
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 13.8136062148289
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": 29.5066083940038
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": 14.4014657807421
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 9.15279959324803
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 5.04493288977538
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 5.21404940513042
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 13.8956609775177
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": 33.8847763115546
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": 28.2705899322082
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2025,
+  "value": 14.0735136645933
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2000,
+  "value": 0.666880925597959
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2001,
+  "value": 1.77220437351016
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2002,
+  "value": 1.83299389002049
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2003,
+  "value": 1.62999999999998
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2004,
+  "value": 3.36186821476601
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2005,
+  "value": 3.4936853461953
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2006,
+  "value": 6.25172466656443
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2007,
+  "value": 4.74390639021647
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2008,
+  "value": 13.9712310012729
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2009,
+  "value": -0.739069743144776
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2010,
+  "value": 4.84551875852116
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2011,
+  "value": 4.1624416292779
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2012,
+  "value": 4.5152295667099
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2013,
+  "value": 4.82462314269537
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2014,
+  "value": 2.89947905006057
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2015,
+  "value": -0.876851359704049
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2016,
+  "value": -0.778430463054141
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2017,
+  "value": 3.32389447576097
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2018,
+  "value": 4.46231108475481
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2019,
+  "value": 0.7615140472656
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2020,
+  "value": 0.333294350628378
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2021,
+  "value": 1.34609377243117
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2022,
+  "value": 4.22915568897117
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2023,
+  "value": 2.08486986327133
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2024,
+  "value": 1.55659611283952
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2025,
+  "value": 1.76646490894205
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2000,
+  "value": 1.89463456763464
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2001,
+  "value": 0.619801875297975
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2002,
+  "value": 2.79561966936936
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2003,
+  "value": 1.16773367477592
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2004,
+  "value": 1.49344403381774
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2005,
+  "value": 0.98264166001595
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2006,
+  "value": 3.2847616695481
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2007,
+  "value": 2.04208512673344
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2008,
+  "value": 3.71484311494064
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2009,
+  "value": 0.971862998667636
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2010,
+  "value": 0.993557401226392
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2011,
+  "value": 0.9069249096918
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2012,
+  "value": 1.28712240079219
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2013,
+  "value": 1.88065466724085
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2014,
+  "value": 0.442310053557047
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2015,
+  "value": 1.5579071134626
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2016,
+  "value": 1.63531114327064
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2017,
+  "value": 0.754663249323618
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2018,
+  "value": 1.80391671141895
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2019,
+  "value": 0.303386036590383
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2020,
+  "value": 0.70596866133826
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2021,
+  "value": 1.40195883962005
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2022,
+  "value": 6.65704202759066
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2023,
+  "value": 6.0911415250414
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2024,
+  "value": 0.985256592004506
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2025,
+  "value": 0.701902154839544
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2000,
+  "value": 2.96230794738605
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2001,
+  "value": 1.98333333333336
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2002,
+  "value": 2.72103284850454
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2003,
+  "value": 2.71259247474351
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2004,
+  "value": 3.63228004956625
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2005,
+  "value": 2.01778641357144
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2006,
+  "value": 3.22525337438916
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2007,
+  "value": 2.96694432477348
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2008,
+  "value": 4.34502807623045
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2009,
+  "value": 3.66490330642919
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2010,
+  "value": 3.33897963601068
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2011,
+  "value": 3.24002842009531
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2012,
+  "value": 4.61184432206639
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2013,
+  "value": 5.31623531326688
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2014,
+  "value": 4.6255509953403
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2015,
+  "value": 4.437371273215
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2016,
+  "value": 3.6293993738438
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2017,
+  "value": 5.30884839565844
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2018,
+  "value": 7.30759176031651
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2019,
+  "value": 6.72007532863799
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2020,
+  "value": 5.63415115897624
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2021,
+  "value": 5.706350208307
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2022,
+  "value": 8.30646124447623
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2023,
+  "value": 9.32899597507865
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2024,
+  "value": 7.20661657168793
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2025,
+  "value": 5.15100197572676
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 6.37000382991766
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 3.53525197391507
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 2.39020402675627
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 3.19345473756772
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 4.09207161019908
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 4.4717444710621
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 6.84383819369884
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": 7.08782742675582
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 7.15628356711522
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 4.67359980000663
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 5.14723485746742
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": 1.76457194806041
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": 2.22619979818487
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 2.18546605363386
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 2.91591188052836
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 4.37201907781687
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 4.34664345601914
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": 4.18122099961562
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": 5.33110861887155
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 5.55209307084222
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 3.55016483883115
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 3.29064601193245
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 6.58784560870467
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": 3.76028052279247
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": 2.3991692678251
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2025,
+  "value": 4.39201068570188
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2000,
+  "value": 4.24571192079151
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2001,
+  "value": 5.26995757513606
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2002,
+  "value": 5.78380792679309
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2003,
+  "value": 4.16166755544363
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2004,
+  "value": 8.56721424236906
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2005,
+  "value": 8.1465948107994
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2006,
+  "value": 8.09297527811921
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2007,
+  "value": 8.17616995204655
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2008,
+  "value": 7.22038637280149
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2009,
+  "value": 5.11667226950634
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2010,
+  "value": 2.6377158262256
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2011,
+  "value": 2.90729315392207
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2012,
+  "value": 2.40465716535539
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2013,
+  "value": 2.72311205964112
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2014,
+  "value": 3.32287328047509
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2015,
+  "value": 2.52261671092148
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2016,
+  "value": 2.11166806967252
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2017,
+  "value": 2.50770398070352
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2018,
+  "value": 1.85383415616927
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2019,
+  "value": 1.85633006592765
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2020,
+  "value": -1.15257534158022
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2021,
+  "value": 3.75201276755828
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2022,
+  "value": 2.7468615450031
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2023,
+  "value": 3.12900102017251
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2024,
+  "value": 2.55605891810194
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "JOR",
+  "year": 2025,
+  "value": 2.82660839845745
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2000,
+  "value": 2.58218091499747
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2001,
+  "value": 7.72182519577728
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2002,
+  "value": 3.73019737485745
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2003,
+  "value": 6.17110214953244
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2004,
+  "value": 4.57138016516208
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2005,
+  "value": 3.19224973015831
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2006,
+  "value": 7.7908200104027
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2007,
+  "value": 3.44106776690418
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2008,
+  "value": 5.68453936284732
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2009,
+  "value": 3.74576940136258
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2010,
+  "value": 3.49955709403216
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2011,
+  "value": 5.52464523319847
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2012,
+  "value": 3.06234368502997
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2013,
+  "value": 4.12221286860944
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2014,
+  "value": 2.7192440802029
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2015,
+  "value": 4.34458297635238
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2016,
+  "value": 0.52118550608968
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2017,
+  "value": 5.05789816173446
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2018,
+  "value": 3.06564133025955
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2019,
+  "value": 2.89097476137077
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2020,
+  "value": -7.17820744246774
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2021,
+  "value": 8.15473889823681
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2022,
+  "value": 1.81269242194809
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2023,
+  "value": 3.65564411017931
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2024,
+  "value": 3.79336515978963
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "MAR",
+  "year": 2025,
+  "value": 4.59524349182247
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2000,
+  "value": 4.7099729138049
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2001,
+  "value": 3.79627166202512
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2002,
+  "value": 1.32255714828946
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2003,
+  "value": 4.70239953285241
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2004,
+  "value": 6.23579072222647
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2005,
+  "value": 3.4865455430439
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2006,
+  "value": 5.24409983246916
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2007,
+  "value": 6.70952097453554
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2008,
+  "value": 4.23778147502819
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2009,
+  "value": 3.04345012371552
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2010,
+  "value": 2.97113275066512
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2011,
+  "value": -2.04663389535644
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2012,
+  "value": 4.21667711535632
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2013,
+  "value": 2.42993096446429
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2014,
+  "value": 3.09032803070775
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2015,
+  "value": 0.967834205635981
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2016,
+  "value": 1.117231963992
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2017,
+  "value": 2.25261437620587
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2018,
+  "value": 2.60696965356362
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2019,
+  "value": 1.55009304966742
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2020,
+  "value": -8.97512622934723
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2021,
+  "value": 4.73603648206102
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2022,
+  "value": 2.75228761004381
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2023,
+  "value": 0.184015548469745
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2024,
+  "value": 1.61444564976986
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "",
+  "unit": "",
+  "country": "TUN",
+  "year": 2025,
+  "value": 2.49311010666248
+ }
+]

@@ -127,7 +127,30 @@ def main(argv=None):
     p.add_argument("--egp-dep", type=float, default=10.0)
     p.add_argument("--out", default="out")
     p.add_argument("--offline", action="store_true", help="force labelled fallback")
+    p.add_argument("--list", action="store_true", help="list real series in ../data")
+    p.add_argument("--indicator", help="print one real series by code")
+    p.add_argument("--backtest", help="expanding-window backtest for a WDI code")
+    p.add_argument("--demo", action="store_true", help="build out/demo.html + accountability log")
     a = p.parse_args(argv)
+    if a.list or a.indicator or a.backtest or a.demo:
+        import analytics as A
+        if a.list:
+            for c in A.catalogue():
+                print(f"{c['source']:28s} {c['code']:22s} {c['first']}-{c['last']} n={c['n']:3d} {c['en']}")
+            return 0
+        if a.indicator:
+            for fname in ("egypt_worldbank","egypt_imf_weo","global_energy_eia"):
+                rows=A.load_rows(fname); s=A.series(rows,a.indicator,"GLOBAL" if fname=="global_energy_eia" else "EGY")
+                if s:
+                    print(fname,a.indicator); [print(y,round(v,4)) for y,v in s]; return 0
+            print("not found in local real data:",a.indicator); return 2
+        if a.backtest:
+            bt=A.backtest(A.series(A.load_rows("egypt_worldbank"),a.backtest))
+            print(json.dumps({m:{k:v[k] for k in ("n","mae","rmse","bias")} for m,v in bt.items()},indent=1))
+            print("Rule: forecast for year t uses only data < t (zero lookahead).")
+            return 0
+        if a.demo:
+            import demo; print("Built",demo.build(a.out)); return 0
     if a.offline:
         data, source = {k: list(v) for k, v in FALLBACK.items()}, "FALLBACK cached sample (--offline) — labelled demo data, NOT live"
     else:

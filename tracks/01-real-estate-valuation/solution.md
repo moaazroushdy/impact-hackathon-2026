@@ -1,3 +1,8 @@
+> **V2 REAL-DATA UPGRADE (2026-12-14):** prototype now runs on 1,000 real
+> CC-BY-4.0 listings (850 usable), real holdout MedAPE 23.8% (apt 20.5%),
+> Dec-2026 market anchors + CAPMAS/NUCA/Law 88/2025. See data/DATA_CARD.md,
+> GITHUB_RESEARCH.md, SUBMISSION.md, QC.md. Synthetic claims below are superseded.
+
 # قيمة QIMA — Evidence-First Valuation for Government
 **RE-01 Smart Real Estate Valuation · ITIDA Impact Hackathon 2026 · Phase 1 concept**
 *QIMA = قيمة (value). Tagline: «كل رقم له دليل» — every number ships with its evidence.*

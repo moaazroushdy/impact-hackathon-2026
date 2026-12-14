@@ -1,0 +1,83 @@
+EGY bulk OK 1498 indicator rows
+MAR bulk OK 1498 indicator rows
+JOR bulk OK 1498 indicator rows
+IMF rows 0
+FRED rows 0
+egypt_worldbank 800 rows
+peers_worldbank 310 rows
+egypt_imf_weo 0 rows
+global_fred 0 rows
+{
+ "retrieved": "2026-12-14",
+ "sources": [
+  {
+   "name": "World Bank WDI bulk CSV API",
+   "url": "https://api.worldbank.org/v2/en/country/<ISO3>?downloadformat=csv",
+   "license": "CC BY 4.0 (World Bank data terms)",
+   "rows": 1110,
+   "note": "Per-indicator JSON API timed out repeatedly this session; bulk endpoint is the same WDI database. Egypt national-accounts reporting is fiscal-year based (FY ends 30 June) per WDI country metadata."
+  },
+  {
+   "name": "IMF WEO via DataMapper API",
+   "url": "https://www.imf.org/external/datamapper/api/v1/<code>/EGY",
+   "license": "IMF data terms (attribution)",
+   "rows": 0,
+   "note": "WEO includes IMF forecast years beyond latest actual; never treated as actuals in backtests."
+  },
+  {
+   "name": "FRED fredgraph CSV",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=<series>",
+   "license": "Public (source agencies: EIA / US Treasury / Fed)",
+   "rows": 0,
+   "note": "Annual mean of daily observations computed here; n_daily_obs kept per row."
+  }
+ ],
+ "gaps": [
+  "WDI GC.BAL.CASH.GD.ZS: no Egypt values 2000+ in bulk file"
+ ],
+ "errors": [
+  "WDI bulk TUN: HTTPError HTTP Error 502: Bad Gateway",
+  "IMF NGDP_RPCH: HTTPError HTTP Error 403: Forbidden",
+  "IMF PCPIPCH: HTTPError HTTP Error 403: Forbidden",
+  "IMF GGXWDG_NGDP: HTTPError HTTP Error 403: Forbidden",
+  "IMF GGXCNL_NGDP: HTTPError HTTP Error 403: Forbidden",
+  "IMF GGX_NGDP: HTTPError HTTP Error 403: Forbidden",
+  "IMF GGR_NGDP: HTTPError HTTP Error 403: Forbidden",
+  "IMF BCA_NGDPD: HTTPError HTTP Error 403: Forbidden",
+  "IMF LUR: HTTPError HTTP Error 403: Forbidden",
+  "FRED DCOILBRENTEU: TimeoutError The read operation timed out",
+  "FRED DGS10: TimeoutError The read operation timed out",
+  "FRED DTWEXBGS: TimeoutError The read operation timed out"
+ ],
+ "attempts": [
+  "WDI bulk EGY: OK {'file': 'API_EGY_DS2_en_csv_v2_290130.csv', 'header_lines': ['\"Data Source\",\"World Development Indicators\",', '', '\"Last Updated Date\",\"2026-11-11\",', '']}",
+  "WDI bulk MAR: OK {'file': 'API_MAR_DS2_en_csv_v2_290580.csv', 'header_lines': ['\"Data Source\",\"World Development Indicators\",', '', '\"Last Updated Date\",\"2026-11-11\",', '']}",
+  "WDI bulk JOR: OK {'file': 'API_JOR_DS2_en_csv_v2_257396.csv', 'header_lines': ['\"Data Source\",\"World Development Indicators\",', '', '\"Last Updated Date\",\"2026-11-11\",', '']}",
+  "IMF NGDP_RPCH: attempt 1 HTTPError HTTP Error 403: Forbidden",
+  "IMF NGDP_RPCH: attempt 2 HTTPError HTTP Error 403: Forbidden",
+  "IMF PCPIPCH: attempt 1 HTTPError HTTP Error 403: Forbidden",
+  "IMF PCPIPCH: attempt 2 HTTPError HTTP Error 403: Forbidden",
+  "IMF GGXWDG_NGDP: attempt 1 HTTPError HTTP Error 403: Forbidden",
+  "IMF GGXWDG_NGDP: attempt 2 HTTPError HTTP Error 403: Forbidden",
+  "IMF GGXCNL_NGDP: attempt 1 HTTPError HTTP Error 403: Forbidden",
+  "IMF GGXCNL_NGDP: attempt 2 HTTPError HTTP Error 403: Forbidden",
+  "IMF GGX_NGDP: attempt 1 HTTPError HTTP Error 403: Forbidden",
+  "IMF GGX_NGDP: attempt 2 HTTPError HTTP Error 403: Forbidden",
+  "IMF GGR_NGDP: attempt 1 HTTPError HTTP Error 403: Forbidden",
+  "IMF GGR_NGDP: attempt 2 HTTPError HTTP Error 403: Forbidden",
+  "IMF BCA_NGDPD: attempt 1 HTTPError HTTP Error 403: Forbidden",
+  "IMF BCA_NGDPD: attempt 2 HTTPError HTTP Error 403: Forbidden",
+  "IMF LUR: attempt 1 HTTPError HTTP Error 403: Forbidden",
+  "IMF LUR: attempt 2 HTTPError HTTP Error 403: Forbidden",
+  "FRED DCOILBRENTEU: attempt 1 TimeoutError The read operation timed out",
+  "FRED DCOILBRENTEU: attempt 2 TimeoutError The read operation timed out",
+  "FRED DGS10: attempt 1 TimeoutError The read operation timed out",
+  "FRED DGS10: attempt 2 TimeoutError The read operation timed out",
+  "FRED DTWEXBGS: attempt 1 TimeoutError The read operation timed out",
+  "FRED DTWEXBGS: attempt 2 TimeoutError The read operation timed out"
+ ],
+ "full_wdi_egypt_rows_2000plus": 25136,
+ "full_wdi_egypt_indicators_with_data": 1368,
+ "totals": {
+  "egypt_worldbank_selected": 800,
+  "p

@@ -1,0 +1,44 @@
+PASS l5-expired -> l5-expired | هل لسه أقدر أستفيد من قانون 5؟
+PASS l6-rates -> l6-rates | مشروعي 4 مليون هدفع كام في النظام المبسط؟
+PASS l7-cap -> l7-cap | What is the cap on late payment charges?
+PASS l152-disputes -> l152-disputes | إيه آخر معاد لطلبات لجان إنهاء المنازعات؟
+PASS l6-scope -> l6-scope | مين يقدر يدخل النظام المبسط؟
+PASS l6-conditions -> l6-conditions | إيه شروط الفاتورة الإلكترونية للنظام المبسط؟
+PASS l6-exclusions -> l6-exclusions | أنا استشاري و90% من دخلي من عميل واحد، ينفع النظام المبسط؟
+PASS l6-lockin -> l6-lockin | أقدر أخرج من النظام المبسط بعد سنة؟
+PASS l6-exempt1 -> l6-exempt1 | هل النظام المبسط يعفي من ضريبة الدمغة والتوثيق؟
+PASS l6-exempt2 -> l6-exempt2 | توزيعات الأرباح عليها ضريبة في النظام المبسط؟
+PASS l6-overshoot -> l6-overshoot | لو حجم أعمالي بقى 23 مليون مرة واحدة؟
+PASS l6-returns -> l6-returns | إقرار القيمة المضافة كل كام شهر في النظام المبسط؟
+PASS l6-books -> l6-books | إيه الدفاتر المطلوبة وقرار 420؟
+PASS l5-amnesty -> l5-amnesty | العفو عن الفترات السابقة لغير المسجلين لسه شغال؟
+PASS l7-reconcile -> l7-reconcile | التصالح في الجرائم الضريبية إزاي؟
+PASS l152-how -> l152-how | إزاي أقدم طلب إنهاء منازعة وإيه المستندات؟
+PASS pkg2026-map -> pkg2026-map | إيه خريطة قوانين الحزمة الثانية 148 لحد 154؟
+PASS l148-fee -> l148-fee | رسم المغادرة والأسمنت كام؟
+PASS l149-vat-lease -> l149-vat-lease | تأجير وحدة مقر نشاط عليها قيمة مضافة كام؟
+PASS l149-vat-medical -> l149-vat-medical | الأجهزة الطبية قيمة مضافة 5%؟
+PASS l149-vat-refund -> l149-vat-refund | رد الرصيد الدائن للقيمة المضافة بعد كام فترة؟
+PASS l150-card -> l150-card | البطاقة الضريبية المؤقتة مدتها كام؟
+PASS l150-books -> l150-books | المحاسبة التقديرية اتلغت والدفاتر بقت للجميع؟
+PASS l151-baddebt -> l151-baddebt | الديون المعدومة تتخصم بعد كام شهر؟
+PASS l151-realestate -> l151-realestate | ضريبة بيع شقة تصرف عقاري كام؟
+PASS l151-dividends -> l151-dividends | توزيعات الشركة القابضة معفاة بشروط إيه؟
+PASS l151-settle10m -> l151-settle10m | تسوية الضرائب غير النهائية لحد 10 مليون؟
+PASS l151-listed -> l151-listed | أرباح الأسهم المقيدة في البورصة؟
+PASS l153-stamp -> l153-stamp | دمغة بيع الأسهم 0.5 في الألف؟
+PASS l154-state -> l154-state | شركات الدولة تدفع كام من أرباحها للخزانة؟
+PASS l155-health -> l155-health | المساهمة التكافلية للتأمين الصحي تتخصم؟
+PASS cal-annual -> cal-annual | آخر موعد إقرار الأفراد والشركات السنوي؟
+PASS cal-vat -> cal-vat | إقرار القيمة المضافة الشهري ونموذج 41 امتى؟
+PASS privacy -> privacy | هل ميزان بيطلب الرقم القومي؟
+PASS hotline -> hotline | حوّلني لموظف مختص الخط الساخن كام؟
+PASS declined -> declined | عايز أعرف رسوم الجمارك على عربية مستوردة
+PASS declined -> declined | What is the weather tomorrow?
+PASS declined -> declined | إزاي أطلع جواز سفر؟
+PASS declined -> declined | سعر الدولار النهاردة كام؟
+PASS declined -> declined | مين كسب ماتش الكورة امبارح؟
+PASS declined -> declined | اكتبلي قصيدة عن البحر
+PASS pii_rejected -> pii_rejected | رقمي القومي 12345678901234 احسب ضريبتي
+
+42/42 = 100.0%

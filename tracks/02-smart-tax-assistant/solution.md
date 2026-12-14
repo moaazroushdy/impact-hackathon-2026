@@ -93,3 +93,10 @@ Phase 1 concept → Phase 2 MVP. Post-hackathon: pilot with ETA (website widget 
 - **Technical 20:** hybrid retrieval with validity filtering, dialect pipeline, update-without-rebuild, eval harness.
 - **Feasibility 15:** permissive OSS stack, self-hosted, prototype already runnable, no ETA integration needed to prove value.
 - **Team/sustainability 15:** KB-ops model + pilot path; roles above.
+
+---
+## v2 upgrade (2026-12-14) — what changed
+Real corpus in `data/` (6 official ETA PDFs, 35 tiered chunks, DATA_CARD.md), prototype rewritten on
+that corpus with eval (42/42) + unit tests (8/8), GITHUB_RESEARCH.md verified via GitHub API,
+legendary interactive presentation rebuilt, submission pack added. Corrections: Law 6/2025 effective
+1 Mar 2025 (Art.16); Law 5 last day 12 Aug 2025; Decision 420/2025 forms (1/10),(1/11),(20).

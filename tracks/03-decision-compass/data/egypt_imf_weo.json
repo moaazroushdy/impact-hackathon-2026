@@ -1,0 +1,2822 @@
+[
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": -1.110336
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": -0.032658
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 0.680467
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 2.281494
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 4.125406
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 3.092196
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 1.5517
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 1.655536
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 0.520092
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": -2.230932
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": -1.877021
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": -2.457472
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": -3.445471
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": -2.107693
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": -0.853889
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": -3.46813
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": -5.642765
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": -5.831646
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": -2.265688
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": -3.426893
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": -2.919206
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": -4.355395
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": -3.48279
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": -1.196082
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": -5.43104
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": -4.230109
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2026,
+  "value": -4.408214
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2027,
+  "value": -4.875917
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2028,
+  "value": -3.918996
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2029,
+  "value": -3.124484
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2030,
+  "value": -2.797588
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "BCA_NGDPD",
+  "indicator_en": "Current account balance (IMF WEO)",
+  "indicator_ar": "الحساب الجاري (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2031,
+  "value": -2.748037
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 27.312705
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 26.792212
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 24.155848
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 24.908987
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 24.356082
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 23.622641
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 27.18588
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 26.362052
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 26.639245
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 26.330697
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 23.91089
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 20.948459
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 19.719869
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 20.607031
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 23.168913
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 20.894943
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 19.172042
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 20.654553
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 19.656097
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 19.302209
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 18.226764
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 18.587899
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 19.197767
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 16.973229
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 15.816462
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 16.115019
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2026,
+  "value": 16.511808
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2027,
+  "value": 17.871078
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2028,
+  "value": 17.970953
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2029,
+  "value": 17.592947
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2030,
+  "value": 17.528741
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGR_NGDP",
+  "indicator_en": "General govt revenue (IMF WEO)",
+  "indicator_ar": "إيرادات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2031,
+  "value": 17.510239
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 1.320278
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": -1.069825
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": -6.767788
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": -5.72907
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": -5.7622
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": -6.687293
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": -7.35456
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": -4.898811
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": -6.049312
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": -6.19544
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": -7.44682
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": -9.600046
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": -9.471082
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": -12.279326
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": -10.722664
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": -10.370482
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": -11.796149
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": -9.898381
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": -8.974733
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": -7.595343
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": -7.468626
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": -6.955299
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": -5.744635
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": -5.768157
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": -7.117605
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": -6.554989
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2026,
+  "value": -11.403546
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2027,
+  "value": -8.86112
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2028,
+  "value": -7.653776
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2029,
+  "value": -4.717368
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2030,
+  "value": -3.507177
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXCNL_NGDP",
+  "indicator_en": "General govt net lending/borrowing (IMF WEO)",
+  "indicator_ar": "صافي إقراض/اقتراض الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2031,
+  "value": -2.882051
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 71.687352
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 79.146243
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 85.776013
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 97.094864
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 96.511849
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 98.262557
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 85.924229
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 76.267557
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 66.760615
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 69.450038
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 69.589541
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 72.829976
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 69.861625
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 79.81205
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 80.874041
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 83.753677
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 91.586298
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 97.800323
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 87.949081
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 80.092066
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 86.222475
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 89.902601
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 88.533527
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 95.929532
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 90.925933
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 86.833479
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2026,
+  "value": 83.979207
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2027,
+  "value": 82.922248
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2028,
+  "value": 81.357867
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2029,
+  "value": 77.988215
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2030,
+  "value": 74.978658
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGXWDG_NGDP",
+  "indicator_en": "General govt gross debt (IMF WEO)",
+  "indicator_ar": "الدين الحكومي الإجمالي (صندوق النقد)",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2031,
+  "value": 71.473913
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 25.992427
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 27.862037
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 30.923636
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 30.638058
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 30.118282
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 30.309935
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 34.54044
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 31.260864
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 32.688557
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 32.526137
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 31.35771
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 30.548505
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 29.190952
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 32.886357
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 33.891576
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 31.265425
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 30.96819
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 30.552934
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 28.63083
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 26.897552
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 25.695391
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 25.543198
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 24.942402
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 22.741386
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 22.934067
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 22.670008
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2026,
+  "value": 27.915354
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2027,
+  "value": 26.732197
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2028,
+  "value": 25.624729
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2029,
+  "value": 22.310315
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2030,
+  "value": 21.035919
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "GGX_NGDP",
+  "indicator_en": "General govt total expenditure (IMF WEO)",
+  "indicator_ar": "إجمالي مصروفات الحكومة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2031,
+  "value": 20.39229
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 8.994709
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 8.80829
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 10.050251
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 11.27451
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 10.526316
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 11.46789
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 10.917031
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": 9.205021
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 8.676051
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 9.366749
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 9.209655
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": 10.379334
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": 12.372755
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 12.991793
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 13.365148
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 12.858984
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 12.705064
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": 12.24505
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": 10.931645
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 8.612151
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 8.296158
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 7.291933
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 7.324255
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": 7.185155
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": 7.373744
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "LUR",
+  "indicator_en": "Unemployment rate (IMF WEO)",
+  "indicator_ar": "البطالة (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2025,
+  "value": 7.330743
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2000,
+  "value": 104752120000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2001,
+  "value": 102272825000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2002,
+  "value": 90261486000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2003,
+  "value": 85163500000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2004,
+  "value": 82854875000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2005,
+  "value": 94127278000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2006,
+  "value": 112901947000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2007,
+  "value": 137055278000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2008,
+  "value": 170796635000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2009,
+  "value": 198316208000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2010,
+  "value": 230024066000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2011,
+  "value": 247726080000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2012,
+  "value": 294482245000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2013,
+  "value": 303194014000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2014,
+  "value": 321634375000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2015,
+  "value": 350119483000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2016,
+  "value": 351442966000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2017,
+  "value": 246825700000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2018,
+  "value": 263156312000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2019,
+  "value": 317894338000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2020,
+  "value": 382525258000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2021,
+  "value": 423300334000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2022,
+  "value": 475231026000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2023,
+  "value": 393827559000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2024,
+  "value": 383105243000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2025,
+  "value": 364638351000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2026,
+  "value": 442886040000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2027,
+  "value": 486185356000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2028,
+  "value": 515550363000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2029,
+  "value": 565490885000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2030,
+  "value": 612780772000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDPD",
+  "indicator_en": "GDP, current prices (IMF WEO)",
+  "indicator_ar": "الناتج المحلي (صندوق النقد)",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2031,
+  "value": 664996799000.0
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 5.383305
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 3.524087
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 3.185509
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 3.193455
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 4.092072
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 4.471744
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 6.843838
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": 7.087827
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 7.156284
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 4.6736
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 5.147235
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": 1.764572
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": 2.2262
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 3.301944
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 2.930292
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 4.360188
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 4.339725
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": 4.189549
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": 5.327491
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 5.549245
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 3.576259
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 3.251987
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 6.651345
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": 3.760281
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": 2.398801
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2025,
+  "value": 4.392387
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2026,
+  "value": 5.132624
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2027,
+  "value": 4.728668
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2028,
+  "value": 4.965729
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2029,
+  "value": 5.539782
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2030,
+  "value": 4.843687
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "NGDP_RPCH",
+  "indicator_en": "Real GDP growth (IMF WEO)",
+  "indicator_ar": "نمو الناتج الحقيقي (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2031,
+  "value": 4.795649
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 2.849176
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 2.417236
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 2.257568
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 3.411942
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 8.151383
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 8.703454
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 4.2922
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": 10.882469
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 11.741613
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 16.160971
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 11.65796
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": 11.05639
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": 8.691796
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 6.915545
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 10.093494
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 10.987868
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 10.212367
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": 23.533579
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": 20.851015
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 13.874917
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 5.700475
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 4.499724
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 8.500268
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": 24.392398
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": 33.301655
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2025,
+  "value": 20.419375
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2026,
+  "value": 13.275754
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2027,
+  "value": 14.827668
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2028,
+  "value": 8.943932
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2029,
+  "value": 6.518503
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2030,
+  "value": 5.779386
+ },
+ {
+  "source": "IMF WEO via SDMX API",
+  "code": "PCPIPCH",
+  "indicator_en": "Inflation, avg consumer prices (IMF WEO)",
+  "indicator_ar": "التضخم (صندوق النقد)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2031,
+  "value": 5.440852
+ }
+]

@@ -1,0 +1,8002 @@
+[
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": -0.972570273448986
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": -0.401718427655422
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 0.730979150171549
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 4.66231377245509
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 4.97788419534309
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 2.34529559888579
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 2.45322162862231
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 0.315552631578947
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": -0.868821887213847
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": -1.7707391095759
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": -2.05668307641306
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": -2.32378812632193
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": -2.49788021735236
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": -1.22513249838744
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": -1.94849131455399
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": -5.23529137853431
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": -6.16465951871263
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": -3.19681566782461
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": -2.93164483711978
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": -3.20758543154937
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": -3.70903990583373
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": -4.38240299812
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": -2.2100904275198
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": -3.17338763053557
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": -5.68596234093522
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BN.CAB.XOKA.GD.ZS",
+  "indicator_en": "Current account balance (% GDP)",
+  "indicator_ar": "الحساب الجاري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": -3.81547628555514
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 1.23699720670391
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 0.527384722609423
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 0.759753233043019
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 0.295683832335329
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 1.59083618380383
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 5.99551598885794
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 9.34856726566294
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 8.87633606337272
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 5.8314126186488
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 3.54835118019574
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 2.91601657550141
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": -0.204542848807527
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 1.00234071774049
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 1.45343420769727
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 1.50925042253521
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 2.10258128401326
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 2.43856278142762
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 2.98301550917695
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 3.10040077579187
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 2.82732944960686
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 1.52462948997172
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 1.20617861055665
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 2.39118080969079
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 2.48546400695984
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 11.9719351009449
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.KLT.DINV.WD.GD.ZS",
+  "indicator_en": "FDI net inflows (% GDP)",
+  "indicator_ar": "الاستثمار الأجنبي المباشر",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 4.23066505478546
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 2.85661217289033
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 3.01123334262615
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 3.39780812879388
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 3.68782754491018
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 4.24041046775191
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 5.59589671309192
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 4.96108547838757
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 5.86930961331901
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 5.33969849246231
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 3.7799170984456
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 5.68677117520305
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 6.06988425351907
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 6.89188511375172
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 6.18272925177381
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 6.40402291079812
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 5.56383108965179
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 5.59207795083782
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 9.96018840777921
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 9.71698574857486
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 8.40388463187991
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 7.71274724506713
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 7.4144321712116
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 5.94293350334715
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 4.93326946835969
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 7.59757024437157
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "BX.TRF.PWKR.DT.GD.ZS",
+  "indicator_en": "Personal remittances received (% GDP)",
+  "indicator_ar": "تحويلات العاملين",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 11.3667005342464
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2000,
+  "value": 29.1131629897976
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2001,
+  "value": 28.9519148015051
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2002,
+  "value": 34.7758073358793
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2003,
+  "value": 37.9647391187506
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2004,
+  "value": 39.932777399896
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2005,
+  "value": 34.1709865390891
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2006,
+  "value": 28.7198171663694
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2007,
+  "value": 26.2754193898617
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2008,
+  "value": 20.6509779642834
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2009,
+  "value": 18.6989882049007
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2010,
+  "value": 17.1398328233133
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2011,
+  "value": 15.3045735135741
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2012,
+  "value": 14.6882170370204
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2013,
+  "value": 16.5535232659838
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2014,
+  "value": 13.9974510758591
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2015,
+  "value": 15.4051981741087
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2016,
+  "value": 21.0925125171645
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2017,
+  "value": 34.6919180019951
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2018,
+  "value": 38.8030756564648
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2019,
+  "value": 37.3489969946404
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2020,
+  "value": 35.590128380727
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2021,
+  "value": 35.4226186491885
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2022,
+  "value": 35.3929466188598
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2023,
+  "value": 44.4302765478944
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2024,
+  "value": 41.9892220045772
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.DOD.DECT.GN.ZS",
+  "indicator_en": "External debt stocks (% GNI)",
+  "indicator_ar": "الدين الخارجي",
+  "unit": "% GNI",
+  "country": "EGY",
+  "year": 2025,
+  "value": 47.0125531003821
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2000,
+  "value": 9.82184245423005
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2001,
+  "value": 11.3351186768631
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2002,
+  "value": 12.129230120039
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2003,
+  "value": 13.0019618837427
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2004,
+  "value": 8.02054452496271
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2005,
+  "value": 7.11055001524523
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2006,
+  "value": 6.33500589645902
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2007,
+  "value": 6.06217473515417
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2008,
+  "value": 5.69173482221757
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2009,
+  "value": 6.50737885638473
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2010,
+  "value": 6.20585586236374
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2011,
+  "value": 7.90373143898773
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2012,
+  "value": 6.63780065733429
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2013,
+  "value": 7.63424208287306
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2014,
+  "value": 12.6710840180894
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2015,
+  "value": 9.9839043978676
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2016,
+  "value": 19.5077376049778
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2017,
+  "value": 15.374609552091
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2018,
+  "value": 16.3202291993064
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2019,
+  "value": 16.5785458613963
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2020,
+  "value": 30.6174389186683
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2021,
+  "value": 31.0927324067646
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2022,
+  "value": 23.1340191259293
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2023,
+  "value": 30.3947236888145
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2024,
+  "value": 49.1184794573476
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "DT.TDS.DECT.EX.ZS",
+  "indicator_en": "Total debt service (% exports)",
+  "indicator_ar": "خدمة الدين",
+  "unit": "% exports",
+  "country": "EGY",
+  "year": 2025,
+  "value": 29.8063248600311
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2000,
+  "value": -23.171586326496
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2001,
+  "value": -17.8384305035007
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2002,
+  "value": -19.2749309841277
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2003,
+  "value": -19.3177818006608
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2004,
+  "value": -11.4646376712171
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2005,
+  "value": -22.4873418367752
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2006,
+  "value": -20.9366266869949
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2007,
+  "value": -19.3303597950051
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2008,
+  "value": -21.0799337182716
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2009,
+  "value": -16.9654067497651
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2010,
+  "value": -15.282542001041
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2011,
+  "value": -9.09167679579822
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2012,
+  "value": -3.82393802190275
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2013,
+  "value": 0.751073873510622
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2014,
+  "value": 8.09014484118877
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2015,
+  "value": 12.8611145617055
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2016,
+  "value": 19.0539897872735
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2017,
+  "value": 14.1299263679386
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2018,
+  "value": 4.99573458891528
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2019,
+  "value": -0.517452285416386
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2020,
+  "value": -0.499057284767575
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2021,
+  "value": 1.30172122687443
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2022,
+  "value": 7.30609515892947
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2023,
+  "value": 15.5883427701565
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "EG.IMP.CONS.ZS",
+  "indicator_en": "Energy imports, net (% energy use)",
+  "indicator_ar": "صافي واردات الطاقة",
+  "unit": "% energy use",
+  "country": "EGY",
+  "year": 2024,
+  "value": 26.3658861735418
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2000,
+  "value": 13785040867.624
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2001,
+  "value": 13598234040.4968
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2002,
+  "value": 14076054422.9979
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2003,
+  "value": 14603576021.3741
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2004,
+  "value": 15338514716.8957
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2005,
+  "value": 21856784928.5555
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2006,
+  "value": 26006845068.1543
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2007,
+  "value": 32214421786.3476
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2008,
+  "value": 34330505048.3925
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2009,
+  "value": 34896678266.342
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2010,
+  "value": 37028506134.5559
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2011,
+  "value": 18637541110.4777
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2012,
+  "value": 15672467970.7727
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2013,
+  "value": 16536236826.4074
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2014,
+  "value": 14926998051.7397
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2015,
+  "value": 15858887325.7755
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2016,
+  "value": 23642691705.9677
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2017,
+  "value": 36400242555.8255
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2018,
+  "value": 41839242990.7097
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2019,
+  "value": 44568837112.0669
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2020,
+  "value": 38972812936.6707
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2021,
+  "value": 39824388217.3615
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2022,
+  "value": 32143926008.4606
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2023,
+  "value": 33070180836.1374
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2024,
+  "value": 44921341018.4659
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.CD",
+  "indicator_en": "Total reserves (current US$)",
+  "indicator_ar": "الاحتياطي الدولي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2025,
+  "value": 48875494539.2689
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2000,
+  "value": 6.92773642731753
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2001,
+  "value": 7.45748900818792
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2002,
+  "value": 8.25026634670868
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2003,
+  "value": 8.55089573372284
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2004,
+  "value": 6.63684137548041
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2005,
+  "value": 7.32906037591455
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2006,
+  "value": 7.36480504492886
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2007,
+  "value": 6.95056522562451
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2008,
+  "value": 5.97060049450949
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2009,
+  "value": 7.35827452765158
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2010,
+  "value": 6.70121378987163
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2011,
+  "value": 3.28531568230902
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2012,
+  "value": 2.48779534146602
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2013,
+  "value": 2.73003963526373
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2014,
+  "value": 2.21204888604566
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2015,
+  "value": 2.59707505474828
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2016,
+  "value": 3.88541069587349
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2017,
+  "value": 5.72306111855627
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2018,
+  "value": 5.85734270401284
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2019,
+  "value": 5.83923947440236
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2020,
+  "value": 5.56473451430895
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2021,
+  "value": 4.38225643427728
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2022,
+  "value": 3.32738146369501
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2023,
+  "value": 3.87390992001781
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2024,
+  "value": 4.53950764706677
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FI.RES.TOTL.MO",
+  "indicator_en": "Total reserves (months of imports)",
+  "indicator_ar": "الاحتياطي",
+  "unit": "months imports",
+  "country": "EGY",
+  "year": 2025,
+  "value": 4.35960492991794
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 76.7418994413408
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 82.3782826874826
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 87.8365003958828
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 96.6788502994012
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 96.6786258633835
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 97.137842448468
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 97.3873117113486
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 96.2064140574651
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 88.4042515689559
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 83.1559011993859
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 80.7455617272054
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 75.7939119305135
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 69.7154590593826
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 74.6118357615808
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 75.4426483751864
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 77.9858778916977
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 98.136132366497
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 87.6024678721874
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 77.765221186773
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 73.4545303449416
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 79.9747249270848
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 87.3864940734796
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 94.3926097523093
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 87.4174690822081
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 83.6993696393462
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FM.LBL.BMNY.GD.ZS",
+  "indicator_en": "Broad money (% GDP)",
+  "indicator_ar": "السيولة المحلية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 77.3467530741677
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 2.68380535348546
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 2.26975720475955
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 2.73723855000334
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 4.50777636319303
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 11.2706193320519
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 4.86939696871988
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 7.64452644526434
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": 9.31896905799229
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 18.3168316831684
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 11.7634954386443
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 11.2651882653185
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": 10.0649259874818
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": 7.11172943343082
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 9.4697198106492
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 10.0702154687481
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 10.370490343517
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 13.8136062148289
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": 29.5066083940038
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": 14.4014657807421
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 9.15279959324803
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 5.04493288977538
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 5.21404940513042
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 13.8956609775177
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": 33.8847763115546
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": 28.2705899322082
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FP.CPI.TOTL.ZG",
+  "indicator_en": "Inflation, consumer prices (annual %)",
+  "indicator_ar": "التضخم (أسعار المستهلك)",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2025,
+  "value": 14.0735136645933
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 13.2158333333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 13.2916666666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 13.7916666666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 13.5333333333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 13.375
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 13.1416666666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 12.6
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": 12.5083333333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 12.325
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 11.975
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 11.0083333333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": 11.0333333333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": 12.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 12.2916666666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 11.7083333333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 11.625
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 13.6
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": 18.175
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": 18.3166666666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 16.1166666666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 11.3666666666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 9.425
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 10.5833333333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": 17.7583333333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.LEND",
+  "indicator_en": "Lending interest rate (%)",
+  "indicator_ar": "سعر فائدة الإقراض",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": 24.2916666666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 8.919600974251
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 11.2145133756356
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 10.3000319450926
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 6.3270259482789
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 1.52690342781043
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 6.52364099101758
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 4.88079671780393
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": -0.0776285947741143
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 0.107853155649855
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 0.710036320532945
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 0.818721618042144
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": -0.563878054302818
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": -6.26271950290427
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 3.29215715259605
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 0.414129139682314
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 1.54106846010719
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 6.9220113553922
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": -8.75819408123533
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": -2.35870301322634
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 2.19909578209043
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 4.88781543118292
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 4.36620669861811
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 0.142669652322023
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": -5.64166239964291
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FR.INR.RINR",
+  "indicator_en": "Real interest rate (%)",
+  "indicator_ar": "سعر الفائدة الحقيقي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": -7.03099094109377
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 51.9532784475154
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 54.9311402286033
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 54.6553972024281
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 53.897628742515
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 54.0429142798269
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 51.1654340531105
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 49.2909797353084
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 45.5152215665951
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 42.7975137803462
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 36.0927133507004
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 33.0722952214189
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 31.1549232899382
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 27.3884497295039
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 26.2224394958043
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 25.6066805392918
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 26.3163937603049
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 34.1348626252639
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 27.0698246737254
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 24.2952790707642
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 22.8487308972761
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 25.7894742547866
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 28.2307543894277
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 30.847002116672
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 29.2578215393463
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 27.5692279729149
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "FS.AST.PRVT.GD.ZS",
+  "indicator_en": "Domestic credit to private sector (% GDP)",
+  "indicator_ar": "الائتمان للقطاع الخاص",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 25.8412480093151
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.DOD.TOTL.GD.ZS",
+  "indicator_en": "Central government debt (% GDP)",
+  "indicator_ar": "دين الحكومة المركزية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 85.7885338345865
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 24.349696489839
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 25.4311377245509
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 24.6404286008654
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 24.2916620241411
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 28.1389833252388
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 27.1170918367347
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 27.6239352317141
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 26.9200729226636
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 24.7838223106249
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 21.9307417402086
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 20.2282199796979
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 21.4163083207912
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 19.8767136150235
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.REV.XGRT.GD.ZS",
+  "indicator_en": "Revenue, excl. grants (% GDP)",
+  "indicator_ar": "الإيرادات بدون منح",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 20.9886247391464
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 13.4077593032462
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 13.3499401197605
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 13.8359777457243
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 14.068635097493
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 15.8295127084345
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 15.3498523093448
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 15.3205248464545
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 15.6613605833813
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 14.1300762473065
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 14.0086354022318
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 12.3849047590613
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 13.4980649322726
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 12.2201408450704
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.TAX.TOTL.GD.ZS",
+  "indicator_en": "Tax revenue (% GDP)",
+  "indicator_ar": "الإيرادات الضريبية",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 12.5192110970171
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2002,
+  "value": 21.1293696468899
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2003,
+  "value": 21.7613016242789
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2004,
+  "value": 22.1977525551979
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2005,
+  "value": 22.4232384374299
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2006,
+  "value": 19.7871999381574
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2007,
+  "value": 18.6561837177481
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2008,
+  "value": 16.4592981937796
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2009,
+  "value": 15.1640682237685
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2010,
+  "value": 20.5023891270984
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2011,
+  "value": 25.2846525842816
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2012,
+  "value": 26.7728204319723
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2013,
+  "value": 33.5278975911524
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2014,
+  "value": 30.6852322625376
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.RV.ZS",
+  "indicator_en": "Interest payments (% revenue)",
+  "indicator_ar": "مدفوعات الفوائد",
+  "unit": "% revenue",
+  "country": "EGY",
+  "year": 2015,
+  "value": 33.25445457568
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2002,
+  "value": 19.665065282244
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2003,
+  "value": 20.7925477377687
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2004,
+  "value": 21.0859853332209
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2005,
+  "value": 20.2089647363532
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2006,
+  "value": 17.2010542481219
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2007,
+  "value": 17.560305150653
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2008,
+  "value": 15.0853305376009
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2009,
+  "value": 13.958581501277
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2010,
+  "value": 17.8615837104332
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2011,
+  "value": 19.0798082369558
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2012,
+  "value": 19.4397903688734
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2013,
+  "value": 22.5897666592664
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2014,
+  "value": 22.7221711517273
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.INTP.ZS",
+  "indicator_en": "Interest payments (% expense)",
+  "indicator_ar": "مدفوعات الفوائد من المصروفات",
+  "unit": "% expense",
+  "country": "EGY",
+  "year": 2015,
+  "value": 24.2332160259881
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 27.2483504882555
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 27.3324550898204
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 26.8903770863383
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 27.3888579387187
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 32.7636716852841
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 29.3352309344791
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 30.3182043551089
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 30.0771253118403
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 28.8602519476214
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 29.1899277952009
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 28.6894966262614
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 32.2017308105784
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 32.9206291079812
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "GC.XPN.TOTL.GD.ZS",
+  "indicator_en": "Expense (% GDP)",
+  "indicator_ar": "المصروفات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 30.2303694913867
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 2.5512651398
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 2.9855685603
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 3.2784547965
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 3.1772852701
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 2.8775312365
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 2.7142204066
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 2.6062186026
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 2.3796346751
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 2.1807854854
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 2.0326450431
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 1.9529670517
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 1.8370255114
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 1.6481757927
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 1.610056977
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 1.6896948357
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 1.7231474283
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 1.6666051524
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 1.4220317003
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 1.2499661964
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 1.1809717968
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 1.1224755033
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 1.1220092714
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 1.0147559656
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 0.8089187071
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 0.6667691706
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "MS.MIL.XPND.GD.ZS",
+  "indicator_en": "Military expenditure (% GDP)",
+  "indicator_ar": "الإنفاق العسكري",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 0.6055802166
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 11.2025874742723
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 11.318650683022
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 12.5890736342043
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 12.6706586826347
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 12.7549969091284
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 12.7390900649954
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 12.2875182127246
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 11.3319011815252
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 10.8877721943049
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 11.3509882939935
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 11.163600198906
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 11.4506600539713
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 11.1781214545889
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 11.3523973339067
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 11.849765258216
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 11.7598919759401
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 11.4268841809995
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 9.57903662572827
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 7.94222279370794
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 7.2855611150822
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 7.5399018301206
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 7.55804355330102
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 7.26809053235575
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 6.78850660732221
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 6.27031988169153
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.CON.GOVT.ZS",
+  "indicator_en": "Govt final consumption (% GDP)",
+  "indicator_ar": "الاستهلاك الحكومي",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 5.44546266582856
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 16.2011173184358
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 17.4797881237803
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 18.3161784111903
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 21.7964071856287
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 28.2299608489594
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 30.3435468895079
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 29.9498138254816
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 30.249731471536
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 33.0429927414852
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 24.9568221070812
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 21.3492458146859
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 20.5674276128656
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 16.3969666208873
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 17.0178456245969
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 14.2441314553991
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 13.1838454928598
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 10.3454639403558
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 15.0140868185672
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 17.984655608418
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 16.6440314510365
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 12.4727757370868
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 10.5611502153652
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 15.0870258208479
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 19.1060913405676
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 16.3762422101126
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.EXP.GNFS.ZS",
+  "indicator_en": "Exports of goods & services (% GDP)",
+  "indicator_ar": "الصادرات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 19.8200284513845
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 22.8168185827698
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 22.330638416504
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 22.6708894167326
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 24.3832335329341
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 29.5899443643107
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 32.6090993500464
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 31.5687226809131
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 34.828141783029
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 38.6376326074819
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 31.596622529265
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 26.5871042599039
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 24.6882065494858
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 24.3148026512211
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 23.3551924317351
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 22.6760563380282
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 21.6620974671631
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 19.9010851110947
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 27.8180475395935
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 27.9263640649779
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 24.4799857040743
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 19.6534798296655
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 19.295823265447
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 21.8960790564233
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 21.3443094314355
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2024,
+  "value": 23.2245098772607
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NE.IMP.GNFS.ZS",
+  "indicator_en": "Imports of goods & services (% GDP)",
+  "indicator_ar": "الواردات",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2025,
+  "value": 31.5143194274435
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 3.9444069943829
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 1.86769984238948
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 3.16557906647942
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 6.77749360596222
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 11.6699083416978
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 6.21272950687732
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 7.35997773068566
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": 12.5957398239341
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 12.2039844619929
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 11.1855422667248
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 10.1068646296619
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": 11.6629763517622
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": 19.4828774699412
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 8.7126745748715
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 11.2476245030618
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 9.93088973044884
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 6.24566313330115
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": 29.5184798350164
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": 21.1748208165379
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 13.6180959117792
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 6.17693409749245
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 4.84715643253217
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 10.4257892437454
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": 24.7990758719001
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": 33.6915042171892
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.DEFL.KD.ZG",
+  "indicator_en": "GDP deflator inflation",
+  "indicator_ar": "تضخم معامل انكماش الناتج",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2025,
+  "value": 24.9630903162388
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2000,
+  "value": 99838543960.0763
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2001,
+  "value": 96684636118.5984
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2002,
+  "value": 85146067415.7303
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2003,
+  "value": 80288461538.4615
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2004,
+  "value": 78782467532.4675
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2005,
+  "value": 89660339660.3397
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2006,
+  "value": 107426086956.522
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2007,
+  "value": 130437828371.278
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2008,
+  "value": 162818181818.182
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2009,
+  "value": 189147005444.646
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2010,
+  "value": 218983666061.706
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2011,
+  "value": 235989672977.625
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2012,
+  "value": 279116666666.667
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2013,
+  "value": 288434108527.132
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2014,
+  "value": 305595408895.265
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2015,
+  "value": 329366576819.407
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2016,
+  "value": 332441717791.411
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2017,
+  "value": 248362771739.13
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2018,
+  "value": 262588632526.73
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2019,
+  "value": 318678815489.749
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2020,
+  "value": 383817841547.099
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2021,
+  "value": 424671765455.704
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2022,
+  "value": 476747720364.742
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2023,
+  "value": 395926071447.591
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2024,
+  "value": 389059910593.1
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.CD",
+  "indicator_en": "GDP (current US$)",
+  "indicator_ar": "الناتج المحلي",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2025,
+  "value": 365254630179.737
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 6.37000382991766
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 3.53525197391507
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 2.39020402675627
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 3.19345473756772
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 4.09207161019908
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 4.4717444710621
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 6.84383819369884
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": 7.08782742675582
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 7.15628356711522
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 4.67359980000663
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 5.14723485746742
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": 1.76457194806041
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": 2.22619979818487
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 2.18546605363386
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 2.91591188052836
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 4.37201907781687
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 4.34664345601914
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": 4.18122099961562
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": 5.33110861887155
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 5.55209307084222
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 3.55016483883115
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 3.29064601193245
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 6.58784560870467
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": 3.76028052279247
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": 2.3991692678251
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.MKTP.KD.ZG",
+  "indicator_en": "GDP growth (annual %)",
+  "indicator_ar": "نمو الناتج المحلي",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2025,
+  "value": 4.39201068570188
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2000,
+  "value": 1366.09274372613
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2001,
+  "value": 1295.1374184163
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2002,
+  "value": 1116.82884626213
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2003,
+  "value": 1031.27556291284
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2004,
+  "value": 991.255689145253
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2005,
+  "value": 1105.53920713903
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2006,
+  "value": 1298.97900203124
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2007,
+  "value": 1547.74170735909
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2008,
+  "value": 1896.21594269779
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2009,
+  "value": 2161.63964573927
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2010,
+  "value": 2455.08194645282
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2011,
+  "value": 2590.64384891965
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2012,
+  "value": 2996.0677072015
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2013,
+  "value": 3025.52563552448
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2014,
+  "value": 3133.39102265541
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2015,
+  "value": 3306.98159414141
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2016,
+  "value": 3270.6287768197
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2017,
+  "value": 2395.10333299491
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2018,
+  "value": 2484.70315630508
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2019,
+  "value": 2962.98892023003
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2020,
+  "value": 3511.11381026379
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2021,
+  "value": 3827.35415374308
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2022,
+  "value": 4233.30783744856
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2023,
+  "value": 3456.78965212363
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2024,
+  "value": 3338.47371043679
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "NY.GDP.PCAP.CD",
+  "indicator_en": "GDP per capita (current US$)",
+  "indicator_ar": "نصيب الفرد من الناتج",
+  "unit": "US$",
+  "country": "EGY",
+  "year": 2025,
+  "value": 3085.80712036204
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2000,
+  "value": 3.47205
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2001,
+  "value": 3.973
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2002,
+  "value": 4.49966666666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2003,
+  "value": 5.850875
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2004,
+  "value": 6.19624166666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2005,
+  "value": 5.77883333333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2006,
+  "value": 5.73316666666666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2007,
+  "value": 5.63543333333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2008,
+  "value": 5.43249999999999
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2009,
+  "value": 5.54455330862977
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2010,
+  "value": 5.6219429176105
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2011,
+  "value": 5.93282765151515
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2012,
+  "value": 6.05605833333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2013,
+  "value": 6.87032499999999
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2014,
+  "value": 7.07760856060606
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2015,
+  "value": 7.69125833333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2016,
+  "value": 10.0254007885464
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2017,
+  "value": 17.7825335150635
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2018,
+  "value": 17.7672904218106
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2019,
+  "value": 16.7705818428763
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2020,
+  "value": 15.7591729166666
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2021,
+  "value": 15.6445272777113
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2022,
+  "value": 19.1604397412204
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2023,
+  "value": 30.626413698031
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2024,
+  "value": 45.29926
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "PA.NUS.FCRF",
+  "indicator_en": "Official exchange rate (EGP/US$)",
+  "indicator_ar": "سعر الصرف الرسمي",
+  "unit": "EGP/US$",
+  "country": "EGY",
+  "year": 2025,
+  "value": 49.2277558333333
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SE.XPD.TOTL.GD.ZS",
+  "indicator_en": "Govt expenditure on education (% GDP)",
+  "indicator_ar": "الإنفاق على التعليم",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 4.94563007354736
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SE.XPD.TOTL.GD.ZS",
+  "indicator_en": "Govt expenditure on education (% GDP)",
+  "indicator_ar": "الإنفاق على التعليم",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 4.67072010040283
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SE.XPD.TOTL.GD.ZS",
+  "indicator_en": "Govt expenditure on education (% GDP)",
+  "indicator_ar": "الإنفاق على التعليم",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 4.79442977905273
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SE.XPD.TOTL.GD.ZS",
+  "indicator_en": "Govt expenditure on education (% GDP)",
+  "indicator_ar": "الإنفاق على التعليم",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 4.00178003311157
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SE.XPD.TOTL.GD.ZS",
+  "indicator_en": "Govt expenditure on education (% GDP)",
+  "indicator_ar": "الإنفاق على التعليم",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 3.68460988998413
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SE.XPD.TOTL.GD.ZS",
+  "indicator_en": "Govt expenditure on education (% GDP)",
+  "indicator_ar": "الإنفاق على التعليم",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 3.76082992553711
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2000,
+  "value": 1.73206902
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2001,
+  "value": 1.84800243
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2002,
+  "value": 1.8990773
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2003,
+  "value": 1.66768789
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2004,
+  "value": 1.57912993
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2005,
+  "value": 1.5893116
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2006,
+  "value": 1.74427283
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2007,
+  "value": 1.56855941
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2008,
+  "value": 1.53611362
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2009,
+  "value": 1.53461063
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2010,
+  "value": 1.36768734
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2011,
+  "value": 1.47460115
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2012,
+  "value": 1.28014243
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2013,
+  "value": 1.36696446
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2014,
+  "value": 1.41039252
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2015,
+  "value": 1.58139753
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2016,
+  "value": 1.56636381
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2017,
+  "value": 1.65595341
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2018,
+  "value": 1.35182929
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2019,
+  "value": 1.29722774
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2020,
+  "value": 1.32617092
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2021,
+  "value": 1.73679698
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2022,
+  "value": 1.68629062
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SH.XPD.GHED.GD.ZS",
+  "indicator_en": "Domestic govt health expenditure (% GDP)",
+  "indicator_ar": "الإنفاق الحكومي على الصحة",
+  "unit": "% GDP",
+  "country": "EGY",
+  "year": 2023,
+  "value": 1.57523489
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2000,
+  "value": 8.98
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2001,
+  "value": 9.26
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2002,
+  "value": 10.01
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2003,
+  "value": 10.91
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2004,
+  "value": 10.32
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2005,
+  "value": 11.049
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2006,
+  "value": 10.49
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2007,
+  "value": 8.8
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2008,
+  "value": 8.517
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2009,
+  "value": 9.087
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2010,
+  "value": 8.757
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2011,
+  "value": 11.849
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2012,
+  "value": 12.597
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2013,
+  "value": 13.154
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2014,
+  "value": 13.105
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2015,
+  "value": 13.052
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2016,
+  "value": 12.45
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2017,
+  "value": 11.767
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2018,
+  "value": 9.855
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2019,
+  "value": 7.851
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2020,
+  "value": 7.974
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2021,
+  "value": 7.441
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2022,
+  "value": 6.546
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2023,
+  "value": 6.753
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2024,
+  "value": 6.817
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SL.UEM.TOTL.ZS",
+  "indicator_en": "Unemployment (% labour force)",
+  "indicator_ar": "البطالة",
+  "unit": "%",
+  "country": "EGY",
+  "year": 2025,
+  "value": 6.781
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2000,
+  "value": 73083284.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2001,
+  "value": 74652029.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2002,
+  "value": 76239137.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2003,
+  "value": 77853548.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2004,
+  "value": 79477443.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2005,
+  "value": 81101004.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2006,
+  "value": 82700403.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2007,
+  "value": 84276225.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2008,
+  "value": 85864789.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2009,
+  "value": 87501636.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2010,
+  "value": 89196072.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2011,
+  "value": 91093059.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2012,
+  "value": 93161001.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2013,
+  "value": 95333553.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2014,
+  "value": 97528654.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2015,
+  "value": 99597342.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2016,
+  "value": 101644589.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2017,
+  "value": 103696057.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2018,
+  "value": 105682094.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2019,
+  "value": 107553158.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2020,
+  "value": 109315124.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2021,
+  "value": 110957008.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2022,
+  "value": 112618250.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2023,
+  "value": 114535772.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2024,
+  "value": 116538258.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "SP.POP.TOTL",
+  "indicator_en": "Population, total",
+  "indicator_ar": "السكان",
+  "unit": "persons",
+  "country": "EGY",
+  "year": 2025,
+  "value": 118365995.0
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2000,
+  "value": 25.2034726323746
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2001,
+  "value": 26.0571570364759
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2002,
+  "value": 27.8437606403488
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2003,
+  "value": 25.0155801266211
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2004,
+  "value": 22.5458565929967
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2005,
+  "value": 20.0824862300595
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2006,
+  "value": 19.0625220502884
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2007,
+  "value": 20.4260386290611
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2008,
+  "value": 17.8963919007814
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2009,
+  "value": 17.8887870071632
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2010,
+  "value": 19.1408398397826
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2011,
+  "value": 23.7536654802803
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2012,
+  "value": 22.4231286293974
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2013,
+  "value": 17.5098909058737
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2014,
+  "value": 20.8840359685848
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2015,
+  "value": 19.4566174058816
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2016,
+  "value": 20.3753156142534
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2017,
+  "value": 20.284907436335
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2018,
+  "value": 18.3309787934642
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2019,
+  "value": 20.9318510685966
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2020,
+  "value": 23.1079323874633
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2021,
+  "value": 21.2684759245502
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2022,
+  "value": 22.1214154443618
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2023,
+  "value": 21.6972770278526
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2024,
+  "value": 20.4434848356971
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FOOD.ZS.UN",
+  "indicator_en": "Food imports (% merchandise imports)",
+  "indicator_ar": "واردات الغذاء",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2025,
+  "value": 19.053134525845
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2000,
+  "value": 7.58487691222193
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2001,
+  "value": 4.92428812378692
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2002,
+  "value": 3.97551517938764
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2003,
+  "value": 5.16802502540454
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2004,
+  "value": 8.57255289794661
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2005,
+  "value": 13.5031593280445
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2006,
+  "value": 16.3478325168947
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2007,
+  "value": 14.7468482737958
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2008,
+  "value": 10.7997951338663
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2009,
+  "value": 9.86243816096906
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2010,
+  "value": 13.4491771950164
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2011,
+  "value": 14.8901167103602
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2012,
+  "value": 18.6900763693542
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2013,
+  "value": 13.9359908409495
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2014,
+  "value": 13.7497269031516
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2015,
+  "value": 15.6945972404555
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2016,
+  "value": 15.1702855048148
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2017,
+  "value": 17.3208889263006
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2018,
+  "value": 17.1786739821232
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2019,
+  "value": 13.9684984857126
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2020,
+  "value": 9.8589254351278
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2021,
+  "value": 12.0821091359056
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2022,
+  "value": 15.4996428099948
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2023,
+  "value": 14.9839933486814
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2024,
+  "value": 17.9457381562454
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TM.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel imports (% merchandise imports)",
+  "indicator_ar": "واردات الوقود",
+  "unit": "% merch. imports",
+  "country": "EGY",
+  "year": 2025,
+  "value": 21.4408088834064
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2000,
+  "value": 41.9128863608293
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2001,
+  "value": 40.4973736835231
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2002,
+  "value": 33.5758472614446
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2003,
+  "value": 43.0771531636003
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2004,
+  "value": 43.1044662663056
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2005,
+  "value": 51.2725247920002
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2006,
+  "value": 55.4576130325556
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2007,
+  "value": 52.2178046042278
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2008,
+  "value": 43.9609378227177
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2009,
+  "value": 28.5311081758902
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2010,
+  "value": 28.675015261694
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2011,
+  "value": 29.2504485443273
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2012,
+  "value": 30.1290625343441
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2013,
+  "value": 26.0844601901547
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2014,
+  "value": 23.3551757931695
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2015,
+  "value": 17.8713832773737
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2016,
+  "value": 13.7657934284608
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2017,
+  "value": 19.3528393471568
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2018,
+  "value": 24.5436332078061
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2019,
+  "value": 26.465801966271
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2020,
+  "value": 20.6229583667758
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2021,
+  "value": 31.6971100561669
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2022,
+  "value": 35.9532117277136
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2023,
+  "value": 18.1531616111814
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2024,
+  "value": 12.4540426829027
+ },
+ {
+  "source": "World Bank WDI",
+  "code": "TX.VAL.FUEL.ZS.UN",
+  "indicator_en": "Fuel exports (% merchandise exports)",
+  "indicator_ar": "صادرات الوقود",
+  "unit": "% merch. exports",
+  "country": "EGY",
+  "year": 2025,
+  "value": 9.78541200531768
+ }
+]

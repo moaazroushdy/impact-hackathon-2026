@@ -1,0 +1,1369 @@
+code,indicator_en,n_obs_2000plus,first_year,last_year,latest_value
+VC.IDP.NWDS,"Internally displaced persons, new displacement associated with disasters (number of cases)",8,2008,2023,8.0
+TX.VAL.TRAN.ZS.WT,Transport services (% of commercial service exports),26,2000,2025,28.5312782506735
+TX.VAL.OTHR.ZS.WT,"Computer, communications and other services (% of commercial service exports)",26,2000,2025,13.9971178718796
+TX.VAL.MRCH.RS.ZS,"Merchandise exports by the reporting economy, residual (% of total merchandise exports)",24,2000,2023,0.0131104149473855
+TX.VAL.MRCH.R3.ZS,Merchandise exports to low- and middle-income economies in Latin America & the Caribbean (% of total merchandise exports),24,2000,2023,1.78819942205925
+TX.VAL.MRCH.HI.ZS,Merchandise exports to high-income economies (% of total merchandise exports),24,2000,2023,56.800017224381
+TX.VAL.MANF.ZS.UN,Manufactures exports (% of merchandise exports),26,2000,2025,47.8318913206188
+TX.VAL.FOOD.ZS.UN,Food exports (% of merchandise exports),26,2000,2025,21.584500552022
+TX.MNF.TECH.ZS.UN,Medium and high-tech exports (% manufactured exports),25,2000,2024,34.3104574339569
+TM.VAL.SERV.CD.WT,Commercial service imports (current US$),26,2000,2025,26943587500.0
+TM.VAL.MRCH.WL.CD,Merchandise imports by the reporting economy (current US$),24,2000,2023,73567733317.0
+TM.VAL.MRCH.R4.ZS,Merchandise imports from low- and middle-income economies in Middle East & North Africa (% of total merchandise imports),24,2000,2023,1.08389319617074
+TM.VAL.MRCH.OR.ZS,Merchandise imports from low- and middle-income economies outside region (% of total merchandise imports),24,2000,2023,36.6473513963355
+TM.VAL.MMTL.ZS.UN,Ores and metals imports (% of merchandise imports),26,2000,2025,5.87568042836365
+TM.VAL.FUEL.ZS.UN,Fuel imports (% of merchandise imports),26,2000,2025,21.4408088834064
+TM.TAX.TCOM.WM.FN.ZS,"Tariff rate, most favored nation, weighted mean, primary products (%)",20,2000,2019,21.09
+TM.TAX.TCOM.BR.ZS,"Bound rate, simple mean, primary products (%)",20,2000,2019,61.29
+TM.TAX.MRCH.SM.FN.ZS,"Tariff rate, most favored nation, simple mean, all products (%)",20,2000,2019,19.7
+TM.TAX.MANF.WM.FN.ZS,"Tariff rate, most favored nation, weighted mean, manufactured products (%)",20,2000,2019,16.43
+TM.TAX.MANF.BR.ZS,"Bound rate, simple mean, manufactured products (%)",20,2000,2019,28.2
+ST.INT.XPND.MP.ZS,"International tourism, expenditures (% of total imports)",21,2000,2020,3.55672549474079
+ST.INT.TRNX.CD,"International tourism, expenditures for passenger transport items (current US$)",21,2000,2020,69000000.0
+ST.INT.DPRT,"International tourism, number of departures",6,2009,2014,6180000.0
+SP.URB.TOTL,Urban population,26,2000,2025,50784126.0
+SP.RUR.TOTL,Rural population,26,2000,2025,67581869.0
+SP.REG.BRTH.RU.ZS,"Completeness of birth registration, rural (%)",2,2005,2014,99.3
+SP.POP.TOTL.MA.IN,"Population, male",26,2000,2025,59760496.0
+SP.POP.TECH.RD.P6,Technicians in R&D (per million people),12,2007,2018,369.55568
+SP.POP.DPND.OL,"Age dependency ratio, old (% of working-age population)",26,2000,2025,8.34412428923757
+SP.POP.80UP.FE.5Y,"Population ages 80 and above, female (% of female population)",26,2000,2025,0.63388932154643
+SP.POP.7074.FE.5Y,"Population ages 70-74, female (% of female population)",26,2000,2025,1.79912895204595
+SP.POP.65UP.MA.IN,"Population ages 65 and above, male",26,2000,2025,2695886.0
+SP.POP.6569.FE.5Y,"Population ages 65-69, female (% of female population)",26,2000,2025,2.56107963520625
+SP.POP.5559.FE.5Y,"Population ages 55-59, female (% of female population)",26,2000,2025,3.84299176430526
+SP.POP.4549.FE.5Y,"Population ages 45-49, female (% of female population)",26,2000,2025,5.3924709351933
+SP.POP.3539.FE.5Y,"Population ages 35-39, female (% of female population)",26,2000,2025,7.1792469508706
+SP.POP.2529.FE.5Y,"Population ages 25-29, female (% of female population)",26,2000,2025,7.61113730982821
+SP.POP.1564.TO,"Population ages 15-64, total",26,2000,2025,74774809.0
+SP.POP.1564.FE.IN,"Population ages 15-64, female",26,2000,2025,36833198.0
+SP.POP.1014.FE.5Y,"Population ages 10-14, female (% of female population)",26,2000,2025,10.7335729706866
+SP.POP.0014.TO,"Population ages 0-14, total",26,2000,2025,37351883.0
+SP.POP.0014.FE.IN,"Population ages 0-14, female",26,2000,2025,18228884.0
+SP.M18.2024.FE.ZS,Women who were first married by age 18 (% of women ages 20-24),6,2000,2021,15.8
+SP.DYN.TO65.MA.ZS,"Survival to age 65, male (% of cohort)",25,2000,2024,71.553983
+SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",25,2000,2024,71.806
+SP.DYN.IMRT.FE.IN,"Mortality rate, infant, female (per 1,000 live births)",25,2000,2024,19.2
+SP.DYN.CBRT.IN,"Birth rate, crude (per 1,000 people)",25,2000,2024,20.915
+SN.ITK.DEFC.ZS,Prevalence of undernourishment (% of population),24,2001,2024,8.4
+SH.SVR.WAST.MA.ZS,"Prevalence of severe wasting, weight for height, male (% of children under 5)",5,2003,2021,1.5
+SH.STA.WAST.FE.ZS,"Prevalence of wasting, weight for height, female (% of children under 5)",5,2003,2021,3.2
+SH.STA.SUIC.MA.P5,"Suicide mortality rate, male (per 100,000 male population)",22,2000,2021,0.92
+SH.STA.STNT.ME.MA.ZS,"Prevalence of stunting, height for age, male (modeled estimate, % of children under 5)",25,2000,2024,13.6
+SH.STA.SMSS.ZS,People using safely managed sanitation services (% of population),25,2000,2024,57.3358101507241
+SH.STA.POIS.P5.FE,"Mortality rate attributed to unintentional poisoning, female (per 100,000 female population)",22,2000,2021,0.22
+SH.STA.OWGH.ME.MA.ZS,"Prevalence of overweight, weight for height, male (modeled estimate, % of children under 5)",25,2000,2024,11.9
+SH.STA.ORTH,Diarrhea treatment (% of children under 5 who received ORS packet),5,2000,2014,28.4
+SH.STA.ODFC.RU.ZS,"People practicing open defecation, rural (% of rural population)",25,2000,2024,0.0
+SH.STA.MALN.MA.ZS,"Prevalence of underweight, weight for age, male (% of children under 5)",5,2003,2021,3.6
+SH.STA.HYGN.RU.ZS,"People with basic handwashing facilities including soap and water, rural (% of rural population)",25,2000,2024,94.2132099039795
+SH.STA.BRTC.ZS,Births attended by skilled health staff (% of total),6,2000,2021,97.1
+SH.STA.BASS.RU.ZS,"People using at least basic sanitation services, rural (% of rural population)",25,2000,2024,94.9061117398518
+SH.STA.AIRP.MA.P5,"Mortality rate attributed to household and ambient air pollution, age-standardized, male (per 100,000 male population)",1,2019,2019,125.5
+SH.SGR.CRSK.ZS,Risk of catastrophic expenditure for surgical care (% of people at risk),20,2003,2022,26.6
+SH.PRG.ANEM,Prevalence of anemia among pregnant women (%),24,2000,2023,36.3
+SH.MED.PHYS.ZS,"Physicians (per 1,000 people)",8,2003,2020,0.671
+SH.IMM.MEAS,"Immunization, measles (% of children ages 12-23 months)",25,2000,2024,97.0
+SH.HIV.INCD.ZS,"Incidence of HIV, ages 15-49 (per 1,000 uninfected population ages 15-49)",25,2000,2024,0.1
+SH.HIV.INCD.TL,Adults (ages 15+) and children (ages 0-14) newly infected with HIV,25,2000,2024,6300.0
+SH.HIV.1524.MA.ZS,"Prevalence of HIV, male (% ages 15-24)",25,2000,2024,0.1
+SH.H2O.BASW.RU.ZS,"People using at least basic drinking water services, rural (% of rural population)",25,2000,2024,96.267801486174
+SH.DYN.NCOM.MA.ZS,"Mortality from CVD, cancer, diabetes or CRD between exact ages 30 and 70, male (%)",22,2000,2021,30.8
+SH.DYN.MORT,"Mortality rate, under-5 (per 1,000 live births)",25,2000,2024,22.4
+SH.DYN.1519,"Probability of dying among adolescents ages 15-19 years (per 1,000)",25,2000,2024,3.7
+SH.DTH.NMRT,Number of neonatal deaths,25,2000,2024,33761.0
+SH.DTH.IMRT,Number of infant deaths,25,2000,2024,50279.0
+SH.DTH.1014,Number of deaths ages 10-14 years,25,2000,2024,4388.0
+SH.ANM.NPRG.ZS,Prevalence of anemia among non-pregnant women (% of women ages 15-49),24,2000,2023,32.5
+SH.ALC.PCAP.LI,"Total alcohol consumption per capita (liters of pure alcohol, projected estimates, 15+ years of age)",21,2000,2020,0.13
+SG.VAW.NEGL.ZS,Women who believe a husband is justified in beating his wife when she neglects the children (%),3,2005,2014,24.1
+SG.VAW.1549.ZS,Proportion of women subjected to physical and/or sexual violence in the last 12 months (% of ever-partnered women ages 15-49),1,2014,2014,14.0
+SE.XPD.CSEC.ZS,"Current education expenditure, secondary (% of total expenditure in secondary public institutions)",3,2017,2022,86.5977325439453
+SE.TER.ENRR.FE,"School enrollment, tertiary, female (% gross)",25,2001,2025,38.6212946913569
+SE.TER.CUAT.ST.MA.ZS,"Educational attainment, at least completed short-cycle tertiary, population 25+, male (%) (cumulative)",16,2006,2023,19.2627989333948
+SE.TER.CUAT.MS.FE.ZS,"Educational attainment, at least Master's or equivalent, population 25+, female (%) (cumulative)",2,2017,2023,0.359261991789433
+SE.TER.CUAT.BA.ZS,"Educational attainment, at least Bachelor's or equivalent, population 25+, total (%) (cumulative)",2,2021,2023,18.0522908453089
+NE.GDI.TOTL.CN,Gross capital formation (current LCU),26,2000,2025,2337900000000.0
+NE.GDI.STKB.CD,Changes in inventories (current US$),26,2000,2025,4329999971.80465
+NE.GDI.FTOT.KD,Gross fixed capital formation (constant 2015 US$),26,2000,2025,45845804757.4328
+NE.GDI.FPRV.CN,"Gross fixed capital formation, private sector (current LCU)",26,2000,2025,1198830600000.0
+NE.EXP.GNFS.KD,Exports of goods and services (constant 2015 US$),26,2000,2025,132106891779.799
+NE.DAB.TOTL.KN,Gross national expenditure (constant LCU),26,2000,2025,9327600000000.0
+NE.DAB.DEFL.ZS,Gross national expenditure deflator (base year varies by country),26,2000,2025,217.173763883528
+NE.CON.TOTL.KD,Final consumption expenditure (constant 2015 US$),26,2000,2025,496385359780.261
+NE.CON.PRVT.PP.KD,"Households and NPISHs Final consumption expenditure, PPP (constant 2021 international $)",26,2000,2025,1687230153729.65
+NE.CON.PRVT.KN,Households and NPISHs Final consumption expenditure (constant LCU),26,2000,2025,7636100000000.0
+NE.CON.PRVT.CN,Households and NPISHs Final consumption expenditure (current LCU),26,2000,2025,16931600000000.0
+NE.CON.GOVT.ZS,General government final consumption expenditure (% of GDP),26,2000,2025,5.44546266582856
+NE.CON.GOVT.CN,General government final consumption expenditure (current LCU),26,2000,2025,987600000000.0
+MS.MIL.XPND.GD.ZS,Military expenditure (% of GDP),26,2000,2025,0.6055802166
+MS.MIL.TOTL.P1,"Armed forces personnel, total",21,2000,2020,836000.0
+LP.LPI.OVRL.XQ,Logistics performance index: Overall (1=low to 5=high),7,2007,2022,3.1
+LP.LPI.CUST.XQ,Logistics performance index: Efficiency of customs clearance process (1=low to 5=high),7,2007,2022,2.8
+IT.NET.USER.MA.ZS,"Individuals using the Internet, male (% of male population)",9,2013,2022,79.2587
+IT.NET.BBND.P2,Fixed broadband subscriptions (per 100 people),23,2002,2024,11.6871225241757
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),25,2000,2024,97.1295066037455
+IS.RRS.TOTL.KM,Rail lines (total route-km),13,2000,2016,5153.0
+IS.AIR.GOOD.MT.K1,"Air transport, freight (million ton-km)",24,2000,2023,492.65497
+IQ.SPI.PIL3,Statistical performance indicators (SPI): Pillar 3 data products score  (scale 0-100),20,2005,2024,81.55625
+NE.GDI.STKB.CN,Changes in inventories (current LCU),26,2000,2025,215000000000.0
+NE.GDI.FTOT.KD.ZG,Gross fixed capital formation (annual % growth),26,2000,2025,-6.21342840813216
+NE.GDI.FPRV.ZS,"Gross fixed capital formation, private sector (% of GDP)",26,2000,2025,6.61015317431436
+NE.EXP.GNFS.KD.ZG,Exports of goods and services (annual % growth),26,2000,2025,23.6729787892528
+NE.DAB.TOTL.ZS,Gross national expenditure (% of GDP),26,2000,2025,111.694290976059
+NE.DAB.TOTL.CD,Gross national expenditure (current US$),26,2000,2025,407968569436.484
+NE.CON.TOTL.KD.ZG,Final consumption expenditure (annual % growth),26,2000,2025,8.39165471972609
+NE.CON.PRVT.ZS,Households and NPISHs final consumption expenditure (% of GDP),26,2000,2025,93.3580353105943
+NE.CON.PRVT.PC.KD,Households and NPISHs Final consumption expenditure per capita (constant 2015 US$),26,2000,2025,3747.25245204787
+NE.CON.PRVT.CN.AD,Households and NPISHs final consumption expenditure: linked series (current LCU),26,2000,2025,16931600000000.0
+NE.CON.PCAP.PP.CD,"Households and NPISHs Final consumption expenditure per capita, PPP (current international $)",26,2000,2025,18524.6523687104
+NE.CON.GOVT.KD,General government final consumption expenditure (constant 2015 US$),26,2000,2025,48083841820.6554
+MS.MIL.XPND.ZS,Military expenditure (% of general government expenditure),24,2002,2025,2.4505061383
+MS.MIL.TOTL.TF.ZS,Armed forces personnel (% of total labor force),21,2000,2020,2.76232770517875
+LP.LPI.TIME.XQ,Logistics performance index: Frequency with which shipments reach consignee within scheduled or expected time (1=low to 5=high),7,2007,2022,3.6
+LP.LPI.INFR.XQ,Logistics performance index: Quality of trade and transport-related infrastructure (1=low to 5=high),7,2007,2022,3.0
+IT.NET.USER.ZS,Individuals using the Internet (% of population),25,2000,2024,74.64839935
+IT.NET.SECR,Secure Internet servers,15,2010,2024,9580.0
+IT.MLT.MAIN,Fixed telephone subscriptions,25,2000,2024,13250171.0
+IS.SHP.GCNW.XQ,Liner shipping connectivity index (maximum value in 2004 = 100),16,2006,2021,66.6745889083
+IS.AIR.PSGR,"Air transport, passengers carried",24,2000,2023,16672111.302
+IQ.SPI.PIL4,Statistical performance indicators (SPI): Pillar 4 data sources score (scale 0-100),10,2015,2024,73.3333333333333
+IQ.SPI.OVRL,Statistical performance indicators (SPI): Overall score (scale 0-100),9,2016,2024,78.1379166666667
+FX.OWN.TOTL.MA.ZS,"Account ownership at a financial institution or with a mobile-money-service provider, male (% of population ages 15+)",4,2014,2024,45.9509692862618
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),26,2000,2025,25.8412480093151
+FR.INR.RISK,"Risk premium on lending (lending rate minus treasury bill rate, %)",25,2000,2024,-3.4395833333334
+FR.INR.DPST,Deposit interest rate (%),25,2000,2024,19.1583333333333
+FM.LBL.BMNY.ZG,Broad money growth (annual %),26,2000,2025,20.5504731516795
+FM.AST.PRVT.ZG.M3,Claims on private sector (annual growth as % of broad money),26,2000,2025,7.33704829921191
+FM.AST.DOMO.ZG.M3,Claims on other sectors of the domestic economy (annual growth as % of broad money),24,2002,2025,15.5528863475889
+FI.RES.TOTL.DT.ZS,Total reserves (% of total external debt),25,2000,2024,28.8007686002366
+FB.CBK.DPTR.P3,"Depositors with commercial banks (per 1,000 adults)",14,2011,2024,420.763294997531
+FB.ATM.TOTL.P5,"Automated teller machines (ATMs) (per 100,000 adults)",21,2004,2024,37.0583613111908
+ER.LND.PTLD.ZS,Terrestrial protected areas (% of total land area),13,2013,2025,13.1
+ER.H2O.FWTL.K3,"Annual freshwater withdrawals, total (billion cubic meters)",23,2000,2022,77.5
+ER.H2O.FWAG.ZS,"Annual freshwater withdrawals, agriculture (% of total freshwater withdrawal)",23,2000,2022,79.16129032
+ER.FSH.AQUA.MT,Aquaculture production (metric tons),25,2000,2024,1600134.0
+EN.URB.LCTY,Population in largest city,26,2000,2025,23074225.0
+EN.POP.EL5M.RU.ZS,Rural population living in areas where elevation is below 5 meters (% of total population),2,2000,2015,2.59400620324785
+EN.GHG.TOT.ZG.AR5,Total greenhouse gas emissions excluding LULUCF (% change from 1990),25,2000,2024,159.142559906049
+EN.GHG.N2O.PI.MT.CE.AR5,Nitrous oxide (N2O) emissions from Power Industry (Energy) (Mt CO2e),25,2000,2024,0.0727
+EN.GHG.N2O.FE.MT.CE.AR5,Nitrous oxide (N2O) emissions from Fugitive Emissions (Energy) (Mt CO2e),25,2000,2024,0.0798
+EN.GHG.CO2.ZG.AR5,Carbon dioxide (CO2) emissions (total) excluding LULUCF (% change from 1990),25,2000,2024,218.688218620031
+EN.GHG.CO2.RT.GDP.KD,Carbon intensity of GDP (kg CO2e per constant 2015 US$ of GDP),25,2000,2024,0.604821198151594
+EN.GHG.CO2.BU.MT.CE.AR5,Carbon dioxide (CO2) emissions from Building (Energy) (Mt CO2e),25,2000,2024,17.6701
+EN.GHG.CH4.TR.MT.CE.AR5,Methane (CH4) emissions from Transport (Energy) (Mt CO2e),25,2000,2024,0.5385
+EN.GHG.CH4.IC.MT.CE.AR5,Methane (CH4) emissions from Industrial Combustion (Energy) (Mt CO2e),25,2000,2024,0.0674
+EN.GHG.ALL.PC.CE.AR5,Total greenhouse gas emissions excluding LULUCF per capita (t CO2e/capita),25,2000,2024,3.31735008429592
+EN.CLC.MDAT.ZS,"Droughts, floods, extreme temperatures (% of population, average 1990-2009)",1,2009,2009,0.0122134765201198
+EN.ATM.PM25.MC.T3.ZS,"PM2.5 pollution, population exposed to levels exceeding WHO Interim Target-3 value (% of total)",10,2000,2017,100.0
+EG.USE.PCAP.KG.OE,Energy use (kg of oil equivalent per capita),25,2000,2024,883.225527063276
+EG.USE.COMM.FO.ZS,Fossil fuel energy consumption (% of total),25,2000,2024,94.27
+EG.GDP.PUSE.KO.PP,GDP per unit of energy use (PPP $ per kg of oil equivalent),25,2000,2024,21.6500478651531
+EG.ELC.RNEW.ZS,Renewable electricity output (% of total electricity output),22,2000,2021,12.1959401781537
+EG.ELC.LOSS.ZS,Electric power transmission and distribution losses (% of output),25,2000,2024,19.8744797400125
+EG.ELC.ACCS.ZS,Access to electricity (% of population),25,2000,2024,100.0
+EG.CFT.ACCS.ZS,Access to clean fuels and technologies for cooking (% of population),25,2000,2024,100.0
+DT.TDS.MLAT.CD,"Multilateral debt service (TDS, current US$)",26,2000,2025,6573303990.2
+DT.NFL.IFAD.CD,"Net official flows from UN agencies, IFAD (current US$)",24,2000,2023,-4625740.05126953
+DT.NFL.CERF.CD,"Net official flows from UN agencies, CERF (current US$)",1,2023,2023,5800103.18756104
+DT.DOD.PVLX.EX.ZS,"Present value of external debt (% of exports of goods, services and primary income)",1,2025,2025,127.172587779472
+DT.DOD.MIBR.CD,"PPG, IBRD (DOD, current US$)",26,2000,2025,12500902000.0
+DT.DOD.DSTC.CD,"External debt stocks, short-term (DOD, current US$)",26,2000,2025,34421070000.0
+DT.DOD.DIMF.CD,"Use of IMF credit (DOD, current US$)",26,2000,2025,12398117207.5
+DC.DAC.USAL.CD,"Net bilateral aid flows from DAC donors, United States (current US$)",24,2000,2023,217951599.121094
+DC.DAC.SVKL.CD,"Net bilateral aid flows from DAC donors, Slovak Republic (current US$)",5,2011,2023,1899155.02071381
+DC.DAC.NORL.CD,"Net bilateral aid flows from DAC donors, Norway (current US$)",24,2000,2023,4343234.06219482
+DC.DAC.KORL.CD,"Net bilateral aid flows from DAC donors, Korea, Rep. (current US$)",24,2000,2023,42214374.5422363
+DC.DAC.IRLL.CD,"Net bilateral aid flows from DAC donors, Ireland (current US$)",24,2000,2023,41145.0006067753
+VC.IHR.PSRC.FE.P5,"Intentional homicides, female (per 100,000 female)",11,2004,2021,0.538859110197425
+TX.VAL.TRVL.ZS.WT,Travel services (% of commercial service exports),26,2000,2025,54.4071796616035
+TX.VAL.SERV.CD.WT,Commercial service exports (current US$),26,2000,2025,33516900000.0
+TX.VAL.MRCH.WL.CD,Merchandise exports by the reporting economy (current US$),24,2000,2023,38976889904.0
+TX.VAL.MRCH.R4.ZS,Merchandise exports to low- and middle-income economies in Middle East & North Africa (% of total merchandise exports),24,2000,2023,16.6302399600508
+TX.VAL.MRCH.OR.ZS,Merchandise exports to low- and middle-income economies outside region (% of total merchandise exports),24,2000,2023,26.5566324006209
+TX.VAL.MMTL.ZS.UN,Ores and metals exports (% of merchandise exports),26,2000,2025,4.98944233019195
+TX.VAL.FUEL.ZS.UN,Fuel exports (% of merchandise exports),26,2000,2025,9.78541200531768
+TX.QTY.MRCH.XD.WD,Export volume index (2015 = 100),20,2005,2024,145.8
+TM.VAL.TRAN.ZS.WT,Transport services (% of commercial service imports),26,2000,2025,49.0286232299244
+TM.VAL.MRCH.WR.ZS,Merchandise imports from low- and middle-income economies within region (% of total merchandise imports),24,2000,2023,1.08389319617074
+TM.VAL.MRCH.R5.ZS,Merchandise imports from low- and middle-income economies in South Asia (% of total merchandise imports),24,2000,2023,4.20322610277494
+TM.VAL.MRCH.R1.ZS,Merchandise imports from low- and middle-income economies in East Asia & Pacific (% of total merchandise imports),24,2000,2023,18.7651425938523
+TM.VAL.MRCH.AL.ZS,Merchandise imports from economies in the Arab World (% of total merchandise imports),24,2000,2023,16.1389147356758
+TM.VAL.ICTG.ZS.UN,ICT goods imports (% total goods imports),25,2000,2024,3.2
+TM.UVI.MRCH.XD.WD,Import unit value index (2015 = 100),26,2000,2025,122.4
+TM.TAX.TCOM.SM.AR.ZS,"Tariff rate, applied, simple mean, primary products (%)",20,2000,2019,99.4
+TM.TAX.MRCH.WM.AR.ZS,"Tariff rate, applied, weighted mean, all products (%)",20,2000,2019,10.43
+TM.TAX.MRCH.BC.ZS,"Binding coverage, all products (%)",20,2000,2019,99.34
+TM.TAX.MANF.SM.AR.ZS,"Tariff rate, applied, simple mean, manufactured products (%)",20,2000,2019,4.85
+TG.VAL.TOTL.GD.ZS,Merchandise trade (% of GDP),26,2000,2025,40.7775802668696
+ST.INT.TVLR.CD,"International tourism, receipts for travel items (current US$)",21,2000,2020,4398000000.0
+ST.INT.RCPT.CD,"International tourism, receipts (current US$)",21,2000,2020,4874000000.0
+SP.URB.TOTL.IN.ZS,Urban population (% of total population),26,2000,2025,42.9043204925248
+SP.RUR.TOTL.ZG,Rural population growth (annual %),26,2000,2025,1.37440401169507
+SP.REG.BRTH.UR.ZS,"Completeness of birth registration, urban (%)",2,2005,2014,99.7
+SP.POP.TOTL.MA.ZS,"Population, male (% of total population)",26,2000,2025,50.4878918179828
+SP.POP.TOTL,"Population, total",26,2000,2025,118365995.0
+SP.POP.DPND.YG,"Age dependency ratio, young (% of working-age population)",26,2000,2025,49.9524953651169
+SP.POP.80UP.MA.5Y,"Population ages 80 and above, male (% of male population)",26,2000,2025,0.335497552894286
+SP.POP.7074.MA.5Y,"Population ages 70-74, male (% of male population)",26,2000,2025,1.3374428931902
+SP.POP.65UP.MA.ZS,"Population ages 65 and above, male (% of male population)",26,2000,2025,4.51114984480007
+SP.POP.6569.MA.5Y,"Population ages 65-69, male (% of male population)",26,2000,2025,2.14648571647134
+SP.POP.5559.MA.5Y,"Population ages 55-59, male (% of male population)",26,2000,2025,3.78130398868597
+SP.POP.4549.MA.5Y,"Population ages 45-49, male (% of male population)",26,2000,2025,5.44921100930296
+SP.POP.3539.MA.5Y,"Population ages 35-39, male (% of male population)",26,2000,2025,7.21774386894098
+SP.POP.2529.MA.5Y,"Population ages 25-29, male (% of male population)",26,2000,2025,7.80748630171582
+SP.POP.1564.TO.ZS,Population ages 15-64 (% of total population),26,2000,2025,63.1725431918709
+SP.POP.1564.FE.ZS,"Population ages 15-64, female (% of female population)",26,2000,2025,62.8493889285031
+SP.POP.1014.MA.5Y,"Population ages 10-14, male (% of male population)",26,2000,2025,11.0243036723148
+SP.POP.0014.TO.ZS,Population ages 0-14 (% of total population),26,2000,2025,31.5562617099458
+SP.POP.0014.FE.ZS,"Population ages 0-14, female (% of female population)",26,2000,2025,31.1043917568213
+SP.MTR.1519.ZS,Teenage mothers (% of women ages 15-19 who have had children or are currently pregnant),5,2000,2014,10.9
+SP.DYN.WFRT,Wanted fertility rate (births per woman),5,2000,2014,2.8
+SP.DYN.LE00.MA.IN,"Life expectancy at birth, male (years)",25,2000,2024,69.652
+SP.DYN.IMRT.IN,"Mortality rate, infant (per 1,000 live births)",25,2000,2024,20.8
+SP.DYN.CDRT.IN,"Death rate, crude (per 1,000 people)",25,2000,2024,5.506
+SP.ADO.TFRT,"Adolescent fertility rate (births per 1,000 women ages 15-19)",25,2000,2024,41.126
+SN.ITK.MSFI.ZS,Prevalence of moderate or severe food insecurity in the population (%),10,2015,2024,29.9
+SM.POP.FDIP,Forcibly displaced people,16,2010,2025,1098301.0
+SL.WAG.0714.MA.ZS,"Children in employment, wage workers, male (% of male children in employment, ages 7-14)",2,2005,2009,56.57
+SH.STA.STNT.ZS,"Prevalence of stunting, height for age (% of children under 5)",6,2000,2021,12.8
+SH.STA.STNT.MA.ZS,"Prevalence of stunting, height for age, male (% of children under 5)",6,2000,2021,13.0
+SH.STA.SMSS.RU.ZS,"People using safely managed sanitation services, rural (% of rural population)",25,2000,2024,48.4679329531193
+SH.STA.OWGH.ZS,"Prevalence of overweight, weight for height (% of children under 5)",5,2003,2021,10.1
+SH.STA.OWGH.MA.ZS,"Prevalence of overweight, weight for height, male (% of children under 5)",5,2003,2021,11.3
+SH.STA.ODFC.ZS,People practicing open defecation (% of population),25,2000,2024,0.0
+SH.STA.MMRT,"Maternal mortality ratio (modeled estimate, per 100,000 live births)",24,2000,2023,17.0
+SH.STA.HYGN.ZS,People with basic handwashing facilities including soap and water (% of population),25,2000,2024,92.3051773361228
+SH.STA.DIAB.ZS,Diabetes prevalence (% of population ages 20 to 79),2,2011,2024,22.4
+SH.STA.BASS.ZS,People using at least basic sanitation services (% of population),25,2000,2024,97.086129419198
+SH.STA.ANVC.ZS,Pregnant women receiving prenatal care (%),5,2000,2014,90.3
+SH.PRV.SMOK.FE,"Prevalence of current tobacco use, females (% of female adults)",9,2000,2024,0.4
+SH.MMR.RISK,Lifetime risk of maternal death (1 in: rate varies by country),24,2000,2023,2223.0
+SH.MLR.INCD.P3,"Incidence of malaria (per 1,000 population at risk)",25,2000,2024,0.0
+SH.IMM.HEPB,"Immunization, HepB3 (% of one-year-old children)",25,2000,2024,97.0
+SH.HIV.INCD.YG,Young people (ages 15-24) newly infected with HIV,25,2000,2024,1200.0
+SH.HIV.INCD,Adults (ages 15-49) newly infected with HIV,25,2000,2024,5800.0
+SH.HIV.0014,Children (0-14) living with HIV,25,2000,2024,940.0
+SH.H2O.BASW.ZS,People using at least basic drinking water services (% of population),25,2000,2024,97.2982426280194
+SH.DYN.NMRT,"Mortality rate, neonatal (per 1,000 live births)",25,2000,2024,13.9
+SH.DYN.MORT.MA,"Mortality rate, under-5, male (per 1,000 live births)",25,2000,2024,23.9
+SH.DYN.AIDS.FE.ZS,Women's share of population ages 15+ living with HIV (%),25,2000,2024,17.7274034051785
+SH.DYN.0509,"Probability of dying among children ages 5-9 years (per 1,000)",25,2000,2024,1.7
+SH.DTH.MORT,Number of under-five deaths,25,2000,2024,53943.0
+SH.DTH.2024,Number of deaths ages 20-24 years,25,2000,2024,8618.0
+SH.ANM.ALLW.ZS,Prevalence of anemia among women of reproductive age (% of women ages 15-49),24,2000,2023,32.7
+SG.VAW.REFU.ZS,Women who believe a husband is justified in beating his wife when she refuses sex with him (%),3,2005,2014,19.9
+SG.VAW.BURN.ZS,Women who believe a husband is justified in beating his wife when she burns the food (%),3,2005,2014,7.0
+SG.TIM.UWRK.FE,"Proportion of time spent on unpaid domestic and care work, female (% of 24 hour day)",1,2015,2015,22.36111
+SE.XPD.TOTL.GD.ZS,"Government expenditure on education, total (% of GDP)",6,2003,2008,3.76082992553711
+SE.TER.TCHR.FE.ZS,"Tertiary education, academic staff (% female)",13,2013,2025,50.8365749636781
+SE.TER.ENRL.TC.ZS,"Pupil-teacher ratio, tertiary",4,2003,2014,23.87107
+SE.TER.CUAT.MS.ZS,"Educational attainment, at least Master's or equivalent, population 25+, total (%) (cumulative)",2,2017,2023,0.380523930756063
+SE.TER.CUAT.DO.MA.ZS,"Educational attainment, Doctoral or equivalent, population 25+, male (%) (cumulative)",1,2017,2017,0.363590002059937
+SE.TER.CUAT.BA.FE.ZS,"Educational attainment, at least Bachelor's or equivalent, population 25+, female (%) (cumulative)",2,2021,2023,16.8312715531408
+SE.SEC.TCHR.FE.ZS,"Secondary education, teachers (% female)",15,2000,2024,50.9799091527161
+SE.SEC.TCAQ.UP.ZS,Trained teachers in upper secondary education (% of total teachers),7,2016,2024,84.7886503577966
+SE.SEC.TCAQ.LO.ZS,Trained teachers in lower secondary education (% of total teachers),7,2016,2024,86.4702248347904
+SE.SEC.PROG.ZS,Progression to secondary school (%),6,2000,2017,96.55541
+SE.SEC.UNER.LO.FE.ZS,"Adolescents out of school, female (% of female lower secondary school age)",11,2003,2024,6.18519163944018
+SE.SEC.TCAQ.ZS,Trained teachers in secondary education (% of total teachers),7,2016,2024,85.6737183340066
+SE.SEC.TCAQ.MA.ZS,"Trained teachers in secondary education, male (% of male teachers)",7,2016,2024,84.3678391959799
+SE.SEC.TCAQ.FE.ZS,"Trained teachers in secondary education, female (% of female teachers)",7,2016,2024,86.9293956203251
+SE.SEC.PRIV.ZS,"School enrollment, secondary, private (% of total secondary)",11,2003,2024,12.9623804092407
+SE.SEC.ENRR.MA,"School enrollment, secondary, male (% gross)",18,2000,2024,85.6933118909684
+SE.SEC.ENRL.VO,"Secondary education, vocational pupils",12,2001,2018,2018339.0
+SE.SEC.ENRL.GC.FE.ZS,"Secondary education, general pupils (% female)",11,2001,2018,50.25993
+SE.SEC.DURS,"Secondary education, duration (years)",26,2000,2025,6.0
+SE.SEC.CUAT.PO.ZS,"Educational attainment, at least completed post-secondary, population 25+, total (%) (cumulative)",6,2006,2023,21.5792297438373
+SE.SEC.CUAT.LO.MA.ZS,"Educational attainment, at least completed lower secondary, population 25+, male (%) (cumulative)",4,2006,2023,60.5501314051656
+SE.SEC.CMPT.LO.FE.ZS,"Lower secondary completion rate, female (% of relevant age group)",13,2003,2024,85.6912574079374
+SE.PRM.UNER.MA,"Children out of school, primary, male",15,2000,2024,289060.0
+SE.PRM.TENR.MA,"Adjusted net enrollment rate, primary, male (% of primary school age children)",5,2000,2012,98.31666
+SE.PRM.TCHR,"Primary education, teachers",19,2000,2024,483053.0
+SE.PRM.REPT.ZS,"Repeaters, primary, total (% of total enrollment)",14,2000,2018,2.11227
+SE.PRM.PRSL.MA.ZS,"Persistence to last grade of primary, male (% of cohort)",10,2000,2020,99.5185928344727
+SE.PRM.PRS5.FE.ZS,"Persistence to grade 5, female (% of cohort)",10,2000,2020,100.0
+SE.PRM.OENR.FE.ZS,"Over-age students, primary, female (% of female enrollment)",10,2000,2018,2.12432
+SE.PRM.NENR.MA,"School enrollment, primary, male (% net)",6,2000,2012,98.31666
+SE.PRM.GINT.MA.ZS,"Gross intake ratio in first grade of primary education, male (% of relevant age group)",17,2000,2018,101.17963
+SE.PRM.ENRR,"School enrollment, primary (% gross)",23,2000,2024,96.7073863024522
+SE.PRM.DURS,"Primary education, duration (years)",26,2000,2025,6.0
+SE.PRM.CMPT.ZS,"Primary completion rate, total (% of relevant age group)",19,2000,2024,98.2100688782627
+SE.PRE.TCAQ.ZS,Trained teachers in preprimary education (% of total teachers),6,2016,2024,82.3441506347234
+SE.PRE.ENRR.FE,"School enrollment, preprimary, female (% gross)",19,2000,2019,29.2824306488037
+SE.LPV.PRIM,Learning poverty: Share of Children at the End-of-Primary age below minimum reading proficiency adjusted by Out-of-School Children (%),2,2016,2021,56.1192741394043
+SE.ENR.PRIM.FM.ZS,"School enrollment, primary (gross), gender parity index (GPI)",18,2000,2019,1.00809001922607
+SE.ADT.LITR.FE.ZS,"Literacy rate, adult female (% of females ages 15 and above)",8,2005,2022,73.2952391702726
+SE.ADT.1524.LT.FE.ZS,"Literacy rate, youth female (% of females ages 15-24)",10,2000,2022,94.816356844931
+per_si_allsi.cov_q3_tot,Coverage of social insurance programs in 3rd quintile (% of population),1,2008,2008,18.6953927181827
+per_si_allsi.ben_q1_tot,Benefit incidence of social insurance programs to poorest quintile (% of total social insurance benefits),1,2008,2008,5.69002715987856
+per_sa_allsa.cov_q3_tot,Coverage of social safety net programs in 3rd quintile (% of population),3,2008,2019,90.1664506852784
+per_sa_allsa.ben_q1_tot,Benefit incidence of social safety net programs to poorest quintile (% of total safety net benefits),1,2008,2008,17.5775147206773
+per_lm_alllm.cov_q3_tot,Coverage of unemployment benefits and ALMP in 3rd quintile (% of population),2,2017,2019,1.0165976558997
+per_allsp.adq_pop_tot,Adequacy of social protection and labor programs (% of total welfare of beneficiary households),1,2008,2008,21.0279807022634
+NV.AGR.TOTL.KD,"Agriculture, forestry, and fishing, value added (constant 2015 US$)",26,2000,2025,52746553259.7015
+NE.TRD.GNFS.ZS,Trade (% of GDP),26,2000,2025,51.334347878828
+NE.RSB.GNFS.CD,External balance on goods and services (current US$),26,2000,2025,-42713939256.7464
+NE.IMP.GNFS.KD,Imports of goods and services (constant 2015 US$),26,2000,2025,144716416948.251
+NE.GDI.TOTL.KN,Gross capital formation (constant LCU),26,2000,2025,1147000000000.0
+NE.GDI.TOTL.CD,Gross capital formation (current US$),26,2000,2025,47084218298.0563
+NE.GDI.FTOT.ZS,Gross fixed capital formation (% of GDP),26,2000,2025,11.705318644479
+NE.GDI.FTOT.CN,Gross fixed capital formation (current LCU),26,2000,2025,2122900000000.0
+NE.EXP.GNFS.ZS,Exports of goods and services (% of GDP),26,2000,2025,19.8200284513845
+NE.EXP.GNFS.CN,Exports of goods and services (current LCU),26,2000,2025,3594600000000.0
+NE.DAB.TOTL.KD,Gross national expenditure (constant 2015 US$),26,2000,2025,540476787647.747
+NE.CON.TOTL.ZS,Final consumption expenditure (% of GDP),26,2000,2025,98.8034979764228
+NE.CON.TOTL.CN,Final consumption expenditure (current LCU),26,2000,2025,17919200000000.0
+NE.CON.PRVT.PP.CD,"Households and NPISHs Final consumption expenditure, PPP (current international $)",26,2000,2025,2192688909651.52
+NE.CON.PRVT.KD.ZG,Households and NPISHs Final consumption expenditure (annual % growth),26,2000,2025,9.2147681147398
+NE.CON.PRVT.CD,Households and NPISHs Final consumption expenditure (current US$),26,2000,2025,340994546616.78
+NE.CON.GOVT.KN,General government final consumption expenditure (constant LCU),26,2000,2025,544500000000.0
+NE.CON.GOVT.CD,General government final consumption expenditure (current US$),26,2000,2025,19889804521.6478
+MS.MIL.XPND.CN,Military expenditure (current LCU),26,2000,2025,123239850000.0
+MS.MIL.MPRT.KD,Arms imports (SIPRI trend indicator values),26,2000,2025,697000000.0
+LP.LPI.LOGS.XQ,Logistics performance index: Competence and quality of logistics services (1=low to 5=high),7,2007,2022,2.9
+LP.IMP.DURS.MD,"Lead time to import, median case (days)",5,2010,2018,5.0
+IT.NET.USER.FE.ZS,"Individuals using the Internet, female (% of female population)",9,2013,2022,65.188
+IT.NET.BBND,Fixed broadband subscriptions,23,2002,2024,13619969.0
+IT.CEL.SETS,Mobile cellular subscriptions,25,2000,2024,113193035.0
+IS.RRS.PASG.KM,"Railways, passengers carried (million passenger-km)",7,2000,2008,40837.0
+IS.AIR.DPRT,"Air transport, registered carrier departures worldwide",24,2000,2023,135253.0
+IQ.SPI.PIL2,Statistical performance indicators (SPI): Pillar 2 data services score (scale 0-100),9,2016,2024,80.8
+GC.XPN.GSRV.ZS,Goods and services expense (% of expense),14,2002,2015,4.27449918787222
+GC.TAX.YPKG.ZS,"Taxes on income, profits and capital gains (% of total taxes)",14,2002,2015,42.4301454125907
+GC.TAX.TOTL.CN,Tax revenue (current LCU),14,2002,2015,305957000000.0
+GC.TAX.INTT.CN,Taxes on international trade (current LCU),14,2002,2015,21867000000.0
+GC.TAX.GSRV.RV.ZS,Taxes on goods and services (% of revenue),14,2002,2015,26.1078162409752
+GC.REV.XGRT.GD.ZS,"Revenue, excluding grants (% of GDP)",14,2002,2015,20.9886247391464
+GC.REV.GOTR.ZS,Grants and other revenue (% of revenue),14,2002,2015,43.1707031663568
+GC.NFN.TOTL.GD.ZS,Net investment in nonfinancial assets (% of GDP),14,2002,2015,2.52669912844224
+GC.DOD.TOTL.GD.ZS,"Central government debt, total (% of GDP)",1,2007,2007,85.7885338345865
+GB.XPD.RSDV.GD.ZS,Research and development expenditure (% of GDP),22,2000,2024,1.01757
+FX.OWN.TOTL.PL.ZS,"Account ownership at a financial institution or with a mobile-money-service provider, primary education or less (% of population ages 15+)",4,2014,2024,38.465775192039
+FX.OWN.TOTL.60.ZS,"Account ownership at a financial institution or with a mobile-money-service provider, richest 60% (% of population ages 15+)",4,2014,2024,49.7821903737145
+FR.INR.LNDP,"Interest rate spread (lending rate minus deposit rate, %)",25,2000,2024,5.1333333333333
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (annual %)",26,2000,2025,14.0735136645933
+FM.LBL.BMNY.GD.ZS,Broad money (% of GDP),26,2000,2025,77.3467530741677
+FM.AST.NFRG.CN,Net foreign assets (current LCU),26,2000,2025,1111883559166.98
+FI.RES.XGLD.CD,Total reserves minus gold (current US$),26,2000,2025,30709770617.5909
+FD.RES.LIQU.AS.ZS,Bank liquid reserves to bank assets ratio (%),25,2001,2025,14.3678111979146
+FB.CBK.BRCH.P5,"Commercial bank branches (per 100,000 adults)",21,2004,2024,6.56435111443811
+ER.PTD.TOTL.ZS,Terrestrial and marine protected areas (% of total territorial area),13,2013,2025,11.6
+ER.H2O.INTR.K3,"Renewable internal freshwater resources, total (billion cubic meters)",23,2000,2022,1.0
+ER.H2O.FWIN.ZS,"Annual freshwater withdrawals, industry (% of total freshwater withdrawal)",23,2000,2022,6.967741936
+ER.FSH.PROD.MT,Total fisheries production (metric tons),25,2000,2024,2025635.0
+EN.URB.MCTY,Population in urban agglomerations of more than 1 million,26,2000,2025,28881276.0
+EN.POP.EL5M.ZS,Population living in areas where elevation is below 5 meters (% of total population),2,2000,2015,16.3449056045819
+EN.MAM.THRD.NO,"Mammal species, threatened",2,2018,2022,19.0
+EN.GHG.N2O.WA.MT.CE.AR5,Nitrous oxide (N2O) emissions from Waste (Mt CO2e),25,2000,2024,1.9008
+EN.GHG.N2O.IP.MT.CE.AR5,Nitrous oxide (N2O) emissions from Industrial Processes (Mt CO2e),25,2000,2024,6.3694
+EN.GHG.N2O.AG.MT.CE.AR5,Nitrous oxide (N2O) emissions from Agriculture (Mt CO2e),25,2000,2024,9.614
+EN.GHG.CO2.TR.MT.CE.AR5,Carbon dioxide (CO2) emissions from Transport (Energy) (Mt CO2e),25,2000,2024,62.2396
+EN.GHG.CO2.PC.CE.AR5,Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita),25,2000,2024,2.50251380967098
+EN.GHG.CO2.IC.MT.CE.AR5,Carbon dioxide (CO2) emissions from Industrial Combustion (Energy) (Mt CO2e),25,2000,2024,45.6575
+EN.GHG.CH4.ZG.AR5,Methane (CH4) emissions (total) excluding LULUCF (% change from 1990),25,2000,2024,24.1660534045221
+EN.GHG.CH4.MT.CE.AR5,Methane (CH4) emissions (total) excluding LULUCF (Mt CO2e),25,2000,2024,57.5347
+EN.GHG.CH4.BU.MT.CE.AR5,Methane (CH4) emissions from Building (Energy) (Mt CO2e),25,2000,2024,0.4584
+EN.BIR.THRD.NO,"Bird species, threatened",2,2018,2022,17.0
+EN.ATM.PM25.MC.T1.ZS,"PM2.5 pollution, population exposed to levels exceeding WHO Interim Target-1 value (% of total)",10,2000,2017,99.9971280127308
+EG.USE.CRNW.ZS,Combustible renewables and waste (% of total energy),25,2000,2024,3.34374068182637
+EG.IMP.CONS.ZS,"Energy imports, net (% of energy use)",25,2000,2024,26.3658861735418
+DT.NFL.RDBN.CD,"Net financial flows, RDB nonconcessional (NFL, current US$)",26,2000,2025,-204749386.6
+DT.NFL.PNGC.CD,"PNG, commercial banks and other creditors (NFL, current US$)",24,2000,2025,-62946000.0
+DT.NFL.PBND.CD,"PPG, bonds (NFL, current US$)",18,2001,2025,2698401000.0
+DT.NFL.MLAT.CD,"Net financial flows, multilateral (NFL, current US$)",26,2000,2025,-2113236000.0
+DT.NFL.FAOG.CD,"Net official flows from UN agencies, FAO (current US$)",7,2013,2023,645910.024642944
+DT.NFL.BLAT.CD,"Net financial flows, bilateral (NFL, current US$)",26,2000,2025,3297753883.7
+DT.DOD.MWBG.CD,"IBRD loans and IDA credits (DOD, current US$)",26,2000,2025,12580569000.0
+DT.DOD.DSTC.XP.ZS,"Short-term debt (% of exports of goods, services and primary income)",25,2000,2024,46.2739746887601
+DT.DOD.DPNG.CD,"External debt stocks, private nonguaranteed (PNG) (DOD, current US$)",26,2000,2025,2869947000.0
+DT.DOD.DECT.CD,"External debt stocks, total (DOD, current US$)",26,2000,2025,164266058862.9
+DC.DAC.SWEL.CD,"Net bilateral aid flows from DAC donors, Sweden (current US$)",24,2000,2023,3104460.95466614
+DC.DAC.POLL.CD,"Net bilateral aid flows from DAC donors, Poland (current US$)",19,2005,2023,1160460.94894409
+DC.DAC.LUXL.CD,"Net bilateral aid flows from DAC donors, Luxembourg (current US$)",20,2004,2023,228777.006268501
+DC.DAC.ITAL.CD,"Net bilateral aid flows from DAC donors, Italy (current US$)",24,2000,2023,7155958.17565918
+DC.DAC.GRCL.CD,"Net bilateral aid flows from DAC donors, Greece (current US$)",24,2000,2023,37716.0012722015
+VC.IHR.PSRC.MA.P5,"Intentional homicides, male (per 100,000 male)",9,2004,2012,4.13041680173483
+VC.BTL.DETH,Battle-related deaths (number of people),9,2014,2022,231.0
+TX.VAL.TECH.CD,High-technology exports (current US$),17,2008,2024,887725667.0
+TX.VAL.MRCH.WR.ZS,Merchandise exports to low- and middle-income economies within region (% of total merchandise exports),24,2000,2023,16.6302399600508
+TX.VAL.MRCH.R5.ZS,Merchandise exports to low- and middle-income economies in South Asia (% of total merchandise exports),24,2000,2023,3.52673643634899
+TX.VAL.MRCH.R1.ZS,Merchandise exports to low- and middle-income economies in East Asia & Pacific (% of total merchandise exports),24,2000,2023,2.97118987649436
+TX.VAL.MRCH.AL.ZS,Merchandise exports to economies in the Arab World (% of total merchandise exports),24,2000,2023,32.8480621094555
+TX.VAL.ICTG.ZS.UN,ICT goods exports (% of total goods exports),25,2000,2024,2.27
+TX.UVI.MRCH.XD.WD,Export unit value index (2015 = 100),26,2000,2025,139.3
+TM.VAL.TRVL.ZS.WT,Travel services (% of commercial service imports),26,2000,2025,15.9039697293465
+TM.VAL.MRCH.XD.WD,Import value index (2015 = 100),20,2005,2024,134.8
+TM.VAL.MRCH.R6.ZS,Merchandise imports from low- and middle-income economies in Sub-Saharan Africa (% of total merchandise imports),24,2000,2023,2.03874918986176
+TM.VAL.MRCH.R2.ZS,Merchandise imports from low- and middle-income economies in Europe & Central Asia (% of total merchandise imports),24,2000,2023,6.56934242648905
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),26,2000,2025,97539000000.0
+TM.VAL.INSF.ZS.WT,Insurance and financial services (% of commercial service imports),26,2000,2025,12.0340971669047
+TM.VAL.AGRI.ZS.UN,Agricultural raw materials imports (% of merchandise imports),26,2000,2025,1.9957846101319
+TM.TAX.TCOM.SM.FN.ZS,"Tariff rate, most favored nation, simple mean, primary products (%)",20,2000,2019,40.34
+TM.TAX.MRCH.WM.FN.ZS,"Tariff rate, most favored nation, weighted mean, all products (%)",20,2000,2019,17.88
+TM.TAX.MRCH.BR.ZS,"Bound rate, simple mean, all products (%)",20,2000,2019,36.59
+TM.TAX.MANF.SM.FN.ZS,"Tariff rate, most favored nation, simple mean, manufactured products (%)",20,2000,2019,12.62
+TM.QTY.MRCH.XD.WD,Import volume index (2015 = 100),20,2005,2024,111.3
+ST.INT.TVLX.CD,"International tourism, expenditures for travel items (current US$)",21,2000,2020,2509000000.0
+ST.INT.RCPT.XP.ZS,"International tourism, receipts (% of total exports)",21,2000,2020,12.1540960837403
+SP.UWT.TFRT,Unmet need for contraception (% of married women ages 15-49),5,2000,2014,12.6
+SP.RUR.TOTL.ZS,Rural population (% of total population),26,2000,2025,57.0956795074752
+SP.REG.BRTH.ZS,Completeness of birth registration (%),2,2005,2014,99.4
+SP.REG.BRTH.FE.ZS,"Completeness of birth registration, female (%)",1,2014,2014,99.3
+SP.POP.TOTL.FE.IN,"Population, female",26,2000,2025,58605499.0
+SP.POP.GROW,Population growth (annual %),26,2000,2025,1.55618628611795
+SP.POP.BRTH.MF,Sex ratio at birth (male births per female births),25,2000,2024,1.055
+SP.POP.7579.FE.5Y,"Population ages 75-79, female (% of female population)",26,2000,2025,1.05212140587695
+SP.POP.65UP.TO,"Population ages 65 and above, total",26,2000,2025,6239303.0
+SP.POP.65UP.FE.IN,"Population ages 65 and above, female",26,2000,2025,3543417.0
+SP.POP.6064.FE.5Y,"Population ages 60-64, female (% of female population)",26,2000,2025,3.25547522426181
+SP.POP.5054.FE.5Y,"Population ages 50-54, female (% of female population)",26,2000,2025,4.50036096442076
+SP.POP.4044.FE.5Y,"Population ages 40-44, female (% of female population)",26,2000,2025,6.37776158172461
+SP.POP.3034.FE.5Y,"Population ages 30-34, female (% of female population)",26,2000,2025,7.2187125307132
+SP.POP.2024.FE.5Y,"Population ages 20-24, female (% of female population)",26,2000,2025,8.27352566352178
+SP.POP.1564.MA.IN,"Population ages 15-64, male",26,2000,2025,37941611.0
+SP.POP.1519.FE.5Y,"Population ages 15-19, female (% of female population)",26,2000,2025,9.19770600366358
+SP.POP.0509.FE.5Y,"Population ages 05-09, female (% of female population)",26,2000,2025,10.5321507457858
+SP.POP.0014.MA.IN,"Population ages 0-14, male",26,2000,2025,19122999.0
+SP.POP.0004.FE.5Y,"Population ages 00-04, female (% of female population)",26,2000,2025,9.83866804034891
+SP.HOU.FEMA.ZS,Female headed households (% of households with a female head),5,2000,2014,12.9
+SP.DYN.TFRT.IN,"Fertility rate, total (births per woman)",25,2000,2024,2.735
+SP.DYN.IMRT.MA.IN,"Mortality rate, infant, male (per 1,000 live births)",25,2000,2024,22.3
+SP.DYN.CONM.ZS,"Contraceptive prevalence, any modern method (% of married women ages 15-49)",5,2000,2014,56.9
+SP.DYN.AMRT.FE,"Mortality rate, adult, female (per 1,000 female adults)",25,2000,2024,101.211
+SN.ITK.SALT.ZS,Consumption of iodized salt (% of households),6,2000,2015,92.5
+SM.POP.TOTL,"International migrant stock, total",6,2000,2024,1139820.0
+SM.POP.RHCR.EA,Refugees under the mandate of the UNHCR by country or territory of asylum,26,2000,2025,220033.0
+SM.POP.IDPC,Internally displaced people (IDP) by country or territory of asylum / origin,7,2014,2020,3200.0
+SL.WAG.0714.ZS,"Children in employment, wage workers (% of children in employment, ages 7-14)",2,2005,2009,59.0
+SL.UEM.TOTL.NE.ZS,"Unemployment, total (% of total labor force) (national estimate)",25,2000,2024,5.945
+SE.SEC.UNER.LO.MA.ZS,"Adolescents out of school, male (% of male lower secondary school age)",11,2003,2024,7.07806016390962
+SE.SEC.TCHR,"Secondary education, teachers",15,2000,2024,507445.0
+SE.SEC.TCAQ.UP.FE.ZS,"Trained teachers in upper secondary education, female (% of female teachers)",7,2016,2024,86.3902133435423
+SE.SEC.TCAQ.LO.FE.ZS,"Trained teachers in lower secondary education, female (% of female teachers)",7,2016,2024,87.3604474030175
+SE.SEC.PROG.FE.ZS,"Progression to secondary school, female (%)",5,2000,2017,98.1171
+SE.SEC.NENR,"School enrollment, secondary (% net)",4,2014,2018,82.77635
+SE.SEC.ENRL.VO.FE.ZS,"Secondary education, vocational pupils (% female)",11,2001,2018,41.03443
+SE.SEC.ENRL.LO.TC.ZS,"Pupil-teacher ratio, lower secondary",9,2000,2018,16.77056
+SE.SEC.ENRL,"Secondary education, pupils",19,2000,2024,11563305.0
+SE.SEC.CUAT.UP.FE.ZS,"Educational attainment, at least completed upper secondary, population 25+, female (%) (cumulative)",15,2006,2023,50.7924277844355
+SE.SEC.CUAT.LO.ZS,"Educational attainment, at least completed lower secondary, population 25+, total (%) (cumulative)",4,2006,2023,55.6923702917355
+SE.SEC.CMPT.LO.MA.ZS,"Lower secondary completion rate, male (% of relevant age group)",13,2003,2024,82.1294983298002
+SE.PRM.UNER.MA.ZS,"Children out of school, male (% of male primary school age)",15,2000,2024,3.54892267127579
+SE.PRM.UNER,"Children out of school, primary",21,2000,2024,559709.0
+SE.PRM.TCHR.FE.ZS,"Primary education, teachers (% female)",19,2000,2024,66.1678946202591
+SE.PRM.TCAQ.FE.ZS,"Trained teachers in primary education, female (% of female teachers)",7,2016,2024,85.9054019385156
+SE.PRM.PRSL.ZS,"Persistence to last grade of primary, total (% of cohort)",13,2000,2020,99.7528686523438
+SE.PRM.PRS5.MA.ZS,"Persistence to grade 5, male (% of cohort)",10,2000,2020,99.6903991699219
+SE.PRM.OENR.MA.ZS,"Over-age students, primary, male (% of male enrollment)",10,2000,2018,2.95117
+SE.PRM.NINT.FE.ZS,"Net intake rate in grade 1, female (% of official school-age population)",4,2009,2018,90.17153
+SE.PRM.GINT.ZS,"Gross intake ratio in first grade of primary education, total (% of relevant age group)",17,2000,2018,101.77791
+SE.PRM.ENRR.FE,"School enrollment, primary, female (% gross)",23,2000,2024,96.7007470297702
+SE.PRM.ENRL,"Primary education, pupils",23,2000,2024,15401834.0
+SE.PRM.CUAT.FE.ZS,"Educational attainment, at least completed primary, population 25+ years, female (%) (cumulative)",16,2006,2023,63.5008322704849
+SE.PRM.AGES,Primary school starting age (years),26,2000,2025,6.0
+SE.PRE.ENRR.MA,"School enrollment, preprimary, male (% gross)",19,2000,2019,29.2579898834229
+SE.PRE.DURS,"Preprimary education, duration (years)",26,2000,2025,2.0
+SE.ENR.PRSC.FM.ZS,"School enrollment, primary and secondary (gross), gender parity index (GPI)",14,2000,2019,1.00065004825592
+SE.ADT.LITR.MA.ZS,"Literacy rate, adult male (% of males ages 15 and above)",8,2005,2022,85.2851482862437
+SE.ADT.1524.LT.FM.ZS,"Literacy rate, youth (ages 15-24), gender parity index (GPI)",8,2005,2022,0.992784513670253
+per_si_allsi.cov_q4_tot,Coverage of social insurance programs in 4th quintile (% of population),1,2008,2008,23.4011820487337
+per_si_allsi.cov_pop_tot,Coverage of social insurance programs (% of population),1,2008,2008,21.3040866064956
+per_sa_allsa.cov_q4_tot,Coverage of social safety net programs in 4th quintile (% of population),3,2008,2019,86.9759481455999
+per_sa_allsa.cov_pop_tot,Coverage of social safety net programs (% of population),3,2008,2019,87.78427943899
+per_lm_alllm.cov_q4_tot,Coverage of unemployment benefits and ALMP in 4th quintile (% of population),2,2017,2019,1.30889280152635
+per_lm_alllm.cov_pop_tot,Coverage of unemployment benefits and ALMP (% of population),2,2017,2019,1.08826376012001
+per_allsp.ben_q1_tot,Benefit incidence of social protection and labor programs to poorest quintile (% of total SPL benefits),1,2008,2008,7.16542594396818
+PA.NUS.PPP,"PPP conversion factor, GDP (LCU per international $)",26,2000,2025,7.58370974796763
+NY.TTF.GNFS.KN,Terms of trade adjustment (constant LCU),26,2000,2025,-242032905257.633
+NY.TAX.NIND.KN,Taxes less subsidies on products (constant LCU),26,2000,2025,446536510600.0
+NY.GSR.NFCY.CN,Net primary income (Net income from abroad) (current LCU),26,2000,2025,-786795730000.0
+NY.GNS.ICTR.CN,Gross savings (current LCU),26,2000,2025,1474243544280.0
+NE.IMP.GNFS.ZS,Imports of goods and services (% of GDP),26,2000,2025,31.5143194274435
+NE.IMP.GNFS.CN,Imports of goods and services (current LCU),26,2000,2025,5715500000000.0
+NE.GDI.TOTL.KD.ZG,Gross capital formation (annual % growth),26,2000,2025,-5.47144776205506
+NE.GDI.STKB.KN,Changes in inventories (constant LCU),26,2000,2025,113200000000.0
+NE.GDI.FTOT.KN,Gross fixed capital formation (constant LCU),26,2000,2025,1033800000000.0
+NE.GDI.FTOT.CD,Gross fixed capital formation (current US$),26,2000,2025,42754218326.2516
+NE.EXP.GNFS.KN,Exports of goods and services (constant LCU),26,2000,2025,1718300000000.0
+NE.EXP.GNFS.CD,Exports of goods and services (current US$),26,2000,2025,72393571621.6233
+NE.DAB.TOTL.CN,Gross national expenditure (current LCU),26,2000,2025,20257100000000.0
+NE.CON.TOTL.KN,Final consumption expenditure (constant LCU),26,2000,2025,8180600000000.0
+NE.CON.TOTL.CD,Final consumption expenditure (current US$),26,2000,2025,360884351138.427
+NE.CON.PRVT.PC.KD.ZG,Households and NPISHs Final consumption expenditure per capita growth (annual %),26,2000,2025,7.52833889467766
+NE.CON.PRVT.KD,Households and NPISHs Final consumption expenditure (constant 2015 US$),26,2000,2025,443547265002.836
+NE.CON.PCAP.PP.KD,"Households and NPISHs Final consumption expenditure per capita, PPP (constant 2021 international $)",26,2000,2025,14254.3485882888
+NE.CON.GOVT.KD.ZG,General government final consumption expenditure (annual % growth),26,2000,2025,-1.96960967881319
+MS.MIL.XPRT.KD,Arms exports (SIPRI trend indicator values),7,2014,2024,2000000.0
+MS.MIL.XPND.CD,Military expenditure (current USD),26,2000,2025,2501747815.23096
+LP.LPI.TRAC.XQ,Logistics performance index: Ability to track and trace consignments (1=low to 5=high),7,2007,2022,2.9
+LP.LPI.ITRN.XQ,Logistics performance index: Ease of arranging competitively priced shipments (1=low to 5=high),7,2007,2022,3.2
+LP.EXP.DURS.MD,"Lead time to export, median case (days)",5,2010,2018,2.0
+IT.NET.SECR.P6,Secure Internet servers (per 1 million people),15,2010,2024,82.2047640355153
+IT.MLT.MAIN.P2,Fixed telephone subscriptions (per 100 people),25,2000,2024,11.3698035541255
+IS.SHP.GOOD.TU,Container port traffic (TEU: 20 foot equivalent units),15,2010,2024,8581339.0
+IS.RRS.GOOD.MT.K6,"Railways, goods transported (million ton-km)",8,2000,2010,1592.136
+IQ.SPI.PIL5,Statistical performance indicators (SPI): Pillar 5 data infrastructure score (scale 0-100),9,2016,2024,75.0
+IQ.SPI.PIL1,Statistical performance indicators (SPI): Pillar 1 data use score (scale 0-100),21,2004,2024,80.0
+GC.XPN.GSRV.CN,Goods and services expense (current LCU),14,2002,2015,31580000000.0
+GC.TAX.YPKG.RV.ZS,"Taxes on income, profits and capital gains (% of revenue)",14,2002,2015,24.1127532834676
+GC.TAX.OTHR.RV.ZS,Other taxes (% of revenue),14,2002,2015,2.54709043257631
+GC.TAX.IMPT.ZS,Customs and other import duties (% of tax revenue),11,2002,2015,6.8490016570956
+GC.TAX.GSRV.CN,Taxes on goods and services (current LCU),14,2002,2015,140559000000.0
+GC.REV.XGRT.CN,"Revenue, excluding grants (current LCU)",14,2002,2015,512941000000.0
+GC.REV.GOTR.CN,Grants and other revenue (current LCU),14,2002,2015,232422000000.0
+GC.NFN.TOTL.CN,Net investment in nonfinancial assets (current LCU),14,2002,2015,61750000000.0
+GC.DOD.TOTL.CN,"Central government debt, total (current LCU)",1,2007,2007,638953000000.0
+FX.OWN.TOTL.ZS,Account ownership at a financial institution or with a mobile-money-service provider (% of population ages 15+),5,2011,2024,43.1134368034247
+FX.OWN.TOTL.OL.ZS,"Account ownership at a financial institution or with a mobile-money-service provider, older adults (% of population ages 25+)",4,2014,2024,47.0131693568487
+FX.OWN.TOTL.40.ZS,"Account ownership at a financial institution or with a mobile-money-service provider, poorest 40% (% of population ages 15+)",4,2014,2024,33.080949427223
+FS.AST.CGOV.GD.ZS,"Claims on central government, etc. (% GDP)",26,2000,2025,48.1759471981961
+FR.INR.LEND,Lending interest rate (%),25,2000,2024,24.2916666666666
+FP.CPI.TOTL,Consumer price index (2010 = 100),26,2000,2025,711.63038970895
+FM.LBL.BMNY.CN,Broad money (current LCU),26,2000,2025,14027761831037.2
+FM.AST.DOMS.CN,Net domestic credit (current LCU),26,2000,2025,18291249571066.0
+FI.RES.TOTL.MO,Total reserves in months of imports,26,2000,2025,4.35960492991794
+FD.AST.PRVT.GD.ZS,Domestic credit to private sector by banks (% of GDP),26,2000,2025,25.8412480093151
+ER.MRN.PTMR.ZS,Marine protected areas (% of territorial waters),13,2013,2025,5.1
+ER.H2O.FWTL.ZS,"Annual freshwater withdrawals, total (% of internal resources)",23,2000,2022,7750.0
+ER.H2O.FWDM.ZS,"Annual freshwater withdrawals, domestic (% of total freshwater withdrawal)",23,2000,2022,13.87096774
+ER.FSH.CAPT.MT,Capture fisheries production (metric tons),25,2000,2024,425501.0
+EN.URB.LCTY.UR.ZS,Population in the largest city (% of urban population),26,2000,2025,45.4359005804294
+EN.POP.EL5M.UR.ZS,Urban population living in areas where elevation is below 5 meters (% of total population),2,2000,2015,13.750899401334
+EN.HPT.THRD.NO,"Plant species (higher), threatened",2,2018,2022,13.0
+EN.GHG.N2O.TR.MT.CE.AR5,Nitrous oxide (N2O) emissions from Transport (Energy) (Mt CO2e),25,2000,2024,0.8798
+EN.GHG.N2O.IC.MT.CE.AR5,Nitrous oxide (N2O) emissions from Industrial Combustion (Energy) (Mt CO2e),25,2000,2024,0.1184
+EN.GHG.FGAS.IP.MT.CE.AR5,F-gases emissions from Industrial Processes (Mt CO2e),25,2000,2024,18.0511
+EN.GHG.CO2.RT.GDP.PP.KD,Carbon intensity of GDP (kg CO2e per 2021 PPP $ of GDP),25,2000,2024,0.148975546391222
+EN.GHG.CO2.MT.CE.AR5,Carbon dioxide (CO2) emissions (total) excluding LULUCF (Mt CO2e),25,2000,2024,291.6386
+EN.GHG.CO2.FE.MT.CE.AR5,Carbon dioxide (CO2) emissions from Fugitive Emissions (Energy) (Mt CO2e),25,2000,2024,28.9916
+EN.GHG.CH4.WA.MT.CE.AR5,Methane (CH4) emissions from Waste (Mt CO2e),25,2000,2024,22.2585
+EN.GHG.CH4.IP.MT.CE.AR5,Methane (CH4) emissions from Industrial Processes (Mt CO2e),25,2000,2024,0.0388
+EN.GHG.CH4.AG.MT.CE.AR5,Methane (CH4) emissions from Agriculture (Mt CO2e),25,2000,2024,13.3955
+EN.FSH.THRD.NO,"Fish species, threatened",2,2018,2022,89.0
+EN.ATM.PM25.MC.ZS,"PM2.5 air pollution, population exposed to levels exceeding WHO guideline value (% of total)",10,2000,2017,100.0
+EN.ATM.PM25.MC.M3,"PM2.5 air pollution, mean annual exposure (micrograms per cubic meter)",24,2000,2023,43.1460553382462
+EG.USE.COMM.GD.PP.KD,"Energy use (kg of oil equivalent) per $1,000 GDP (constant 2021 PPP)",25,2000,2024,52.5787330213478
+EG.GDP.PUSE.KO.PP.KD,GDP per unit of energy use (constant 2021 PPP $ per kg of oil equivalent),25,2000,2024,19.0190965536196
+EG.ELC.RNWX.KH,"Electricity production from renewable sources, excluding hydroelectric (kWh)",22,2000,2021,10642160000.0
+DT.NFL.RDBC.CD,"Net financial flows, RDB concessional (NFL, current US$)",26,2000,2025,-6802939.4
+DT.NFL.PNGB.CD,"PNG, bonds (NFL, current US$)",3,2004,2024,499000000.0
+DT.NFL.OFFT.CD,"PPG, official creditors (NFL, US$)",26,2000,2025,1184517736.8
+DT.NFL.MIDA.CD,"Net financial flows, IDA (NFL, current US$)",26,2000,2025,-21097000.0
+DT.NFL.ILOG.CD,"Net official flows from UN agencies, ILO (current US$)",12,2012,2023,-3291815.99617004
+DT.NFL.DPNG.CD,"Net flows on external debt, private nonguaranteed (PNG) (NFL, current US$)",25,2000,2025,-62946000.0
+DT.DOD.PVLX.GN.ZS,Present value of external debt (% of GNI),1,2025,2025,28.9096217606304
+DT.DOD.MIDA.CD,"PPG, IDA (DOD, current US$)",26,2000,2025,79667000.0
+DT.DOD.DSTC.IR.ZS,Short-term debt (% of total reserves),25,2000,2024,68.9990087055921
+DT.DOD.DLXF.CD,"External debt stocks, long-term (DOD, current US$)",26,2000,2025,117446871655.4
+DC.DAC.SVNL.CD,"Net bilateral aid flows from DAC donors, Slovenia (current US$)",15,2008,2023,117992.997169495
+DC.DAC.NZLL.CD,"Net bilateral aid flows from DAC donors, New Zealand (current US$)",17,2000,2023,24387.0001286268
+DC.DAC.LTUL.CD,"Net bilateral aid flows from DAC donors, Lithuania (current US$)",7,2011,2023,9337.99985796213
+DC.DAC.ISLL.CD,"Net bilateral aid flows from DAC donors, Iceland (current US$)",3,2016,2021,46440.0015771389
+DC.DAC.GBRL.CD,"Net bilateral aid flows from DAC donors, United Kingdom (current US$)",24,2000,2023,13058232.3074341
+SM.POP.ASYS.EO,Asylum-seekers by country or territory of origin,26,2000,2025,46292.0
+SL.WAG.0714.FE.ZS,"Children in employment, wage workers, female (% of female children in employment, ages 7-14)",2,2005,2009,72.09
+SL.UEM.TOTL.MA.NE.ZS,"Unemployment, male (% of male labor force) (national estimate)",25,2000,2024,4.039
+SL.UEM.NEET.ME.ZS,"Share of youth not in education, employment or training, total (% of youth population)  (modeled ILO estimate)",21,2005,2025,24.817
+SL.UEM.NEET.FE.ME.ZS,"Share of youth not in education, employment or training, female (% of female youth population) (modeled ILO estimate)",21,2005,2025,35.68
+SL.UEM.BASC.ZS,Unemployment with basic education (% of total labor force with basic education),17,2008,2024,3.421
+SL.UEM.ADVN.MA.ZS,"Unemployment with advanced education, male (% of male labor force with advanced education)",16,2008,2024,8.15
+SL.UEM.1524.MA.ZS,"Unemployment, youth male (% of male labor force ages 15-24) (modeled ILO estimate)",26,2000,2025,12.884
+SL.TLF.TOTL.IN,"Labor force, total",26,2000,2025,36106369.0
+SL.TLF.PART.FE.ZS,"Part time employment, female (% of total female employment)",16,2008,2024,16.648
+SL.TLF.CACT.ZS,"Labor force participation rate, total (% of total population ages 15+) (modeled ILO estimate)",26,2000,2025,44.568
+SL.TLF.CACT.FM.ZS,Ratio of female to male labor force participation rate (%) (modeled ILO estimate),26,2000,2025,26.1721076665627
+SL.TLF.BASC.ZS,Labor force with basic education (% of total working-age population with basic education),17,2008,2024,34.446
+SL.TLF.ADVN.MA.ZS,"Labor force with advanced education, male (% of male working-age population with advanced education)",16,2008,2024,82.784
+SL.TLF.ACTI.FE.ZS,"Labor force participation rate, female (% of female population ages 15-64) (modeled ILO estimate)",26,2000,2025,19.872
+SL.TLF.ACTI.1524.MA.NE.ZS,"Labor force participation rate for ages 15-24, male (%) (national estimate)",22,2001,2024,40.384
+SL.TLF.0714.WK.ZS,"Children in employment, work only (% of children in employment, ages 7-14)",2,2005,2009,55.0
+SL.TLF.0714.WK.FE.ZS,"Children in employment, work only, female (% of female children in employment, ages 7-14)",1,2009,2009,71.2
+SL.TLF.0714.SW.MA.ZS,"Children in employment, study and work, male (% of male children in employment, ages 7-14)",1,2009,2009,48.0
+SL.TLF.0714.MA.ZS,"Children in employment, male (% of male children ages 7-14)",2,2005,2009,4.8
+SL.SRV.EMPL.FE.ZS,"Employment in services, female (% of female employment) (modeled ILO estimate)",26,2000,2025,73.706829073204
+SL.MNF.0714.MA.ZS,"Child employment in manufacturing, male (% of male economically active children ages 7-14)",1,2009,2009,10.48
+SL.IND.EMPL.FE.ZS,"Employment in industry, female (% of female employment) (modeled ILO estimate)",26,2000,2025,8.82269521076913
+SL.FAM.WORK.FE.ZS,"Contributing family workers, female (% of female employment) (modeled ILO estimate)",26,2000,2025,16.1024364149632
+SL.EMP.WORK.ZS,"Wage and salaried workers, total (% of total employment) (modeled ILO estimate)",26,2000,2025,73.0152277809106
+SL.EMP.VULN.MA.ZS,"Vulnerable employment, male (% of male employment) (modeled ILO estimate)",26,2000,2025,22.711015918555
+SL.EMP.TOTL.SP.MA.ZS,"Employment to population ratio, 15+, male (%) (modeled ILO estimate)",26,2000,2025,67.295
+SL.EMP.SMGT.FE.ZS,Female share of employment in senior and middle management (%),15,2009,2024,22.313
+SL.EMP.MPYR.ZS,"Employers, total (% of total employment) (modeled ILO estimate)",26,2000,2025,3.04115012618017
+SL.EMP.1524.SP.NE.ZS,"Employment to population ratio, ages 15-24, total (%) (national estimate)",22,2001,2024,24.329
+SL.EMP.1524.SP.FE.NE.ZS,"Employment to population ratio, ages 15-24, female (%) (national estimate)",22,2001,2024,10.28
+SL.AGR.0714.ZS,Child employment in agriculture (% of economically active children ages 7-14),1,2009,2009,53.17
+SI.SPR.PCAP.ZG,"Annualized average growth rate in per capita real survey mean consumption or income, total population (%)",1,2021,2021,1.95
+SI.POV.SOPO,Poverty headcount ratio at societal poverty line (% of population),8,2004,2021,16.3
+SI.POV.LMIC.GP,Poverty gap at $4.20 a day (2021 PPP) (%),8,2004,2021,1.2
+SI.POV.DDAY,Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population),8,2004,2021,1.4
+SI.DST.10TH.10,Income share held by highest 10%,8,2004,2021,24.6
+SI.DST.02ND.20,Income share held by second 20%,8,2004,2021,13.5
+SH_UHC_SCI_CAPACITY,UHC service coverage sub-index on service capacity and access,24,2000,2023,60.0
+SH_UHC_FH40_IMPOV,"Proportion of population facing impoverishing out-of-pocket health expenditure, based on the societal poverty line (%)",5,2008,2019,21.06
+SH.XPD.PVTD.PC.CD,Domestic private health expenditure per capita (current US$),24,2000,2023,90.90891234
+SH.XPD.OOPC.CH.ZS,Out-of-pocket expenditure (% of current health expenditure),24,2000,2023,57.19506836
+SH.XPD.GHED.GD.ZS,Domestic general government health expenditure (% of GDP),24,2000,2023,1.57523489
+SE.SEC.NENR.MA,"School enrollment, secondary, male (% net)",4,2014,2018,82.44713
+SE.SEC.ENRR.FE,"School enrollment, secondary, female (% gross)",18,2000,2024,83.9216814420657
+SE.SEC.ENRL.UP.TC.ZS,"Pupil-teacher ratio, upper secondary",10,2000,2018,13.44803
+SE.SEC.ENRL.GC,"Secondary education, general pupils",12,2001,2018,7118450.0
+SE.SEC.CUAT.UP.ZS,"Educational attainment, at least completed upper secondary, population 25+, total (%) (cumulative)",15,2006,2023,55.6923702917355
+SE.SEC.CUAT.PO.MA.ZS,"Educational attainment, at least completed post-secondary, population 25+, male (%) (cumulative)",6,2006,2023,23.1488340858273
+SE.SEC.CUAT.LO.FE.ZS,"Educational attainment, at least completed lower secondary, population 25+, female (%) (cumulative)",4,2006,2023,50.7924277844355
+SE.SEC.AGES,Lower secondary school starting age (years),26,2000,2025,12.0
+SE.PRM.UNER.FE.ZS,"Children out of school, female (% of female primary school age)",15,2000,2024,3.47823527839351
+SE.PRM.TENR.FE,"Adjusted net enrollment rate, primary, female (% of primary school age children)",5,2000,2012,98.77074
+SE.PRM.TCAQ.ZS,Trained teachers in primary education (% of total teachers),7,2016,2024,87.1188047688349
+SE.PRM.REPT.MA.ZS,"Repeaters, primary, male (% of male enrollment)",14,2000,2018,2.68654
+SE.PRM.PRSL.FE.ZS,"Persistence to last grade of primary, female (% of cohort)",10,2000,2020,100.0
+SE.PRM.PRIV.ZS,"School enrollment, primary, private (% of total primary)",16,2001,2024,8.54125022888184
+SE.PRM.NINT.ZS,Net intake rate in grade 1 (% of official school-age population),4,2009,2018,89.63758
+SE.PRM.NENR.FE,"School enrollment, primary, female (% net)",6,2000,2012,98.77074
+SE.PRM.GINT.FE.ZS,"Gross intake ratio in first grade of primary education, female (% of relevant age group)",17,2000,2018,102.41373
+SE.PRM.ENRL.TC.ZS,"Pupil-teacher ratio, primary",13,2000,2018,23.67945
+SE.PRM.CUAT.ZS,"Educational attainment, at least completed primary, population 25+ years, total (%) (cumulative)",16,2006,2023,69.2219638789461
+SE.PRM.CMPT.MA.ZS,"Primary completion rate, male (% of relevant age group)",19,2000,2024,97.9185678161131
+SE.PRE.TCAQ.MA.ZS,"Trained teachers in preprimary education, male (% of male teachers)",6,2016,2024,70.7547169811321
+SE.PRE.ENRR,"School enrollment, preprimary (% gross)",19,2000,2019,29.2698307037354
+SE.ENR.TERT.FM.ZS,"School enrollment, tertiary (gross), gender parity index (GPI)",25,2001,2025,1.02953889595206
+SE.COM.DURS,"Compulsory education, duration (years)",26,2000,2025,12.0
+SE.ADT.1524.LT.ZS,"Literacy rate, youth total (% of people ages 15-24)",9,2005,2022,95.190867622614
+per_si_allsi.cov_q2_tot,Coverage of social insurance programs in 2nd quintile (% of population),1,2008,2008,14.1769671705026
+per_si_allsi.adq_pop_tot,Adequacy of social insurance programs (% of total welfare of beneficiary households),1,2008,2008,39.2493633715032
+per_sa_allsa.cov_q2_tot,Coverage of social safety net programs in 2nd quintile (% of population),3,2008,2019,92.3387924704824
+per_sa_allsa.adq_pop_tot,Adequacy of social safety net programs (% of total welfare of beneficiary households),1,2008,2008,3.55509213014578
+per_lm_alllm.cov_q2_tot,Coverage of unemployment benefits and ALMP in 2nd quintile (% of population),2,2017,2019,0.834426887802308
+PA.NUS.PRVT.PP,"PPP conversion factor, households and NPISHs Final consumption expenditure (LCU per international $)",26,2000,2025,7.72184322430442
+PA.NUS.FCRF,"Official exchange rate (LCU per US$, period average)",26,2000,2025,49.2277558333333
+NY.TRF.NCTR.CN,Net secondary income (Net current transfers from abroad) (current LCU),26,2000,2025,1802628527700.0
+NY.TAX.NIND.CD,Taxes less subsidies on products (current US$),26,2000,2025,14891799543.9604
+NY.GNS.ICTR.ZS,Gross savings (% of GDP),26,2000,2025,8.12873448837132
+IP.PAT.NRES,"Patent applications, nonresidents",24,2000,2024,1272.0
+IE.PPN.WATR.CD,Public private partnerships investment in water and sanitation (current US$),2,2010,2021,48500000.0
+IE.PPI.WATR.CD,Investment in water and sanitation with private participation (current US$),2,2010,2021,48500000.0
+IC.TAX.METG,Number of visits or required meetings with tax officials (average for affected firms),4,2013,2025,2.116620541
+IC.FRM.TRNG.ZS,Firms offering formal training (% of firms),6,2007,2025,7.721978188
+IC.FRM.METG.ZS,Firms visited or required meetings with tax officials (% of firms),4,2013,2025,78.83421326
+IC.FRM.FEMO.ZS,Firms with female participation in ownership (% of firms),6,2007,2025,16.91367531
+IC.FRM.DURS,Time required to obtain an operating license (days),6,2007,2025,13.32885265
+IC.FRM.CO2.ZS,Firms monitoring own CO2 emissions (% of firms),1,2025,2025,0.8891201615
+IC.FRM.BNKS.ZS,Firms using banks to finance investment (% of firms),6,2007,2025,8.87612915
+IC.ELC.DURS,Time to obtain an electrical connection (days),6,2007,2025,88.82624054
+IC.BUS.NDNS.ZS,"New business density (new registrations per 1,000 people ages 15-64)",17,2006,2022,0.264832508363518
+HD_HCIP_OVRL_TO,"Human capital index plus (HCI+): overall score, total (scale 0–325)",4,2010,2025,161.193015955761
+HD_HCIP_OTJL_MA,"Human capital index plus (HCI+): on-the-job learning pillar score, male (scale -30–87)",4,2010,2025,50.7503898207391
+HD_HCIP_HLTH_FE,"Human capital index plus (HCI+): health pillar score, female (scale 0–50)",4,2010,2025,44.4834971737862
+GOV_WGI_VA_SC,Voice and Accountability - Governance score (0-100),25,2000,2025,27.7159184
+GOV_WGI_RL_SC,Rule of Law - Governance score (0-100),25,2000,2025,47.287909
+GOV_WGI_GE_SC,Government Effectiveness - Governance score (0-100),25,2000,2025,50.1771844
+GF.XPD.BUDG.ZS,Primary government expenditures as a proportion of original approved budget (%),16,2007,2022,96.6762
+GC.XPN.TRFT.ZS,Subsidies and other transfers (% of expense),14,2002,2015,37.2126962642122
+GC.XPN.OTHR.ZS,Other expense (% of expense),14,2002,2015,6.97076340010828
+GC.XPN.INTP.CN,Interest payments (current LCU),14,2002,2015,179035000000.0
+GC.XPN.COMP.CN,Compensation of employees (current LCU),14,2002,2015,200933000000.0
+GC.TAX.TOTL.GD.ZS,Tax revenue (% of GDP),14,2002,2015,12.5192110970171
+GC.TAX.INTT.RV.ZS,Taxes on international trade (% of revenue),14,2002,2015,4.06163687662409
+EG.USE.COMM.CL.ZS,Alternative and nuclear energy (% of total energy use),25,2000,2024,2.5
+EG.FEC.RNEW.ZS,Renewable energy consumption (% of total final energy consumption),22,2000,2021,6.1
+EG.ELC.PETR.ZS,Electricity production from oil sources (% of total),25,2000,2024,10.0385507716733
+EG.ELC.HYRO.ZS,Electricity production from hydroelectric sources (% of total),25,2000,2024,6.60319019696418
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",25,2000,2024,100.0
+EG.CFT.ACCS.UR.ZS,"Access to clean fuels and technologies for cooking, urban (% of urban population)",25,2000,2024,100.0
+DT.TDS.DPPG.XP.ZS,"Public and publicly guaranteed debt service (% of exports of goods, services and primary income)",25,2000,2024,36.2273301862736
+DT.TDS.DIMF.CD,"IMF repurchases and charges (TDS, current US$)",26,2000,2025,5268346088.6
+DT.ODA.ODAT.XP.ZS,Net ODA received (% of central government expense),14,2002,2015,2.53546121495056
+DT.ODA.ODAT.GN.ZS,Net ODA received (% of GNI),24,2000,2023,0.126798709352918
+DT.NFL.WHOL.CD,"Net official flows from UN agencies, WHO (current US$)",13,2011,2023,2055572.98660278
+DT.NFL.UNTA.CD,"Net official flows from UN agencies, UNTA (current US$)",9,2000,2008,1409999.9666214
+DT.NFL.UNDP.CD,"Net official flows from UN agencies, UNDP (current US$)",23,2000,2022,1213299.98970032
+DT.NFL.UNCF.CD,"Net official flows from UN agencies, UNICEF (current US$)",24,2000,2023,3142999.88746643
+DC.DAC.HUNL.CD,"Net bilateral aid flows from DAC donors, Hungary (current US$)",17,2007,2023,2791142.94052124
+DC.DAC.FINL.CD,"Net bilateral aid flows from DAC donors, Finland (current US$)",24,2000,2023,395736.008882523
+DC.DAC.DEUL.CD,"Net bilateral aid flows from DAC donors, Germany (current US$)",24,2000,2023,-163518218.994141
+DC.DAC.CANL.CD,"Net bilateral aid flows from DAC donors, Canada (current US$)",24,2000,2023,7290967.94128418
+CM.MKT.TRNR,"Stocks traded, turnover ratio of domestic shares (%)",19,2006,2024,47.6538
+CM.MKT.LCAP.GD.ZS,Market capitalization of listed domestic companies (% of GDP),20,2006,2025,17.2146537797642
+BX.TRF.PWKR.CD.DT,"Personal remittances, received (current US$)",26,2000,2025,41517400000.0
+BX.KLT.DINV.WD.GD.ZS,"Foreign direct investment, net inflows (% of GDP)",26,2000,2025,4.23066505478546
+BX.GSR.TOTL.CD,"Exports of goods, services and primary income (BoP, current US$)",26,2000,2025,79429696203.6
+BX.GSR.INSF.ZS,"Insurance and financial services (% of service exports, BoP)",26,2000,2025,3.01481725000294
+BX.GSR.CCIS.ZS,"ICT service exports (% of service exports, BoP)",26,2000,2025,6.05076845405126
+BN.TRF.KOGT.CD,"Net capital account (BoP, current US$)",21,2005,2025,-230500000.0
+BN.KLT.DINV.CD,"Foreign direct investment, net (BoP, current US$)",26,2000,2025,-14756800000.0
+BN.GSR.FCTY.CD,"Net primary income (BoP, current US$)",26,2000,2025,-16480503796.4
+BM.TRF.PWKR.CD.DT,"Personal remittances, paid (current US$)",26,2000,2025,754900000.0
+BM.GSR.TRVL.ZS,"Travel services (% of service imports, BoP)",26,2000,2025,14.4738592074269
+BM.GSR.NFSV.CD,"Service imports (BoP, current US$)",26,2000,2025,29605787500.0
+BM.GSR.FCTY.CD,"Primary income payments (BoP, current US$)",26,2000,2025,19454100000.0
+AG.SRF.TOTL.K2,Surface area (sq. km),25,2000,2024,1001450.0
+AG.PRD.CREL.MT,Cereal production (metric tons),25,2000,2024,24001618.05
+AG.LND.PRCP.MM,Average precipitation in depth (mm per year),23,2000,2022,18.1
+AG.LND.EL5M.ZS,Land area where elevation is below 5 meters (% of total land area),2,2000,2015,1.50644501945213
+AG.LND.EL5M.RU.K2,Rural land area where elevation is below 5 meters (sq. km),2,2000,2015,10095.7655648
+AG.LND.ARBL.HA.PC,Arable land (hectares per person),25,2000,2024,0.0280937784396949
+AG.CON.FERT.ZS,Fertilizer consumption (kilograms per hectare of arable land),25,2000,2024,597.777336591326
+SM.POP.RHCR.EO,Refugees under the mandate of the UNHCR by country or territory of origin,26,2000,2025,23763.0
+SM.POP.NETM,Net migration,26,2000,2025,-57305.0
+SM.POP.ASYS.EA,Asylum-seekers by country or territory of asylum,26,2000,2025,878268.0
+SL.UEM.TOTL.ZS,"Unemployment, total (% of total labor force) (modeled ILO estimate)",26,2000,2025,6.781
+SL.UEM.TOTL.FE.ZS,"Unemployment, female (% of female labor force) (modeled ILO estimate)",26,2000,2025,15.307
+SL.UEM.NEET.MA.ZS,"Share of youth not in education, employment or training, male (% of male youth population)",17,2008,2024,14.761
+SL.UEM.INTM.ZS,Unemployment with intermediate education (% of total labor force with intermediate education),17,2008,2024,5.525
+SL.UEM.BASC.MA.ZS,"Unemployment with basic education, male (% of male labor force with basic education)",17,2008,2024,2.784
+SL.UEM.ADVN.FE.ZS,"Unemployment with advanced education, female (% of female labor force with advanced education)",16,2008,2024,22.921
+SL.UEM.1524.MA.NE.ZS,"Unemployment, youth male (% of male labor force ages 15-24) (national estimate)",22,2001,2024,11.213
+SL.TLF.TOTL.FE.ZS,"Labor force, female (% of total labor force)",26,2000,2025,20.6376442892942
+SL.TLF.INTM.ZS,Labor force with intermediate education (% of total working-age population with intermediate education),17,2008,2024,51.478
+SL.TLF.CACT.NE.ZS,"Labor force participation rate, total (% of total population ages 15+) (national estimate)",23,2000,2024,47.955
+SL.TLF.CACT.FM.NE.ZS,Ratio of female to male labor force participation rate (%) (national estimate),23,2000,2024,33.5785349905583
+SL.TLF.BASC.MA.ZS,"Labor force with basic education, male (% of male working-age population with basic education)",17,2008,2024,52.282
+SL.TLF.ADVN.FE.ZS,"Labor force with advanced education, female (% of female working-age population with advanced education)",16,2008,2024,48.787
+SL.TLF.ACTI.1524.ZS,"Labor force participation rate for ages 15-24, total (%) (modeled ILO estimate)",26,2000,2025,23.14
+SL.TLF.ACTI.1524.FE.ZS,"Labor force participation rate for ages 15-24, female (%) (modeled ILO estimate)",26,2000,2025,9.904
+SL.TLF.0714.WK.TM,"Average working hours of children, working only, ages 7-14 (hours per week)",1,2009,2009,48.8
+SL.TLF.0714.WK.FE.TM,"Average working hours of children, working only, female, ages 7-14 (hours per week)",1,2009,2009,39.1
+SL.TLF.0714.SW.MA.TM,"Average working hours of children, study and work, male, ages 7-14 (hours per week)",1,2009,2009,18.6
+SL.TLF.0714.FE.ZS,"Children in employment, female (% of female children ages 7-14)",2,2005,2009,0.9
+SL.SRV.0714.ZS,Child employment in services (% of economically active children ages 7-14),1,2009,2009,30.36
+SL.MNF.0714.FE.ZS,"Child employment in manufacturing, female (% of female economically active children ages 7-14)",1,2009,2009,4.51
+SL.GDP.PCAP.EM.KD,GDP per person employed (constant 2021 PPP $),26,2000,2025,60716.5920598621
+SL.FAM.0714.ZS,"Children in employment, unpaid family workers (% of children in employment, ages 7-14)",2,2005,2009,40.2
+SL.EMP.WORK.MA.ZS,"Wage and salaried workers, male (% of male employment) (modeled ILO estimate)",26,2000,2025,73.7853420373748
+SL.EMP.VULN.FE.ZS,"Vulnerable employment, female (% of female employment) (modeled ILO estimate)",26,2000,2025,29.2847368657897
+SL.EMP.TOTL.SP.MA.NE.ZS,"Employment to population ratio, 15+, male (%) (national estimate)",23,2000,2024,68.096
+SL.EMP.SELF.ZS,"Self-employed, total (% of total employment) (modeled ILO estimate)",26,2000,2025,26.984769248047
+SL.EMP.MPYR.MA.ZS,"Employers, male (% of male employment) (modeled ILO estimate)",26,2000,2025,3.50364570075931
+SL.EMP.1524.SP.MA.ZS,"Employment to population ratio, ages 15-24, male (%) (modeled ILO estimate)",26,2000,2025,31.207
+SL.AGR.EMPL.ZS,Employment in agriculture (% of total employment) (modeled ILO estimate),26,2000,2025,17.5246443528294
+SL.AGR.0714.MA.ZS,"Child employment in agriculture, male (% of male economically active children ages 7-14)",1,2009,2009,51.48
+SI.SPR.PCAP,"Survey mean consumption or income per capita, total population (2021 PPP $ per day)",2,2017,2021,9.03
+SI.RMT.COST.IB.ZS,Average transaction cost of sending remittances to a specific country (%),8,2016,2023,3.30309514285714
+SI.POV.NAHC,Poverty headcount ratio at national poverty lines (% of population),1,2021,2021,33.5
+SI.POV.LMIC,Poverty headcount ratio at $4.20 a day (2021 PPP) (% of population),8,2004,2021,7.1
+SI.DST.FRST.20,Income share held by lowest 20%,8,2004,2021,9.7
+SI.DST.05TH.20,Income share held by highest 20%,8,2004,2021,38.6
+SH_UHC_SCI_RMNCH,"UHC service coverage sub-index on reproductive, maternal, newborn and child health",24,2000,2023,76.0
+SH_UHC_SCI,UHC service coverage index,24,2000,2023,71.0
+SH_UHC_FH40_FURTHER,"Proportion of population further impoverished due to out-of-pocket health expenditure, based on the societal poverty line (%)",5,2008,2019,14.93
+SH.XPD.PVTD.CH.ZS,Domestic private health expenditure (% of current health expenditure),24,2000,2023,64.28696442
+SH.XPD.GHED.PP.CD,"Domestic general government health expenditure per capita, PPP (current international $)",24,2000,2023,291.751854495724
+SH.XPD.GHED.CH.ZS,Domestic general government health expenditure (% of current health expenditure),24,2000,2023,32.24971008
+SH.XPD.CHEX.PP.CD,"Current health expenditure per capita, PPP (current international $)",24,2000,2023,904.665053940783
+SH.TBS.INCD,"Incidence of tuberculosis (per 100,000 people)",25,2000,2024,10.0
+NY.GNP.PCAP.KN,GNI per capita (constant LCU),26,2000,2025,67491.6826045552
+NY.GNP.PCAP.CD,"GNI per capita, Atlas method (current US$)",26,2000,2025,3260.0
+NY.GNP.MKTP.KD.ZG,GNI growth (annual %),26,2000,2025,2.03274002305108
+NY.GNP.MKTP.CD,GNI (current US$),26,2000,2025,349408930232.221
+NY.GDS.TOTL.CN,Gross domestic savings (current LCU),26,2000,2025,217000000000.0
+NY.GDP.PCAP.PP.KD,"GDP per capita, PPP (constant 2021 international $)",26,2000,2025,17265.1488604617
+NY.GDP.PCAP.KD,GDP per capita (constant 2015 US$),26,2000,2025,4252.63696588953
+NY.GDP.MKTP.PP.KD,"GDP, PPP (constant 2021 international $)",26,2000,2025,2043606523691.66
+NY.GDP.MKTP.KD,GDP (constant 2015 US$),26,2000,2025,503367605841.295
+NY.GDP.MINR.RT.ZS,Mineral rents (% of GDP),22,2000,2021,0.0
+NY.GDP.FCST.CN,Gross value added at basic prices (GVA) (current LCU),26,2000,2025,17396768840000.0
+NY.GDP.DEFL.ZS.AD,GDP deflator: linked series (base year varies by country),26,2000,2025,208.495619984825
+NY.GDP.COAL.RT.ZS,Coal rents (% of GDP),22,2000,2021,0.0
+NY.ADJ.SVNG.GN.ZS,"Adjusted net savings, including particulate emission damage (% of GNI)",22,2000,2021,-1.12939312200407
+NY.ADJ.NNTY.PC.CD,Adjusted net national income per capita (current US$),22,2000,2021,3184.81035285857
+NY.ADJ.NNAT.GN.ZS,Adjusted savings: net national savings (% of GNI),22,2000,2021,1.8242637812437
+NY.ADJ.DPEM.GN.ZS,Adjusted savings: particulate emission damage (% of GNI),22,2000,2021,0.674687618384119
+NY.ADJ.DMIN.GN.ZS,Adjusted savings: mineral depletion (% of GNI),22,2000,2021,0.0
+NY.ADJ.DFOR.GN.ZS,Adjusted savings: net forest depletion (% of GNI),22,2000,2021,0.110984661746645
+NY.ADJ.AEDU.GN.ZS,Adjusted savings: education expenditure (% of GNI),22,2000,2021,4.4111256
+NV.SRV.TOTL.KD.ZG,"Services, value added (annual % growth)",26,2000,2025,4.56916085402605
+NV.SRV.EMPL.KD,"Services, value added per worker (constant 2015 US$)",26,2000,2025,15352.2225501353
+NV.MNF.MTRN.ZS.UN,Machinery and transport equipment (% of value added in manufacturing),23,2000,2022,4.08473226495364
+NV.IND.TOTL.KN,"Industry (including construction), value added (constant LCU)",26,2000,2025,2616982705100.0
+NV.IND.TOTL.CD,"Industry (including construction), value added (current US$)",26,2000,2025,117090919526.85
+NV.IND.MANF.KD,"Manufacturing, value added (constant 2015 US$)",24,2002,2025,64378003678.881
+NV.AGR.TOTL.KD.ZG,"Agriculture, forestry, and fishing, value added (annual % growth)",26,2000,2025,2.76000000009486
+NV.AGR.EMPL.KD,"Agriculture, forestry, and fishing, value added per worker (constant 2015 US$)",26,2000,2025,8942.41826869151
+NE.RSB.GNFS.CN,External balance on goods and services (current LCU),26,2000,2025,-2120900000000.0
+NE.IMP.GNFS.KD.ZG,Imports of goods and services (annual % growth),26,2000,2025,29.1563268607524
+NE.GDI.TOTL.ZS,Gross capital formation (% of GDP),26,2000,2025,12.8907929996361
+NY.GNS.ICTR.GN.ZS,Gross savings (% of GNI),26,2000,2025,8.49737271284416
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current international $)",26,2000,2025,19330.0
+NY.GNP.PCAP.CN,GNI per capita (current LCU),26,2000,2025,146574.227420637
+NY.GNP.MKTP.KN,GNI (constant LCU),26,2000,2025,7988720165712.37
+NY.GNP.MKTP.CN,GNI (current LCU),26,2000,2025,17349404270000.0
+NY.GDS.TOTL.ZS,Gross domestic savings (% of GDP),26,2000,2025,1.19650202357716
+NY.GDP.PETR.RT.ZS,Oil rents (% of GDP),22,2000,2021,2.98581458250197
+NY.GDP.PCAP.KD.ZG,GDP per capita growth (annual %),26,2000,2025,2.78005160543854
+NY.GDP.NGAS.RT.ZS,Natural gas rents (% of GDP),22,2000,2021,2.04572586744071
+NY.GDP.MKTP.KD.ZG,GDP growth (annual %),26,2000,2025,4.39201068570188
+NY.GDP.MKTP.CD,GDP (current US$),26,2000,2025,365254630179.737
+NY.GDP.FCST.KD,Gross value added at basic prices (GVA) (constant 2015 US$),26,2000,2025,480353167543.473
+NY.GDP.DISC.CN,Discrepancy in expenditure estimate of GDP (current LCU),26,2000,2025,0.0
+NY.GDP.DEFL.KD.ZG,"Inflation, GDP deflator (annual %)",26,2000,2025,24.9630903162388
+NY.ADJ.SVNX.CD,"Adjusted net savings, excluding particulate emission damage (current US$)",22,2000,2021,-1781279555.10217
+NY.ADJ.NNTY.PC.KD,Adjusted net national income per capita (constant 2015 US$),22,2000,2021,3098.01348074713
+NY.ADJ.NNTY.CD,Adjusted net national income (current US$),22,2000,2021,353377027800.611
+NY.ADJ.DRES.GN.ZS,Adjusted savings: natural resources depletion (% of GNI),22,2000,2021,3.68132395636636
+NY.ADJ.DNGY.CD,Adjusted savings: energy depletion (current US$),22,2000,2021,13986574474.3648
+NY.ADJ.DKAP.CD,Adjusted savings: consumption of fixed capital (current US$),22,2000,2021,23945188546.3341
+NY.ADJ.DCO2.CD,Adjusted savings: carbon dioxide damage (current US$),22,2000,2021,11786666530.8664
+NV.SRV.TOTL.KN,"Services, value added (constant LCU)",26,2000,2025,4681484306000.0
+NV.SRV.TOTL.CD,"Services, value added (current US$)",26,2000,2025,172815247359.808
+NV.MNF.OTHR.ZS.UN,Other manufacturing (% of value added in manufacturing),23,2000,2022,39.5722150814905
+NV.IND.TOTL.ZS,"Industry (including construction), value added (% of GDP)",26,2000,2025,32.0573402366538
+NV.IND.TOTL.CN,"Industry (including construction), value added (current LCU)",26,2000,2025,5813983340000.0
+NV.IND.MANF.KD.ZG,"Manufacturing, value added (annual % growth)",23,2003,2025,11.2000000039127
+NV.IND.EMPL.KD,"Industry (including construction), value added per worker (constant 2015 US$)",26,2000,2025,15401.081837107
+NV.AGR.TOTL.KN,"Agriculture, forestry, and fishing, value added (constant LCU)",26,2000,2025,953262682500.0
+NV.AGR.TOTL.CD,"Agriculture, forestry, and fishing, value added (current US$)",26,2000,2025,60456663346.3287
+NE.RSB.GNFS.KN,External balance on goods and services (constant LCU),4,2022,2025,-629000000000.0
+NE.IMP.GNFS.KN,Imports of goods and services (constant LCU),26,2000,2025,2347300000000.0
+NE.IMP.GNFS.CD,Imports of goods and services (current US$),26,2000,2025,115107510878.37
+NE.GDI.TOTL.KD,Gross capital formation (constant 2015 US$),26,2000,2025,44091427867.4856
+IP.PAT.RESD,"Patent applications, residents",24,2000,2024,563.0
+IP.IDS.NRCT,"Industrial design applications, nonresident, by count",25,2000,2024,1016.0
+IE.PPN.ENGY.CD,Public private partnerships investment in energy (current US$),10,2001,2024,173300000.0
+IE.PPI.ENGY.CD,Investment in energy with private participation (current US$),10,2001,2024,173300000.0
+IC.GOV.DURS.ZS,Time spent dealing with the requirements of government regulations (% of senior management time),5,2008,2025,1.701229095
+IC.FRM.NPRD.ZS,"Firms that introduced a new product/service and process, and spent on R&D",3,2013,2020,0.0387773812
+IC.FRM.FO.ZS,Firms with at least 10% foreign ownership,4,2013,2025,2.038840532
+IC.FRM.ENGM.ZS,Firms adopting energy management measures to reduce emissions (% of firms),1,2025,2025,0.9711768031
+IC.FRM.CORR.ZS,Informal payments to public officials (% of firms),6,2007,2025,0.370419234
+IC.FRM.BRIB.ZS,Bribery incidence (% of firms experiencing at least one bribe payment request),6,2007,2025,3.060597181
+IC.ELC.OUTG.ZS,Firms experiencing electrical outages (% of firms),4,2013,2025,35.62733841
+IC.BUS.NREG,New businesses registered (number),17,2006,2022,18587.0
+HD_HCIP_OTJL_TO,"Human capital index plus (HCI+): on-the-job learning pillar score, total (scale -30–87)",4,2010,2025,22.4971605531628
+HD_HCIP_HLTH_MA,"Human capital index plus (HCI+): health pillar score, male (scale 0–50)",4,2010,2025,42.3427129626274
+HD_HCIP_EDUC_FE,"Human capital index plus (HCI+): education pillar score, female (scale 0–188)",4,2010,2025,97.3553226614311
+GOV_WGI_RQ_EST,Regulatory Quality - Governance estimate (approx. -2.5 to +2.5),25,2000,2025,-0.4591944
+GOV_WGI_PV_EST,Political Stability - Governance estimate (approx. -2.5 to +2.5),25,2000,2025,-0.888096
+GOV_WGI_CC_EST,Control of Corruption - Governance estimate (approx. -2.5 to +2.5),25,2000,2025,-0.7007723
+GD_WBL_OVL_ENF,WBL: Enforcement Perceptions Index (scale 0-100),1,2025,2025,41.82
+GC.XPN.TOTL.CN,Expense (current LCU),14,2002,2015,738800000000.0
+GC.XPN.INTP.RV.ZS,Interest payments (% of revenue),14,2002,2015,33.25445457568
+GC.XPN.COMP.ZS,Compensation of employees (% of expense),14,2002,2015,27.19721169464
+GC.TAX.YPKG.CN,"Taxes on income, profits and capital gains (current LCU)",14,2002,2015,129818000000.0
+GC.TAX.OTHR.CN,Other taxes (current LCU),14,2002,2015,13713000000.0
+GC.TAX.IMPT.CN,Customs and other import duties (current LCU),11,2002,2015,20955000000.0
+GC.TAX.EXPT.ZS,Taxes on exports (% of tax revenue),9,2003,2011,0.150672350634448
+GC.NLD.TOTL.GD.ZS,Net lending (+) / net borrowing (-) (% of GDP),14,2002,2015,-10.7275665943778
+GC.LBL.TOTL.GD.ZS,"Net incurrence of liabilities, total (% of GDP)",11,2002,2012,10.44676658506
+GC.AST.TOTL.GD.ZS,Net acquisition of financial assets (% of GDP),11,2002,2012,0.441571624768615
+FX.OWN.TOTL.YG.ZS,"Account ownership at a financial institution or with a mobile-money-service provider, young adults (% of population ages 15-24)",4,2014,2024,32.5398576308392
+DT.TDS.DPPF.XP.ZS,"Debt service (PPG and IMF only, % of exports of goods, services and primary income)",26,2000,2025,26.9353973494492
+DT.TDS.DECT.CD,"Debt service on external debt, total (TDS, current US$)",26,2000,2025,23675073285.9
+DT.ODA.ODAT.KD,Net official development assistance received (constant 2023 US$),24,2000,2023,480069641.113281
+DT.NFL.WITC.CD,"Net official flows from UN agencies, WTO-ITC (current US$)",1,2022,2022,4269.99991759658
+DT.NFL.UNWN.CD,"Net official flows from UN agencies, UNWOMEN (current US$)",3,2021,2023,1969637.03632355
+DT.NFL.UNIDO.CD,"Net official flows from UN agencies, UNIDO (current US$)",4,2020,2023,28894.9999958277
+DT.NFL.UNCR.CD,"Net official flows from UN agencies, UNHCR (current US$)",20,2000,2022,2107800.00686646
+DT.NFL.SPRP.CD,"Net official flows from UN agencies, SPRP (current US$)",2,2021,2022,156936.004757881
+DT.NFL.PRVT.CD,"PPG, private creditors (NFL, US$)",26,2000,2025,5024283000.0
+DT.NFL.PCBO.CD,"Commercial banks and other lending (PPG + PNG) (NFL, current US$)",26,2000,2025,2262937000.0
+DT.NFL.NIFC.CD,"IFC, private nonguaranteed (NFL, US$)",25,2000,2024,483259915.66
+DT.NFL.MIBR.CD,"Net financial flows, IBRD (NFL, current US$)",26,2000,2025,289270000.0
+DC.DAC.FRAL.CD,"Net bilateral aid flows from DAC donors, France (current US$)",24,2000,2023,377574157.714844
+DC.DAC.DNKL.CD,"Net bilateral aid flows from DAC donors, Denmark (current US$)",24,2000,2023,-4446821.21276855
+DC.DAC.CECL.CD,"Net bilateral aid flows from DAC donors, European Union institutions (current US$)",24,2000,2023,-99641769.4091797
+DC.DAC.AUSL.CD,"Net bilateral aid flows from DAC donors, Australia (current US$)",24,2000,2023,203887.00067997
+CM.MKT.LDOM.NO,"Listed domestic companies, total",26,2000,2025,244.0
+BX.TRF.PWKR.DT.GD.ZS,"Personal remittances, received (% of GDP)",26,2000,2025,11.3667005342464
+BX.PEF.TOTL.CD.WD,"Portfolio equity, net inflows (BoP, current US$)",26,2000,2025,-58499999.9999999
+BX.GSR.TRAN.ZS,"Transport services (% of service exports, BoP)",26,2000,2025,28.0694132979535
+BX.GSR.MRCH.CD,"Goods exports (BoP, current US$)",26,2000,2025,42387700000.0
+BX.GSR.CMCP.ZS,"Communications, computer, etc. (% of service exports, BoP)",26,2000,2025,10.2846039144779
+BX.GRT.EXTA.CD.WD,"Grants, excluding technical cooperation (BoP, current US$)",25,2000,2024,515560956.0
+BN.KLT.PTXL.CD,"Portfolio investment, net (BoP, current US$)",26,2000,2025,-9907800000.0
+BN.GSR.GNFS.CD,"Net trade in goods and services (BoP, current US$)",26,2000,2025,-38621700000.0
+BN.CAB.XOKA.CD,"Current account balance (BoP, current US$)",26,2000,2025,-13936203796.4
+BM.KLT.DINV.CD.WD,"Foreign direct investment, net outflows (BoP, current US$)",26,2000,2025,695900000.0
+BM.GSR.ROYL.CD,"Charges for the use of intellectual property, payments (BoP, current US$)",26,2000,2025,318600000.0
+BM.GSR.GNFS.CD,"Imports of goods and services (BoP, current US$)",26,2000,2025,115077800000.0
+AG.YLD.CREL.KG,Cereal yield (kg per hectare),25,2000,2024,7360.4
+AG.PRD.CROP.XD,Crop production index (2014-2016 = 100),25,2000,2024,120.06
+AG.LND.TOTL.K2,Land area (sq. km),25,2000,2024,995450.0
+AG.LND.FRST.K2,Forest area (sq. km),26,2000,2025,41.1
+AG.LND.EL5M.RU.ZS,Rural land area where elevation is below 5 meters (% of total land area),2,2000,2015,1.01964642164188
+AG.LND.ARBL.ZS,Arable land (% of land area),25,2000,2024,3.28896478979356
+AG.LND.AGRI.K2,Agricultural land (sq. km),25,2000,2024,42290.0
+VC.IHR.PSRC.P5,"Intentional homicides (per 100,000 people)",14,2003,2017,1.31152527182627
+VC.IDP.NWCV,"Internally displaced persons, new displacement associated with conflict and violence (number of cases)",6,2014,2020,1000.0
+TX.VAL.TECH.MF.ZS,High-technology exports (% of manufactured exports),17,2008,2024,3.81290087814207
+TX.VAL.MRCH.XD.WD,Export value index (2015 = 100),20,2005,2024,198.0
+TX.VAL.MRCH.R6.ZS,Merchandise exports to low- and middle-income economies in Sub-Saharan Africa (% of total merchandise exports),24,2000,2023,7.83295499338104
+TX.VAL.MRCH.R2.ZS,Merchandise exports to low- and middle-income economies in Europe & Central Asia (% of total merchandise exports),24,2000,2023,10.4375516723372
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),26,2000,2025,51403000000.0
+TX.VAL.INSF.ZS.WT,Insurance and financial services (% of commercial service exports),26,2000,2025,3.06442421584335
+TX.VAL.AGRI.ZS.UN,Agricultural raw materials exports (% of merchandise exports),26,2000,2025,1.01571710884844
+TT.PRI.MRCH.XD.WD,Net barter terms of trade index (2015 = 100),20,2005,2024,112.2
+TM.VAL.OTHR.ZS.WT,"Computer, communications and other services (% of commercial service imports)",26,2000,2025,23.0333098738243
+TM.VAL.MRCH.RS.ZS,"Merchandise imports by the reporting economy, residual (% of total merchandise imports)",24,2000,2023,0.0256949767890047
+TM.VAL.MRCH.R3.ZS,Merchandise imports from low- and middle-income economies in Latin America & the Caribbean (% of total merchandise imports),24,2000,2023,5.07089108335753
+TM.VAL.MRCH.HI.ZS,Merchandise imports from high-income economies (% of total merchandise imports),24,2000,2023,62.2430604307047
+TM.VAL.MANF.ZS.UN,Manufactures imports (% of merchandise imports),26,2000,2025,50.4142047119351
+TM.VAL.FOOD.ZS.UN,Food imports (% of merchandise imports),26,2000,2025,19.053134525845
+TM.TAX.TCOM.WM.AR.ZS,"Tariff rate, applied, weighted mean, primary products (%)",20,2000,2019,19.5
+TM.TAX.TCOM.BC.ZS,"Binding coverage, primary products (%)",20,2000,2019,99.01
+TM.TAX.MRCH.SM.AR.ZS,"Tariff rate, applied, simple mean, all products (%)",20,2000,2019,14.43
+TM.TAX.MANF.WM.AR.ZS,"Tariff rate, applied, weighted mean, manufactured products (%)",20,2000,2019,6.07
+TM.TAX.MANF.BC.ZS,"Binding coverage, manufactured products (%)",20,2000,2019,99.44
+ST.INT.XPND.CD,"International tourism, expenditures (current US$)",21,2000,2020,2578000000.0
+ST.INT.TRNR.CD,"International tourism, receipts for passenger transport items (current US$)",21,2000,2020,476000000.0
+ST.INT.ARVL,"International tourism, number of arrivals",20,2000,2019,13026000.0
+SP.URB.GROW,Urban population growth (annual %),26,2000,2025,1.79860986212248
+SP.REG.DTHS.ZS,Completeness of death registration with cause-of-death information (%),3,2002,2015,94.0
+SP.REG.BRTH.MA.ZS,"Completeness of birth registration, male (%)",1,2014,2014,99.5
+SP.POP.TOTL.FE.ZS,"Population, female (% of total population)",26,2000,2025,49.5121081820172
+SP.POP.SCIE.RD.P6,Researchers in R&D (per million people),18,2007,2024,1120.22393
+SP.POP.DPND,Age dependency ratio (% of working-age population),26,2000,2025,58.2966196543545
+SP.POP.7579.MA.5Y,"Population ages 75-79, male (% of male population)",26,2000,2025,0.691723682244234
+SP.POP.65UP.TO.ZS,Population ages 65 and above (% of total population),26,2000,2025,5.27119509818337
+SP.POP.65UP.FE.ZS,"Population ages 65 and above, female (% of female population)",26,2000,2025,6.04621931467557
+SP.POP.6064.MA.5Y,"Population ages 60-64, male (% of male population)",26,2000,2025,3.00277296060907
+SP.POP.5054.MA.5Y,"Population ages 50-54, male (% of male population)",26,2000,2025,4.55053957844108
+SP.POP.4044.MA.5Y,"Population ages 40-44, male (% of male population)",26,2000,2025,6.40335470444685
+SP.POP.3034.MA.5Y,"Population ages 30-34, male (% of male population)",26,2000,2025,7.39446763790638
+SP.POP.2024.MA.5Y,"Population ages 20-24, male (% of male population)",26,2000,2025,8.43779650387939
+SP.POP.1564.MA.ZS,"Population ages 15-64, male (% of male population)",26,2000,2025,63.4894518235713
+SP.POP.1519.MA.5Y,"Population ages 15-19, male (% of male population)",26,2000,2025,9.4447752696428
+SP.POP.0509.MA.5Y,"Population ages 05-09, male (% of male population)",26,2000,2025,10.8252859114932
+SP.POP.0014.MA.ZS,"Population ages 0-14, male (% of male population)",26,2000,2025,31.9993983316286
+SP.POP.0004.MA.5Y,"Population ages 00-04, male (% of male population)",26,2000,2025,10.1498087478207
+SP.M15.2024.FE.ZS,Women who were first married by age 15 (% of women ages 20-24),6,2000,2021,1.8
+SP.DYN.TO65.FE.ZS,"Survival to age 65, female (% of cohort)",25,2000,2024,81.757553
+SP.DYN.LE00.FE.IN,"Life expectancy at birth, female (years)",25,2000,2024,74.009
+SP.DYN.CONU.ZS,"Contraceptive prevalence, any method (% of married women ages 15-49)",5,2000,2014,58.5
+SP.DYN.AMRT.MA,"Mortality rate, adult, male (per 1,000 male adults)",25,2000,2024,169.058
+SN.ITK.SVFI.ZS,Prevalence of severe food insecurity in the population (%),10,2015,2024,11.7
+SM.POP.TOTL.ZS,International migrant stock (% of population),6,2000,2024,1.0
+SH.XPD.EHEX.CH.ZS,External health expenditure (% of current health expenditure),21,2003,2023,3.46332574
+SH.VAC.TTNS.ZS,Newborns protected against tetanus (%),25,2000,2024,88.0
+SH.SVR.WAST.ZS,"Prevalence of severe wasting, weight for height (% of children under 5)",5,2003,2021,1.5
+SH.STA.WAST.MA.ZS,"Prevalence of wasting, weight for height, male (% of children under 5)",5,2003,2021,3.5
+SH.STA.SUIC.P5,"Suicide mortality rate (per 100,000 population)",22,2000,2021,0.63
+SH.STA.STNT.ME.ZS,"Prevalence of stunting, height for age (modeled estimate, % of children under 5)",25,2000,2024,12.9
+SH.STA.STNT.FE.ZS,"Prevalence of stunting, height for age, female (% of children under 5)",6,2000,2021,12.7
+SH.STA.POIS.P5.MA,"Mortality rate attributed to unintentional poisoning, male (per 100,000 male population)",22,2000,2021,0.2
+SH.STA.OWGH.ME.ZS,"Prevalence of overweight, weight for height (modeled estimate, % of children under 5)",25,2000,2024,11.2
+SH.STA.OWGH.FE.ZS,"Prevalence of overweight, weight for height, female (% of children under 5)",5,2003,2021,8.8
+SH.STA.ODFC.UR.ZS,"People practicing open defecation, urban (% of urban population)",25,2000,2024,0.0
+SH.STA.MALN.ZS,"Prevalence of underweight, weight for age (% of children under 5)",5,2003,2021,3.7
+SH.STA.HYGN.UR.ZS,"People with basic handwashing facilities including soap and water, urban (% of urban population)",25,2000,2024,89.8023899185129
+SH.STA.BASS.UR.ZS,"People using at least basic sanitation services, urban (% of urban population)",25,2000,2024,99.9456834684143
+SH.STA.AIRP.P5,"Mortality rate attributed to household and ambient air pollution, age-standardized (per 100,000 population)",1,2019,2019,105.6
+SH.SGR.IRSK.ZS,Risk of impoverishing expenditure for surgical care (% of people at risk),20,2003,2022,23.2
+SH.PRV.SMOK,Prevalence of current tobacco use (% of adults),9,2000,2024,25.0
+SH.MMR.DTHS,Number of maternal deaths,24,2000,2023,410.0
+SH.MED.SAOP.P5,"Specialist surgical workforce (per 100,000 population)",1,2014,2014,50.08
+SH.MED.BEDS.ZS,"Hospital beds (per 1,000 people)",22,2000,2021,1.06
+SH.HIV.PMTC.ZS,Antiretroviral therapy coverage for PMTCT (% of pregnant women living with HIV),25,2000,2024,27.0
+SH.HIV.INCD.TL.P3,"Incidence of HIV, all (per 1,000 uninfected population)",25,2000,2024,0.1
+SH.HIV.ARTC.ZS,Antiretroviral therapy coverage (% of people living with HIV),25,2000,2024,45.0
+SH.H2O.SMDW.ZS,People using safely managed drinking water services (% of population),25,2000,2024,78.9401588327765
+SH.H2O.BASW.UR.ZS,"People using at least basic drinking water services, urban (% of urban population)",25,2000,2024,98.6498842153275
+SH.DYN.NCOM.ZS,"Mortality from CVD, cancer, diabetes or CRD between exact ages 30 and 70 (%)",22,2000,2021,26.0
+SH.DYN.MORT.FE,"Mortality rate, under-5, female (per 1,000 live births)",25,2000,2024,20.7
+SH.DYN.2024,"Probability of dying among youth ages 20-24 years (per 1,000)",25,2000,2024,4.4
+SH.DTH.OCVD.ZS,"Cause of death, by other COVID-19 pandemic-related outcomes (% of total)",6,2000,2021,7.15684639866704
+SH.DTH.INJR.ZS,"Cause of death, by injury (% of total)",6,2000,2021,3.3655296362115
+SH.DTH.1519,Number of deaths ages 15-19 years,25,2000,2024,7892.0
+SH.ALC.PCAP.MA.LI,"Total alcohol consumption per capita, male (liters of pure alcohol, projected estimates, male 15+ years of age)",21,2000,2020,0.23
+SG.VAW.REAS.ZS,Women who believe a husband is justified in beating his wife (any of five reasons) (%),3,2005,2014,35.7
+SG.VAW.ARGU.ZS,Women who believe a husband is justified in beating his wife when she argues with him (%),3,2005,2014,12.8
+SG.GEN.PARL.ZS,Proportion of seats held by women in national parliaments (%),23,2000,2025,26.8456375838926
+SE.XPD.TOTL.GB.ZS,"Government expenditure on education, total (% of government expenditure)",6,2003,2008,10.9418001174927
+SE.XPD.SECO.PC.ZS,"Government expenditure per student, secondary (% of GDP per capita)",1,2017,2017,13.79696
+SE.TER.ENRR.MA,"School enrollment, tertiary, male (% gross)",25,2001,2025,37.4804642859349
+SE.TER.CUAT.ST.ZS,"Educational attainment, at least completed short-cycle tertiary, population 25+, total (%) (cumulative)",15,2006,2023,18.0522908453089
+NY.GNP.PCAP.PP.KD,"GNI per capita, PPP (constant 2021 international $)",26,2000,2025,15877.2403803568
+NY.GNP.PCAP.KD,GNI per capita (constant 2015 US$),26,2000,2025,3840.63392314013
+NY.GNP.MKTP.PP.CD,"GNI, PPP (current international $)",26,2000,2025,2287719974337.03
+NY.GNP.MKTP.CN.AD,GNI: linked series (current LCU),26,2000,2025,17349404270000.0
+NY.GDY.TOTL.KN,Gross domestic income (constant LCU),26,2000,2025,8456567094742.37
+NY.GDP.TOTL.RT.ZS,Total natural resources rents (% of GDP),22,2000,2021,5.1391200748227
+NY.GDP.PCAP.KN,GDP per capita (constant LCU),26,2000,2025,73489.0117723422
+NY.GDP.PCAP.CD,GDP per capita (current US$),26,2000,2025,3085.80712036204
+NY.GDP.MKTP.KN,GDP (constant LCU),26,2000,2025,8698600000000.0
+NY.GDP.MKTP.CN,GDP (current LCU),26,2000,2025,18136200000000.0
+NY.GDP.FCST.KN,Gross value added at basic prices (GVA) (constant LCU),26,2000,2025,8252063489400.0
+NY.GDP.DISC.KN,Discrepancy in expenditure estimate of GDP (constant LCU),4,2022,2025,0.0
+NY.GDP.DEFL.KD.ZG.AD,"Inflation, GDP deflator: linked series (annual %)",26,2000,2025,24.9630903162388
+NY.ADJ.SVNX.GN.ZS,"Adjusted net savings, excluding particulate emission damage (% of GNI)",22,2000,2021,-0.45470550361995
+NY.ADJ.NNTY.PC.KD.ZG,Adjusted net national income per capita (annual % growth),22,2000,2021,0.0470554810684405
+NY.ADJ.NNTY.KD,Adjusted net national income (constant 2015 US$),22,2000,2021,343746306567.367
+NY.ADJ.ICTR.GN.ZS,Adjusted savings: gross savings (% of GNI),22,2000,2021,7.93672882697374
+NY.ADJ.DNGY.GN.ZS,Adjusted savings: energy depletion (% of GNI),22,2000,2021,3.57033929461972
+NY.ADJ.DKAP.GN.ZS,Adjusted savings: consumption of fixed capital (% of GNI),22,2000,2021,6.11246504573002
+NY.ADJ.DCO2.GN.ZS,Adjusted savings: carbon dioxide damage (% of GNI),22,2000,2021,3.00877092849729
+NV.SRV.TOTL.ZS,"Services, value added (% of GDP)",26,2000,2025,47.3136363185232
+NV.SRV.TOTL.CN,"Services, value added (current LCU)",26,2000,2025,8580895710000.0
+NV.MNF.TECH.ZS.UN,Medium and high-tech manufacturing value added (% manufacturing value added),25,2000,2024,18.790712021874
+NV.MNF.CHEM.ZS.UN,Chemicals (% of value added in manufacturing),23,2000,2022,12.5773172624108
+NV.IND.TOTL.KD,"Industry (including construction), value added (constant 2015 US$)",26,2000,2025,152179939464.923
+NV.IND.MANF.KN,"Manufacturing, value added (constant LCU)",24,2002,2025,1273217064600.0
+NV.IND.MANF.CD,"Manufacturing, value added (current US$)",26,2000,2025,52958009070.0409
+NV.AGR.TOTL.ZS,"Agriculture, forestry, and fishing, value added (% of GDP)",26,2000,2025,16.551922508574
+NV.AGR.TOTL.CN,"Agriculture, forestry, and fishing, value added (current LCU)",26,2000,2025,3001889770000.0
+NE.RSB.GNFS.ZS,External balance on goods and services (% of GDP),26,2000,2025,-11.6942909760589
+GC.TAX.GSRV.VA.ZS,Taxes on goods and services (% value added of industry and services),14,2002,2015,6.40464834238903
+GC.TAX.EXPT.CN,Taxes on exports (current LCU),9,2003,2011,289400000.0
+GC.NLD.TOTL.CN,Net lending (+) / net borrowing (-) (current LCU),14,2002,2015,-262171000000.0
+GC.LBL.TOTL.CN,"Net incurrence of liabilities, total (current LCU)",11,2002,2012,174952000000.0
+GC.AST.TOTL.CN,Net acquisition of financial assets (current LCU),11,2002,2012,7395000000.0
+FX.OWN.TOTL.SO.ZS,"Account ownership at a financial institution or with a mobile-money-service provider, secondary education or more (% of population ages 15+)",4,2014,2024,48.316807636606
+FX.OWN.TOTL.FE.ZS,"Account ownership at a financial institution or with a mobile-money-service provider, female (% of population ages 15+)",4,2014,2024,40.2142182329493
+FR.INR.RINR,Real interest rate (%),25,2000,2024,-7.03099094109377
+FP.WPI.TOTL,Wholesale price index (2010 = 100),17,2000,2016,111.48363782373
+FM.LBL.BMNY.IR.ZS,Broad money to total reserves ratio,26,2000,2025,5.78025040074227
+FM.AST.PRVT.GD.ZS,Monetary Sector credit to private sector (% GDP),26,2000,2025,25.8412480093151
+FM.AST.CGOV.ZG.M3,Claims on central government (annual growth as % of broad money),26,2000,2025,8.5858698099784
+FI.RES.TOTL.CD,"Total reserves (includes gold, current US$)",26,2000,2025,48875494539.2689
+FB.CBK.BRWR.P3,"Borrowers from commercial banks (per 1,000 adults)",20,2005,2024,132.947498849191
+ER.H2O.INTR.PC,Renewable internal freshwater resources per capita (cubic meters),23,2000,2022,8.8795554894522
+ER.H2O.FWST.ZS,Level of water stress: freshwater withdrawal as a proportion of available freshwater resources,23,2000,2022,141.1657559
+ER.GDP.FWTL.M3.KD,"Water productivity, total (constant 2015 US$ GDP per cubic meter of total freshwater withdrawal)",23,2000,2022,5.85583360290141
+EN.URB.MCTY.TL.ZS,Population in urban agglomerations of more than 1 million (% of total population),26,2000,2025,24.3999773752588
+EN.POP.SLUM.UR.ZS,Population living in slums (% of urban population),12,2000,2022,3.83938
+EN.POP.DNST,Population density (people per sq. km of land area),25,2000,2024,117.070930734844
+EN.GHG.N2O.ZG.AR5,Nitrous oxide (N2O) emissions (total) excluding LULUCF (% change from 1990),25,2000,2024,96.8142060404116
+EN.GHG.N2O.MT.CE.AR5,Nitrous oxide (N2O) emissions (total) excluding LULUCF (Mt CO2e),25,2000,2024,19.3738
+EN.GHG.N2O.BU.MT.CE.AR5,Nitrous oxide (N2O) emissions from Building (Energy) (Mt CO2e),25,2000,2024,0.3388
+EN.GHG.CO2.WA.MT.CE.AR5,Carbon dioxide (CO2) emissions from Waste (Mt CO2e),25,2000,2024,0.0005
+EN.GHG.CO2.PI.MT.CE.AR5,Carbon dioxide (CO2) emissions from Power Industry (Energy) (Mt CO2e),25,2000,2024,95.8156
+EN.GHG.CO2.IP.MT.CE.AR5,Carbon dioxide (CO2) emissions from Industrial Processes (Mt CO2e),25,2000,2024,38.74
+EN.GHG.CO2.AG.MT.CE.AR5,Carbon dioxide (CO2) emissions from Agriculture (Mt CO2e),25,2000,2024,2.5236
+EN.GHG.CH4.PI.MT.CE.AR5,Methane (CH4) emissions from Power Industry (Energy) (Mt CO2e),25,2000,2024,0.1169
+EN.GHG.CH4.FE.MT.CE.AR5,Methane (CH4) emissions from Fugitive Emissions (Energy) (Mt CO2e),25,2000,2024,20.6608
+EN.GHG.ALL.MT.CE.AR5,Total greenhouse gas emissions excluding LULUCF (Mt CO2e),25,2000,2024,386.5982
+EN.ATM.PM25.MC.T2.ZS,"PM2.5 pollution, population exposed to levels exceeding WHO Interim Target-2 value (% of total)",10,2000,2017,99.9971668819229
+EG.USE.ELEC.KH.PC,Electric power consumption (kWh per capita),25,2000,2024,1555.43770012419
+DT.NFL.SDGF.CD,"Net official flows from UN agencies, SDGFUND (current US$)",2,2021,2022,190290.004014969
+DT.NFL.PROP.CD,"PPG, other private creditors (NFL, current US$)",26,2000,2025,-52015000.0
+DT.NFL.PCBK.CD,"PPG, commercial banks (NFL, current US$)",26,2000,2025,2377898000.0
+DT.NFL.MOTH.CD,"Net financial flows, others (NFL, current US$)",26,2000,2025,-2139974556.2
+DT.NFL.IMFN.CD,"Net financial flows, IMF nonconcessional (NFL, current US$)",10,2016,2025,-3427246625.2
+DT.NFL.IAEA.CD,"Net official flows from UN agencies, IAEA (current US$)",18,2006,2023,382611.989974976
+DT.NFL.BOND.CD,"Portfolio investment, bonds (PPG + PNG) (NFL, current US$)",18,2001,2025,2698401000.0
+DT.DOD.PVLX.CD,Present value of external debt (current US$),1,2025,2025,101012800128.0
+DT.DOD.DSTC.ZS,Short-term debt (% of total external debt),26,2000,2025,20.9544
+DT.DOD.DPPG.CD,"External debt stocks, public and publicly guaranteed (PPG) (DOD, current US$)",26,2000,2025,114576924655.4
+DT.DOD.DECT.GN.ZS,External debt stocks (% of GNI),26,2000,2025,47.0125531003821
+DC.DAC.TOTL.CD,"Net bilateral aid flows from DAC donors, Total (current US$)",24,2000,2023,748140624.850057
+DC.DAC.PRTL.CD,"Net bilateral aid flows from DAC donors, Portugal (current US$)",20,2001,2023,138245.99981308
+DC.DAC.NLDL.CD,"Net bilateral aid flows from DAC donors, Netherlands (current US$)",24,2000,2023,10998212.8143311
+DC.DAC.JPNL.CD,"Net bilateral aid flows from DAC donors, Japan (current US$)",24,2000,2023,283502777.099609
+SL.UEM.TOTL.MA.ZS,"Unemployment, male (% of male labor force) (modeled ILO estimate)",26,2000,2025,4.564
+SL.UEM.NEET.ZS,"Share of youth not in education, employment or training, total (% of youth population)",17,2008,2024,23.776
+SL.UEM.NEET.FE.ZS,"Share of youth not in education, employment or training, female (% of female youth population)",17,2008,2024,34.763
+SL.UEM.INTM.FE.ZS,"Unemployment with intermediate education, female (% of female labor force with intermediate education)",17,2008,2024,12.289
+SL.UEM.ADVN.ZS,Unemployment with advanced education (% of total labor force with advanced education),16,2008,2024,13.248
+SL.UEM.1524.NE.ZS,"Unemployment, youth total (% of total labor force ages 15-24) (national estimate)",22,2001,2024,15.254
+SL.UEM.1524.FE.NE.ZS,"Unemployment, youth female (% of female labor force ages 15-24) (national estimate)",22,2001,2024,28.991
+SL.TLF.PART.MA.ZS,"Part time employment, male (% of total male employment)",16,2008,2024,15.044
+SL.TLF.INTM.FE.ZS,"Labor force with intermediate education, female (% of female working-age population with intermediate education)",17,2008,2024,21.634
+SL.TLF.CACT.MA.NE.ZS,"Labor force participation rate, male (% of male population ages 15+) (national estimate)",23,2000,2024,70.962
+SL.TLF.CACT.FE.NE.ZS,"Labor force participation rate, female (% of female population ages 15+) (national estimate)",23,2000,2024,23.828
+SL.TLF.ADVN.ZS,Labor force with advanced education (% of total working-age population with advanced education),16,2008,2024,66.735
+SL.TLF.ACTI.MA.ZS,"Labor force participation rate, male (% of male population ages 15-64) (modeled ILO estimate)",26,2000,2025,74.06
+SL.TLF.ACTI.1524.MA.ZS,"Labor force participation rate for ages 15-24, male (%) (modeled ILO estimate)",26,2000,2025,35.822
+SL.TLF.0714.ZS,"Children in employment, total (% of children ages 7-14)",2,2005,2009,2.9
+SL.TLF.0714.WK.MA.TM,"Average working hours of children, working only, male, ages 7-14 (hours per week)",1,2009,2009,51.3
+SL.TLF.0714.SW.TM,"Average working hours of children, study and work, ages 7-14 (hours per week)",1,2009,2009,18.8
+SL.TLF.0714.SW.FE.TM,"Average working hours of children, study and work, female, ages 7-14 (hours per week)",1,2009,2009,20.9
+SL.SRV.EMPL.MA.ZS,"Employment in services, male (% of male employment) (modeled ILO estimate)",26,2000,2025,48.3666410186483
+SL.SRV.0714.FE.ZS,"Child employment in services, female (% of female economically active children ages 7-14)",1,2009,2009,28.18
+SL.MNF.0714.ZS,Child employment in manufacturing (% of economically active children ages 7-14),1,2009,2009,9.55
+SL.IND.EMPL.MA.ZS,"Employment in industry, male (% of male employment) (modeled ILO estimate)",26,2000,2025,34.0962210968883
+SL.FAM.WORK.MA.ZS,"Contributing family workers, male (% of male employment) (modeled ILO estimate)",26,2000,2025,2.09892492243157
+SL.FAM.0714.FE.ZS,"Children in employment, unpaid family workers, female (% of female children in employment, ages 7-14)",2,2005,2009,27.91
+SL.EMP.VULN.ZS,"Vulnerable employment, total (% of total employment) (modeled ILO estimate)",26,2000,2025,23.9436161508244
+SL.EMP.TOTL.SP.NE.ZS,"Employment to population ratio, 15+, total (%) (national estimate)",23,2000,2024,45.104
+SL.EMP.TOTL.SP.FE.NE.ZS,"Employment to population ratio, 15+, female (%) (national estimate)",23,2000,2024,20.993
+SL.EMP.SELF.FE.ZS,"Self-employed, female (% of female employment) (modeled ILO estimate)",26,2000,2025,30.3217866493764
+SL.EMP.1524.SP.ZS,"Employment to population ratio, ages 15-24, total (%) (modeled ILO estimate)",26,2000,2025,18.907
+SL.EMP.1524.SP.FE.ZS,"Employment to population ratio, ages 15-24, female (%) (modeled ILO estimate)",26,2000,2025,6.07
+SL.AGR.EMPL.FE.ZS,"Employment in agriculture, female (% of female employment) (modeled ILO estimate)",26,2000,2025,17.4704915611854
+SI.SPR.PGAP,Prosperity gap (average shortfall from a prosperity standard of $28/day),8,2004,2021,3.9
+SI.SPR.PC40,"Survey mean consumption or income per capita, bottom 40% of population (2021 PPP $ per day)",2,2017,2021,5.24
+SI.POV.UMIC,Poverty headcount ratio at $8.30 a day (2021 PPP) (% of population),8,2004,2021,58.5
+SI.POV.MPUN,Multidimensional poverty headcount ratio (UNDP & OPHI) (% of population),1,2021,2021,1.5
+SI.POV.GAPS,Poverty gap at $3.00 a day (2021 PPP) (%),8,2004,2021,0.2
+SI.DST.50MD,Proportion of people living below 50 percent of median income (%),8,2004,2021,4.4
+SI.DST.03RD.20,Income share held by third 20%,8,2004,2021,16.9
+SH_UHC_SCI_ID,UHC service coverage sub-index on infectious diseases,24,2000,2023,97.0
+SH_UHC_FH40_LARGE,Proportion of population facing large (but non-impoverishing) out-of-pocket health expenditure (%),5,2008,2019,15.85
+SH.XPD.PVTD.PP.CD,"Domestic private health expenditure per capita, PPP (current international $)",24,2000,2023,581.581704812038
+SH.XPD.OOPC.PC.CD,Out-of-pocket expenditure per capita (current US$),24,2000,2023,80.88017839
+SH.XPD.GHED.GE.ZS,Domestic general government health expenditure (% of general government expenditure),24,2000,2023,6.92673063
+SH.XPD.EHEX.PC.CD,External health expenditure per capita (current US$),21,2003,2023,4.89752731
+SH.XPD.CHEX.GD.ZS,Current health expenditure (% of GDP),24,2000,2023,4.88449335
+SH.TBS.CURE.ZS,Tuberculosis treatment success rate (% of new cases),24,2000,2023,88.0
+SH.STA.WAST.ZS,"Prevalence of wasting, weight for height (% of children under 5)",5,2003,2021,3.3
+SH.STA.TRAF.P5,"Mortality caused by road traffic injury (per 100,000 population)",20,2000,2019,10.1
+SE.TER.CUAT.MS.MA.ZS,"Educational attainment, at least Master's or equivalent, population 25+, male (%) (cumulative)",2,2017,2023,0.40160283528491
+SE.TER.CUAT.DO.FE.ZS,"Educational attainment, Doctoral or equivalent, population 25+, female (%) (cumulative)",1,2017,2017,0.237639993429184
+SE.SEC.UNER.LO.ZS,Adolescents out of school (% of lower secondary school age),11,2003,2024,6.64262887144071
+SE.SEC.TCHR.FE,"Secondary education, teachers, female",15,2000,2024,258695.0
+SE.SEC.TCAQ.UP.MA.ZS,"Trained teachers in upper secondary education, male (% of male teachers)",7,2016,2024,83.3211085244124
+SE.SEC.TCAQ.LO.MA.ZS,"Trained teachers in lower secondary education, male (% of male teachers)",7,2016,2024,85.4324451436078
+SE.SEC.PROG.MA.ZS,"Progression to secondary school, male (%)",5,2000,2017,95.07586
+SE.SEC.NENR.FE,"School enrollment, secondary, female (% net)",4,2014,2018,83.12511
+SE.SEC.ENRR,"School enrollment, secondary (% gross)",19,2000,2024,84.8286031306453
+SE.SEC.ENRL.TC.ZS,"Pupil-teacher ratio, secondary",9,2000,2018,15.16281
+SE.SEC.ENRL.FE.ZS,"Secondary education, pupils (% female)",13,2000,2018,48.222
+SE.SEC.CUAT.UP.MA.ZS,"Educational attainment, at least completed upper secondary, population 25+, male (%) (cumulative)",15,2006,2023,60.5501314051656
+SE.SEC.CUAT.PO.FE.ZS,"Educational attainment, at least completed post-secondary, population 25+, female (%) (cumulative)",6,2006,2023,19.9959960575005
+SE.SEC.CMPT.LO.ZS,"Lower secondary completion rate, total (% of relevant age group)",14,2002,2024,83.8653428347962
+SE.PRM.UNER.ZS,Children out of school (% of primary school age),21,2000,2024,3.51438630490104
+SE.PRM.UNER.FE,"Children out of school, primary, female",15,2000,2024,270649.0
+SE.PRM.TENR,"Adjusted net enrollment rate, primary (% of primary school age children)",15,2000,2018,98.45783
+SE.PRM.TCAQ.MA.ZS,"Trained teachers in primary education, male (% of male teachers)",7,2016,2024,89.4919444155495
+SE.PRM.REPT.FE.ZS,"Repeaters, primary, female (% of female enrollment)",14,2000,2018,1.5049
+SE.PRM.PRS5.ZS,"Persistence to grade 5, total (% of cohort)",13,2000,2020,99.8412170410156
+SE.PRM.OENR.ZS,"Over-age students, primary (% of enrollment)",16,2000,2018,2.54933
+SE.PRM.NINT.MA.ZS,"Net intake rate in grade 1, male (% of official school-age population)",4,2009,2018,89.13516
+SE.PRM.NENR,"School enrollment, primary (% net)",16,2000,2018,97.03257
+SE.PRM.ENRR.MA,"School enrollment, primary, male (% gross)",23,2000,2024,96.713729036697
+SE.PRM.ENRL.FE.ZS,"Primary education, pupils (% female)",17,2000,2018,48.59901
+SE.PRM.CUAT.MA.ZS,"Educational attainment, at least completed primary, population 25+ years, male (%) (cumulative)",16,2006,2023,74.8938448471401
+SE.PRM.CMPT.FE.ZS,"Primary completion rate, female (% of relevant age group)",19,2000,2024,98.515314190662
+SE.PRE.TCAQ.FE.ZS,"Trained teachers in preprimary education, female (% of female teachers)",6,2016,2024,82.4024156956982
+SE.PRE.ENRL.TC.ZS,"Pupil-teacher ratio, preprimary",12,2001,2018,26.04459
+SE.LPV.PRIM.SD,Primary school age children out-of-school (%),2,2016,2021,1.54216766357421
+SE.LPV.PRIM.LD,Pupils below minimum reading proficiency at end of primary (%). Low GAML threshold,2,2016,2021,55.4319610595703
+SE.ENR.SECO.FM.ZS,"School enrollment, secondary (gross), gender parity index (GPI)",14,2000,2019,0.990459978580475
+SE.ADT.LITR.ZS,"Literacy rate, adult total (% of people ages 15 and above)",8,2005,2022,79.4531619498685
+SE.ADT.1524.LT.MA.ZS,"Literacy rate, youth male (% of males ages 15-24)",8,2005,2022,95.5054752963477
+per_si_allsi.cov_q5_tot,Coverage of social insurance programs in richest quintile (% of population),1,2008,2008,32.508644422203
+per_si_allsi.cov_q1_tot,Coverage of social insurance programs in poorest quintile (% of population),1,2008,2008,17.7265704223562
+per_sa_allsa.cov_q5_tot,Coverage of social safety net programs in richest quintile (% of population),3,2008,2019,75.35197039345
+per_sa_allsa.cov_q1_tot,Coverage of social safety net programs in poorest quintile (% of population),3,2008,2019,94.0928544544542
+per_lm_alllm.cov_q5_tot,Coverage of unemployment benefits and ALMP in richest quintile (% of population),2,2017,2019,1.28410944118796
+per_lm_alllm.cov_q1_tot,Coverage of unemployment benefits and ALMP in poorest quintile (% of population),2,2017,2019,0.997194394919425
+per_allsp.cov_pop_tot,Coverage of social protection and labor programs (% of population),3,2008,2019,87.8794958904622
+PA.NUS.PRVT.PLI,Price level index (Households and NPISHs Final consumption expenditure),26,2000,2025,15.5514329969852
+PA.NUS.ATLS,DEC alternative conversion factor (LCU per US$),26,2000,2025,49.65358
+NY.TRF.NCTR.CD,Net secondary income (Net current transfers from abroad) (current US$),26,2000,2025,36304099879.6059
+PA.NUS.GDP.PLI,Price level index (GDP),26,2000,2025,15.2732386022672
+NY.TRF.NCTR.KN,Net secondary income (Net current transfers from abroad) (constant LCU),14,2000,2013,24240270965.2357
+NY.TAX.NIND.CN,Taxes less subsidies on products (current LCU),26,2000,2025,739431160000.0
+NY.GSR.NFCY.CD,Net primary income (Net income from abroad) (current US$),26,2000,2025,-15845699947.5164
+NY.GNS.ICTR.CD,Gross savings (current US$),26,2000,2025,29690579093.7934
+NY.GNP.PCAP.KD.ZG,GNI per capita growth (annual %),26,2000,2025,0.457211391272068
+NY.GNP.MKTP.PP.KD,"GNI, PPP (constant 2021 international $)",26,2000,2025,1879325355475.11
+NY.GNP.MKTP.KD,GNI (constant 2015 US$),26,2000,2025,454600455743.235
+NY.GNP.ATLS.CD,"GNI, Atlas method (current US$)",26,2000,2025,386415347562.581
+NY.GDS.TOTL.CD,Gross domestic savings (current US$),26,2000,2025,4370279041.30981
+NY.GDP.PCAP.PP.CD,"GDP per capita, PPP (current international $)",26,2000,2025,20204.0130500153
+NY.GDP.PCAP.CN,GDP per capita (current LCU),26,2000,2025,153221.370715466
+NY.GDP.MKTP.PP.CD,"GDP, PPP (current international $)",26,2000,2025,2391468107658.04
+NY.GDP.MKTP.CN.AD,GDP: linked series (current LCU),26,2000,2025,18136200000000.0
+NY.GDP.FRST.RT.ZS,Forest rents (% of GDP),22,2000,2021,0.107579624880014
+NY.GDP.FCST.CD,Gross value added at basic prices (GVA) (current US$),26,2000,2025,350362830635.777
+NY.GDP.DEFL.ZS,GDP deflator (base year varies by country),26,2000,2025,208.495619984825
+NY.EXP.CAPM.KN,Exports as a capacity to import (constant LCU),26,2000,2025,1476267094742.37
+NY.ADJ.SVNG.CD,"Adjusted net savings, including particulate emission damage (current US$)",22,2000,2021,-4424324891.34841
+NY.ADJ.NNTY.KD.ZG,Adjusted net national income (annual % growth),22,2000,2021,1.54973556439782
+NY.ADJ.NNAT.CD,Adjusted savings: net national savings (current US$),22,2000,2021,7146435991.58806
+NY.ADJ.DPEM.CD,Adjusted savings: particulate emission damage (current US$),22,2000,2021,2643045336.24624
+NY.ADJ.DMIN.CD,Adjusted savings: mineral depletion (current US$),22,2000,2021,0.0
+NY.ADJ.DFOR.CD,Adjusted savings: net forest depletion (current US$),22,2000,2021,434775271.74262
+NY.ADJ.AEDU.CD,Adjusted savings: education expenditure (current US$),22,2000,2021,17280300730.2836
+NV.SRV.TOTL.KD,"Services, value added (constant 2015 US$)",26,2000,2025,274475302504.285
+NV.MNF.TXTL.ZS.UN,Textiles and clothing (% of value added in manufacturing),23,2000,2022,15.9282705517603
+NV.MNF.FBTO.ZS.UN,"Food, beverages and tobacco (% of value added in manufacturing)",23,2000,2022,27.8374648393847
+NV.IND.TOTL.KD.ZG,"Industry (including construction), value added (annual % growth)",26,2000,2025,4.59723104966758
+NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",26,2000,2025,14.4989288825664
+NV.IND.MANF.CN,"Manufacturing, value added (current LCU)",26,2000,2025,2629554740000.0
+IP.TMK.RSCT,"Trademark applications, resident, by count",21,2004,2024,69217.0
+IP.JRN.ARTC.SC,Scientific and technical journal articles,24,2000,2023,22854.4
+IE.PPN.TRAN.CD,Public private partnerships investment in transport (current US$),10,2000,2023,1365000000.0
+IE.PPI.TRAN.CD,Investment in transport with private participation (current US$),10,2000,2023,1365000000.0
+IC.TAX.GIFT.ZS,Firms expected to give gifts in meetings with tax officials (% of firms),6,2007,2025,2.021852255
+IC.FRM.TAXE.ZS,Firms filling taxes electronically (% of firms),1,2025,2025,91.55340576
+IC.FRM.LOTM.ZS,Firms where largest owner is also the top manager (% of firms),1,2025,2025,82.69705963
+IC.FRM.FEMM.ZS,Firms with female top manager (% of firms),4,2013,2025,6.324792385
+IC.FRM.CRDC.PT.ZS,Firms that are partially credit constrained (% of firms),4,2013,2025,15.49258041
+IC.FRM.CMPU.ZS,Firms competing against unregistered firms (% of firms),5,2008,2025,41.13121414
+IC.FRM.BNKL.ZS,Firms with a bank loan/line of credit (% of firms),4,2013,2025,7.014033794
+IC.CUS.DURS.IM,Average time to clear imports through customs (days),5,2004,2025,8.980232239
+HD_HCIP_OVRL_MA,"Human capital index plus (HCI+): overall score, male (scale 0–325)",4,2010,2025,186.356148390359
+HD_HCIP_OTJL_FE,"Human capital index plus (HCI+): on-the-job learning pillar score, female (scale -30–87)",4,2010,2025,-7.54796052076717
+HD_HCIP_EDUC_TO,"Human capital index plus (HCI+): education pillar score, total (scale 0–188)",4,2010,2025,95.301727428088
+GOV_WGI_VA_EST,Voice and Accountability - Governance estimate (approx. -2.5 to +2.5),25,2000,2025,-1.6351149
+GOV_WGI_RL_EST,Rule of Law - Governance estimate (approx. -2.5 to +2.5),25,2000,2025,-0.6884214
+GOV_WGI_GE_EST,Government Effectiveness - Governance estimate (approx. -2.5 to +2.5),25,2000,2025,-0.1058467
+GD_WBL_OVL_SFR,WBL: Supportive Framework Index (scale 0-100),1,2025,2025,48.13
+GC.XPN.TRFT.CN,Subsidies and other transfers (current LCU),14,2002,2015,274927400000.0
+GC.XPN.OTHR.CN,Other expense (current LCU),14,2002,2015,51500000000.0
+EG.ELC.RNWX.ZS,"Electricity production from renewable sources, excluding hydroelectric (% of total)",22,2000,2021,5.13248677350747
+EG.ELC.NUCL.ZS,Electricity production from nuclear sources (% of total),22,2000,2021,0.0
+EG.ELC.FOSL.ZS,"Electricity production from oil, gas and coal sources (% of total)",25,2000,2024,86.8980005350619
+EG.ELC.ACCS.RU.ZS,"Access to electricity, rural (% of rural population)",25,2000,2024,100.0
+EG.CFT.ACCS.RU.ZS,"Access to clean fuels and technologies for cooking, rural (% of rural population)",25,2000,2024,100.0
+DT.TDS.DPPG.GN.ZS,Public and publicly guaranteed debt service (% of GNI),25,2000,2024,6.53145173623561
+DT.TDS.DECT.GN.ZS,Total debt service (% of GNI),25,2000,2024,8.85775500969916
+DT.ODA.ODAT.PC.ZS,Net ODA received per capita (current US$),24,2000,2023,4.19143847140857
+DT.ODA.ODAT.GI.ZS,Net ODA received (% of gross capital formation),24,2000,2023,0.735275602574174
+DT.ODA.ALLD.KD,Net official development assistance and official aid received (constant 2023 US$),24,2000,2023,480069641.113281
+DT.NFL.WFPG.CD,"Net official flows from UN agencies, WFP (current US$)",24,2000,2023,4655351.16195679
+DT.NFL.UNFP.CD,"Net official flows from UN agencies, UNFPA (current US$)",24,2000,2023,1884469.98596191
+DC.DAC.ESTL.CD,"Net bilateral aid flows from DAC donors, Estonia (current US$)",3,2005,2021,39813.9990866184
+DC.DAC.CZEL.CD,"Net bilateral aid flows from DAC donors, Czechia (current US$)",18,2005,2023,20890.9995853901
+DC.DAC.BELL.CD,"Net bilateral aid flows from DAC donors, Belgium (current US$)",24,2000,2023,229779.005050659
+CM.MKT.TRAD.GD.ZS,"Stocks traded, total value (% of GDP)",20,2006,2025,6.50338915301662
+CM.MKT.LCAP.CD,Market capitalization of listed domestic companies (current US$),20,2006,2025,62877320000.0
+BX.TRF.PWKR.CD,"Personal transfers, receipts (BoP, current US$)",26,2000,2025,41517400000.0
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",26,2000,2025,15452700000.0
+BX.GSR.ROYL.CD,"Charges for the use of intellectual property, receipts (BoP, current US$)",12,2000,2025,18400000.0
+BX.GSR.GNFS.CD,"Exports of goods and services (BoP, current US$)",26,2000,2025,76456100000.0
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",26,2000,2025,2061400000.0
+BN.TRF.CURR.CD,"Net secondary income (BoP, current US$)",26,2000,2025,41166000000.0
+BN.KAC.EOMS.CD,"Net errors and omissions (BoP, current US$)",26,2000,2025,2451900000.00001
+BN.FIN.TOTL.CD,"Net financial account (BoP, current US$)",26,2000,2025,-11714803796.4
+BM.TRF.PRVT.CD,"Secondary income, other sectors, payments (BoP, current US$)",26,2000,2025,756100000.0
+BM.GSR.TRAN.ZS,"Transport services (% of service imports, BoP)",26,2000,2025,44.6198906210483
+BM.GSR.MRCH.CD,"Goods imports (BoP, current US$)",26,2000,2025,85472012500.0
+BM.GSR.CMCP.ZS,"Communications, computer, etc. (% of service imports, BoP)",26,2000,2025,26.1442125125028
+AG.PRD.LVSK.XD,Livestock production index (2014-2016 = 100),25,2000,2024,120.66
+AG.LND.TOTL.UR.K2,Urban land area (sq. km),2,2000,2015,18917.96115821
+AG.LND.IRIG.AG.ZS,Agricultural irrigated land (% of total agricultural land),4,2021,2024,100.0
+AG.LND.EL5M.UR.ZS,Urban land area where elevation is below 5 meters (% of total land area),2,2000,2015,0.486798597810249
+AG.LND.CROP.ZS,Permanent cropland (% of land area),25,2000,2024,0.959365111256216
+AG.LND.ARBL.HA,Arable land (hectares),25,2000,2024,3274000.0
+AG.CON.FERT.PT.ZS,Fertilizer consumption (% of fertilizer production),25,2000,2024,57.0903709736607
+SL.UEM.TOTL.FE.NE.ZS,"Unemployment, female (% of female labor force) (national estimate)",25,2000,2024,11.896
+SL.UEM.NEET.MA.ME.ZS,"Share of youth not in education, employment or training, male (% of male youth population)  (modeled ILO estimate)",21,2005,2025,14.409
+SL.UEM.INTM.MA.ZS,"Unemployment with intermediate education, male (% of male labor force with intermediate education)",17,2008,2024,3.967
+SL.UEM.BASC.FE.ZS,"Unemployment with basic education, female (% of female labor force with basic education)",17,2008,2024,6.022
+SL.UEM.1524.ZS,"Unemployment, youth total (% of total labor force ages 15-24) (modeled ILO estimate)",26,2000,2025,18.293
+SL.UEM.1524.FE.ZS,"Unemployment, youth female (% of female labor force ages 15-24) (modeled ILO estimate)",26,2000,2025,38.711
+SL.TLF.PART.ZS,"Part time employment, total (% of total employment)",16,2008,2024,15.409
+SL.TLF.INTM.MA.ZS,"Labor force with intermediate education, male (% of male working-age population with intermediate education)",17,2008,2024,75.454
+SL.TLF.CACT.MA.ZS,"Labor force participation rate, male (% of male population ages 15+) (modeled ILO estimate)",26,2000,2025,70.514
+SL.TLF.CACT.FE.ZS,"Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate)",26,2000,2025,18.455
+SL.TLF.BASC.FE.ZS,"Labor force with basic education, female (% of female working-age population with basic education)",17,2008,2024,14.39
+SL.TLF.ACTI.ZS,"Labor force participation rate, total (% of total population ages 15-64) (modeled ILO estimate)",26,2000,2025,47.368
+SL.TLF.ACTI.1524.NE.ZS,"Labor force participation rate for ages 15-24, total (%) (national estimate)",22,2001,2024,28.709
+SL.TLF.ACTI.1524.FE.NE.ZS,"Labor force participation rate for ages 15-24, female (%) (national estimate)",22,2001,2024,14.477
+SL.TLF.0714.WK.MA.ZS,"Children in employment, work only, male (% of male children in employment, ages 7-14)",1,2009,2009,52.0
+SL.TLF.0714.SW.ZS,"Children in employment, study and work (% of children in employment, ages 7-14)",2,2005,2009,45.0
+SL.TLF.0714.SW.FE.ZS,"Children in employment, study and work, female (% of female children in employment, ages 7-14)",1,2009,2009,28.8
+SL.SRV.EMPL.ZS,Employment in services (% of total employment) (modeled ILO estimate),26,2000,2025,53.1180498028743
+SL.SRV.0714.MA.ZS,"Child employment in services, male (% of male economically active children ages 7-14)",1,2009,2009,30.77
+SL.IND.EMPL.ZS,Employment in industry (% of total employment) (modeled ILO estimate),26,2000,2025,29.3573117863816
+SL.FAM.WORK.ZS,"Contributing family workers, total (% of total employment) (modeled ILO estimate)",26,2000,2025,4.7246497289518
+SL.FAM.0714.MA.ZS,"Children in employment, unpaid family workers, male (% of male children in employment, ages 7-14)",2,2005,2009,42.48
+SL.EMP.WORK.FE.ZS,"Wage and salaried workers, female (% of female employment) (modeled ILO estimate)",26,2000,2025,69.6782133506236
+SL.EMP.TOTL.SP.ZS,"Employment to population ratio, 15+, total (%) (modeled ILO estimate)",26,2000,2025,41.546
+SL.EMP.TOTL.SP.FE.ZS,"Employment to population ratio, 15+, female (%) (modeled ILO estimate)",26,2000,2025,15.631
+SL.EMP.SELF.MA.ZS,"Self-employed, male (% of male employment) (modeled ILO estimate)",26,2000,2025,26.2146652760034
+SL.EMP.MPYR.FE.ZS,"Employers, female (% of female employment) (modeled ILO estimate)",26,2000,2025,1.0370656287454
+SL.EMP.1524.SP.MA.NE.ZS,"Employment to population ratio, ages 15-24, male (%) (national estimate)",22,2001,2024,35.856
+SL.AGR.EMPL.MA.ZS,"Employment in agriculture, male (% of male employment) (modeled ILO estimate)",26,2000,2025,17.5371415411526
+SL.AGR.0714.FE.ZS,"Child employment in agriculture, female (% of female economically active children ages 7-14)",1,2009,2009,62.23
+SI.SPR.PC40.ZG,"Annualized average growth rate in per capita real survey mean consumption or income, bottom 40% of population (%)",1,2021,2021,3.58
+SI.POV.UMIC.GP,Poverty gap at $8.30 a day (2021 PPP) (%),8,2004,2021,16.4
+SI.POV.MPWB,Multidimensional poverty headcount ratio (World Bank) (% of population),6,2010,2021,2.0
+SI.POV.GINI,Gini index,8,2004,2021,28.5
+SI.DST.FRST.10,Income share held by lowest 10%,8,2004,2021,4.2
+SI.DST.04TH.20,Income share held by fourth 20%,8,2004,2021,21.4
+SH_UHC_SCI_NCD,UHC service coverage sub-index on non-communicable diseases,24,2000,2023,58.0
+SH_UHC_FH40_PUSHED,Proportion of population pushed into poverty (based on the societal poverty line) due to out-of-pocket health expenditure (%),5,2008,2019,6.13
+SH_UHC_FH40,Proportion of population facing financial hardship due to out-of-pocket health expenditure (%),5,2008,2019,36.91
+SH.XPD.OOPC.PP.CD,"Out-of-pocket expenditure per capita, PPP (current international $)",24,2000,2023,517.42376871448
+SH.XPD.GHED.PC.CD,Domestic general government health expenditure per capita (current US$),24,2000,2023,45.60467351
+SH.XPD.EHEX.PP.CD,"External health expenditure per capita, PPP (current international $)",21,2003,2023,31.3314966268071
+SH.XPD.CHEX.PC.CD,Current health expenditure per capita (current US$),24,2000,2023,141.41111755
+SH.TBS.DTEC.ZS,"Tuberculosis case detection rate (%, all forms)",25,2000,2024,91.0
+SH.SVR.WAST.FE.ZS,"Prevalence of severe wasting, weight for height, female (% of children under 5)",5,2003,2021,1.5
+SH.STA.WASH.P5,"Mortality rate attributed to unsafe water, unsafe sanitation and lack of hygiene (per 100,000 population)",1,2019,2019,4.8
+SH.STA.SUIC.FE.P5,"Suicide mortality rate, female (per 100,000 female population)",22,2000,2021,0.33
+SH.STA.STNT.ME.FE.ZS,"Prevalence of stunting, height for age, female (modeled estimate, % of children under 5)",25,2000,2024,12.2
+SH.STA.SMSS.UR.ZS,"People using safely managed sanitation services, urban (% of urban population)",25,2000,2024,68.9679045375456
+SH.STA.POIS.P5,"Mortality rate attributed to unintentional poisoning (per 100,000 population)",22,2000,2021,0.21
+SH.STA.OWGH.ME.FE.ZS,"Prevalence of overweight, weight for height, female (modeled estimate, % of children under 5)",25,2000,2024,10.5
+SH.STA.ORCF.ZS,Diarrhea treatment (% of children under 5 receiving oral rehydration and continued feeding),5,2000,2014,21.9
+SH.STA.MMRT.NE,"Maternal mortality ratio (national estimate, per 100,000 live births)",3,2000,2006,59.0
+SH.STA.MALN.FE.ZS,"Prevalence of underweight, weight for age, female (% of children under 5)",5,2003,2021,3.9
+SH.STA.FGMS.ZS,Female genital mutilation prevalence (%),6,2000,2015,87.2
+SH.STA.BFED.ZS,Exclusive breastfeeding (% of children under 6 months),5,2000,2014,39.5366
+SH.STA.ARIC.ZS,ARI treatment (% of children under 5 taken to a health provider),5,2000,2014,68.1
+SH.STA.AIRP.FE.P5,"Mortality rate attributed to household and ambient air pollution, age-standardized, female (per 100,000 female population)",1,2019,2019,87.9
+SH.PRV.SMOK.MA,"Prevalence of current tobacco use, males (% of male adults)",9,2000,2024,49.6
+SH.MMR.RISK.ZS,Lifetime risk of maternal death (%),24,2000,2023,0.0449770659158685
+SH.MED.NUMW.P3,"Nurses and midwives (per 1,000 people)",8,2004,2018,1.794
+SH.IMM.IDPT,"Immunization, DPT (% of children ages 12-23 months)",25,2000,2024,97.0
+SH.HIV.INCD.YG.P3,"Incidence of HIV, ages 15-24 (per 1,000 uninfected population ages 15-24)",25,2000,2024,0.1
+SH.HIV.INCD.14,Children (ages 0-14) newly infected with HIV,25,2000,2024,500.0
+SH.HIV.1524.FE.ZS,"Prevalence of HIV, female (% ages 15-24)",25,2000,2024,0.1
+SH.FPL.SATM.ZS,Demand for family planning satisfied by modern methods (% of married women with demand for family planning),5,2000,2014,80.0
+SH.DYN.NCOM.FE.ZS,"Mortality from CVD, cancer, diabetes or CRD between exact ages 30 and 70, female (%)",22,2000,2021,21.4
+SH.DYN.AIDS.ZS,"Prevalence of HIV, total (% of population ages 15-49)",25,2000,2024,0.1
+SH.DYN.1014,"Probability of dying among adolescents ages 10-14 years (per 1,000)",25,2000,2024,1.8
+SH.DTH.NCOM.ZS,"Cause of death, by non-communicable diseases (% of total)",6,2000,2021,64.215855638486
+SH.DTH.COMM.ZS,"Cause of death, by communicable diseases and maternal, prenatal and nutrition conditions (% of total)",6,2000,2021,25.2617683266355
+SH.DTH.0509,Number of deaths ages 5-9 years,25,2000,2024,4404.0
+SH.ANM.CHLD.ZS,Prevalence of anemia among children (% of children ages 6-59 months),20,2000,2019,32.2
+SH.ALC.PCAP.FE.LI,"Total alcohol consumption per capita, female (liters of pure alcohol, projected estimates, female 15+ years of age)",21,2000,2020,0.031
+SG.VAW.GOES.ZS,Women who believe a husband is justified in beating his wife when she goes out without telling him (%),3,2005,2014,25.5
+SG.TIM.UWRK.MA,"Proportion of time spent on unpaid domestic and care work, male (% of 24 hour day)",1,2015,2015,2.43056
+SG.DMK.ALLD.FN.ZS,"Women participating in the three decisions (own health care, major household purchases, and visiting family) (% of women age 15-49)",4,2000,2014,58.8
+SE.XPD.PRIM.PC.ZS,"Government expenditure per student, primary (% of GDP per capita)",1,2017,2017,9.84518
+SE.XPD.CPRM.ZS,"Current education expenditure, primary (% of total expenditure in primary public institutions)",2,2021,2022,88.0015182495117
+SE.TER.ENRR,"School enrollment, tertiary (% gross)",25,2001,2025,38.0398346509947
+SE.TER.CUAT.ST.FE.ZS,"Educational attainment, at least completed short-cycle tertiary, population 25+, female (%) (cumulative)",14,2006,2023,16.8312715531408
+SE.TER.CUAT.DO.ZS,"Educational attainment, Doctoral or equivalent, population 25+, total (%) (cumulative)",1,2017,2017,0.308290004730225
+SE.TER.CUAT.BA.MA.ZS,"Educational attainment, at least Bachelor's or equivalent, population 25+, male (%) (cumulative)",2,2021,2023,19.2627989333948
+IP.TMK.NRCT,"Trademark applications, nonresident, by count",21,2004,2024,26561.0
+IP.IDS.RSCT,"Industrial design applications, resident, by count",25,2000,2024,2189.0
+IE.PPN.ICTI.CD,Public private partnerships investment in ICT (current US$),1,2023,2023,71764000.0
+IE.PPI.ICTI.CD,Investment in ICT with private participation (current US$),2,2005,2023,71764000.0
+IC.MNG.IND,Management practices index,2,2020,2025,54.36796188
+IC.FRM.OUTG.ZS,Value lost due to electrical outages (% of sales for affected firms),4,2013,2025,0.0
+IC.FRM.FREG.ZS,Firms formally registered when operations started (% of firms),5,2007,2025,90.94039154
+IC.FRM.EXS.ZS,Firms exporting directly at least 10% of sales (% of firms),4,2013,2025,4.831150055
+IC.FRM.CRDC.FL.ZS,Firms that are fully credit constrained (% of firms),4,2013,2025,9.791004181
+IC.FRM.CDP.ZS,Firms that use a third party to resolve commercial disputes (% of firms),1,2025,2025,60.21518326
+IC.FRM.BKWC.ZS,Firms using banks to finance working capital (% of firms),6,2007,2025,5.830582619
+IC.CUS.DURS.EX,Average time to clear exports through customs (days),6,2007,2025,3.987923384
+HD_HCIP_OVRL_FE,"Human capital index plus (HCI+): overall score, female (scale 0–325)",4,2010,2025,134.29085931445
+HD_HCIP_HLTH_TO,"Human capital index plus (HCI+): health pillar score, total (scale 0–50)",4,2010,2025,43.3941279745102
+HD_HCIP_EDUC_MA,"Human capital index plus (HCI+): education pillar score, male (scale 0–188)",4,2010,2025,93.2630456069929
+GOV_WGI_RQ_SC,Regulatory Quality - Governance score (0-100),25,2000,2025,47.5913395
+GOV_WGI_PV_SC,Political Stability - Governance score (0-100),25,2000,2025,50.0461283
+GOV_WGI_CC_SC,Control of Corruption - Governance score (0-100),25,2000,2025,33.9070175
+GD_WBL_OVL_LAW,WBL: Legal Framework Index (scale 0-100),1,2025,2025,48.5
+GC.XPN.TOTL.GD.ZS,Expense (% of GDP),14,2002,2015,30.2303694913867
+GC.XPN.INTP.ZS,Interest payments (% of expense),14,2002,2015,24.2332160259881
+EG.ELC.NGAS.ZS,Electricity production from natural gas sources (% of total),25,2000,2024,76.8594497633886
+EG.ELC.COAL.ZS,Electricity production from coal sources (% of total),22,2000,2021,0.0
+EG.EGY.PRIM.PP.KD,Energy intensity level of primary energy (MJ/$2021 PPP GDP),22,2000,2021,3.06
+DT.TDS.MLAT.PG.ZS,Multilateral debt service (% of public and publicly guaranteed debt service),26,2000,2025,40.761242617695
+DT.TDS.DPPG.CD,"Debt service on external debt, public and publicly guaranteed (PPG) (TDS, current US$)",26,2000,2025,16126358197.3
+DT.TDS.DECT.EX.ZS,"Total debt service (% of exports of goods, services and primary income)",26,2000,2025,29.8063248600311
+DT.ODA.ODAT.MP.ZS,"Net ODA received (% of imports of goods, services and primary income)",24,2000,2023,0.468636320794849
+DT.ODA.ODAT.CD,Net official development assistance received (current US$),24,2000,2023,480069641.113281
+DT.ODA.ALLD.CD,Net official development assistance and official aid received (current US$),24,2000,2023,480069641.113281
+DT.NFL.UNEP.CD,"Net official flows from UN agencies, UNEP (current US$)",1,2023,2023,57672.0014214516
+DT.NFL.UNAI.CD,"Net official flows from UN agencies, UNAIDS (current US$)",17,2005,2023,192494.004964828
+DC.DAC.ESPL.CD,"Net bilateral aid flows from DAC donors, Spain (current US$)",24,2000,2023,1674172.99747467
+DC.DAC.CHEL.CD,"Net bilateral aid flows from DAC donors, Switzerland (current US$)",24,2000,2023,32952865.6005859
+DC.DAC.AUTL.CD,"Net bilateral aid flows from DAC donors, Austria (current US$)",24,2000,2023,5799485.206604
+CM.MKT.TRAD.CD,"Stocks traded, total value (current US$)",20,2006,2025,23753930000.0
+CM.MKT.INDX.ZG,S&P Global Equity Indices (annual % change),26,2000,2025,50.9112377623205
+BX.TRF.CURR.CD,"Secondary income receipts (BoP, current US$)",26,2000,2025,41999300000.0
+BX.GSR.TRVL.ZS,"Travel services (% of service exports, BoP)",26,2000,2025,53.5264350541851
+BX.GSR.NFSV.CD,"Service exports (BoP, current US$)",26,2000,2025,34068400000.0
+BX.GSR.FCTY.CD,"Primary income receipts (BoP, current US$)",26,2000,2025,2973596203.6
+BX.GRT.TECH.CD.WD,"Technical cooperation grants (BoP, current US$)",25,2000,2024,217619825.0
+BN.RES.INCL.CD,"Reserves and related items (BoP, current US$)",26,2000,2025,-287301059.933191
+BN.GSR.MRCH.CD,"Net trade in goods (BoP, current US$)",26,2000,2025,-43084312500.0
+BN.CAB.XOKA.GD.ZS,Current account balance (% of GDP),26,2000,2025,-3.81547628555514
+BM.KLT.DINV.WD.GD.ZS,"Foreign direct investment, net outflows (% of GDP)",26,2000,2025,0.190524621045202
+BM.GSR.TOTL.CD,"Imports of goods, services and primary income (BoP, current US$)",26,2000,2025,134531900000.0
+BM.GSR.INSF.ZS,"Insurance and financial services (% of service imports, BoP)",26,2000,2025,10.9519718061882
+BG.GSR.NFSV.GD.ZS,Trade in services (% of GDP),26,2000,2025,17.4328214453207
+AG.PRD.FOOD.XD,Food production index (2014-2016 = 100),25,2000,2024,120.28
+AG.LND.TOTL.RU.K2,Rural land area (sq. km),2,2000,2015,971206.19860134
+AG.LND.FRST.ZS,Forest area (% of land area),25,2000,2024,0.0041187402682204
+AG.LND.EL5M.UR.K2,Urban land area where elevation is below 5 meters (sq. km),2,2000,2015,4819.91052629
+AG.LND.CREL.HA,Land under cereal production (hectares),25,2000,2024,3260919.0
+AG.LND.AGRI.ZS,Agricultural land (% of land area),25,2000,2024,4.24832990104978

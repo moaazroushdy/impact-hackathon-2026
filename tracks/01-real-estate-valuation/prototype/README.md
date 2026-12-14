@@ -1,37 +1,21 @@
-# QIMA prototype — قيمة (RE-01 demo)
-
-**SYNTHETIC-BUT-REALISTIC DATA ONLY** (seed 42, 2,400 generated listings, 12 Egyptian zones,
-6 uses). Not real listings, not a valuation of any real property. Anchors are order-of-magnitude
-2025–26 asking levels (see ../research.md); the point is proving the mechanics end-to-end.
+# QIMA prototype v2 — REAL DATA (قيمة)
+**Runs on 1,000 real Egypt listings (CC-BY-4.0), 850 usable after documented
+cleaning — see ../data/DATA_CARD.md.** Asking prices, not transactions; output is
+indicative with interval + confidence grade. Old `qima.py` is SYNTHETIC-only
+mechanics reference, clearly labelled; `qima_real.py` is the demo that counts.
 
 ## Run (Python 3, stdlib only — no pip)
 ```bash
-python3 qima.py                      # default: 150 m2 residential, New Cairo
-python3 qima.py --zone "Mansoura (المنصورة)" --use commercial --area 90 --age 12
-python3 qima.py --selftest --html    # holdout sanity check + Arabic report.html
-python3 qima.py --export-csv         # dump synthetic listings
+python3 qima_real.py                       # 150 m2 Apartment, New Cairo
+python3 qima_real.py --city "New Capital" --type Commercial --area 90 --bed 0
+python3 qima_real.py --city Mansoura       # thin data -> widening + grade D
+python3 qima_real.py --selftest --html     # real holdout + Arabic report_real.html
+python3 qima_real.py --json                # machine-readable audit pack
+python3 test_qima_real.py                  # smoke tests (must print ALL TESTS PASS)
 ```
-Zones: New Cairo, Nasr City, Maadi, Zamalek, New Capital, 6th of October, Sheikh Zayed,
-Alexandria Smouha, Mansoura, Tanta, Assiut, Luxor. Uses: residential/commercial/admin/
-industrial/hotel/land.
-
-## What it proves (mapped to RE-01 requirements)
-| Requirement | Where |
-|---|---|
-| Market + rental indicative value | blend output + gross-yield rental |
-| Factors, source+date, confidence | top log-contributions, source/date line, grade A–D + 80% interval |
-| Comparables | 8 nearest, feature-adjusted, shown with list→cash conversion |
-| Installment → present value | `pv_factor()` annuity discount (8y plan: nominal 100 → PV 57.5 @18%) |
-| Insufficient comps → widen | tiered search same-zone → same-city → same-use, tier printed, confidence penalised |
-| Price map homogeneous zones EGP/m2 by use | printed table + report.html |
-| All property types | 6 uses in generator + model dummies |
-
-Model: hedonic ridge regression on log(cash EGP/m2) (zone/use dummies, area, age, floor,
-finish, metro/school distance) blended 45/55 with adjusted-comparables median.
-Production replaces ridge with LightGBM + SHAP + conformal intervals (see ../solution.md);
-the interfaces (estimate, factors, comps, confidence, source/date) stay identical.
-
-## Smoke test (2026-12-14, recorded in run-output.txt)
-Default subject: **7,721,668 EGP (51,478 EGP/m2)**, 80% interval 6.68–8.92M, confidence B,
-rental 30,887 EGP/mo. Holdout (n=300 synthetic): **MedAPE 8.5%, 76.3% within ±15%** —
-sanity check on synthetic data only, NOT a real-world accuracy claim.
+## Measured result (2026-12-14, run-output-real.txt)
+New Cairo 150m²: **6,815,550 EGP (45,437 EGP/m² cash-equiv)**, 80% interval
+4.18–11.10M, grade A, 8 real comps (Hyde Park list 89,045/10y → cash 43,575).
+Real holdout (n=170): **MedAPE 23.8%, within ±15% 32.4%**; apartments-only
+MedAPE 20.5%. Honest ridge baseline — Phase-2 target ≤10% (LightGBM+geo+more data).
+Price map: New Cairo median 83,333 list → 54,839 cash-equiv EGP/m².

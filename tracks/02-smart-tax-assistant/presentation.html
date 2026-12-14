@@ -1,115 +1,199 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ميزان MIZAN — TAX-02</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ميزان MIZAN — مصدر أو صمت</title>
 <style>
-:root{--k:0;--bg:#0b1020;--fg:#f4f1e8;--mut:#b9bdd1;--acc:#e8b33d;--grn:#2ecc8f;--red:#ff5a5a;--card:#161d38}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;overflow:hidden}
-.slide{display:none;min-height:100vh;padding:6vh 8vw;flex-direction:column;justify-content:center}
-.slide.on{display:flex}
-h1{font-size:clamp(34px,6vw,72px);line-height:1.25;margin:.2em 0}
-h2{font-size:clamp(28px,4.4vw,52px);line-height:1.35;margin:.2em 0}
-p,li{font-size:clamp(18px,2.2vw,26px);line-height:1.7;color:var(--mut)}
-b,.acc{color:var(--acc)} .grn{color:var(--grn)} .red{color:var(--red)}
-.card{background:var(--card);border:1px solid #2a3464;border-radius:18px;padding:22px 26px;margin:12px 0}
-.row{display:flex;gap:18px;flex-wrap:wrap}.row>.card{flex:1;min-width:240px}
-.big{font-size:clamp(44px,8vw,96px);font-weight:800}
-#bar{position:fixed;bottom:0;right:0;height:5px;background:var(--acc);transition:width .3s}
-#hud{position:fixed;bottom:14px;left:18px;color:var(--mut);font-size:14px;direction:ltr}
-#notes{position:fixed;inset:auto 4vw 7vh 4vw;background:#fff8e6;color:#222;border-radius:14px;padding:18px 22px;font-size:20px;line-height:1.8;display:none;z-index:9}
-svg{max-width:100%;height:auto}
-text{fill:var(--fg);font-size:19px;font-family:inherit}
-.box{fill:var(--card);stroke:#3a4680;rx:14}
-.arrow{stroke:var(--acc);stroke-width:3;fill:none;marker-end:url(#ah)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--k:0;--bg:color-mix(in srgb,#0b0914 calc(var(--k)*100%),#f6f5f0);--fg:color-mix(in srgb,#f4f1ff calc(var(--k)*100%),#17142b);
+--card:color-mix(in srgb,#1a1633 calc(var(--k)*100%),#ffffff);--mut:color-mix(in srgb,#b9b3d9 calc(var(--k)*100%),#5a5570);
+--acc:#7c3aed;--acc2:#d946ef;--gold:#f59e0b;--ok:#059669;--warn:#d97706;--bad:#dc2626;--cyan:#0891b2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--fg);transition:background .4s,color .4s}
+header{position:fixed;inset:0 0 auto 0;display:flex;gap:8px;align-items:center;padding:10px 14px;z-index:30;flex-wrap:wrap;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px)}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--acc2)}
+button{font:inherit;cursor:pointer;border:1px solid var(--mut);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}button:hover{border-color:var(--acc2)}
+#bar{position:fixed;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--gold));z-index:40;transition:width .3s}
+main{max-width:1080px;margin:0 auto;padding:86px 20px 110px}
+.scene{display:none;animation:fade .45s}.scene.act{display:block}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.scene{animation:none}*{transition:none!important}}
+.kick{color:var(--acc2);font-weight:800;letter-spacing:.5px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.25;margin:.25em 0}h1 em{font-family:Georgia,serif;color:var(--acc)}
+.big{font-size:clamp(20px,3vw,28px);line-height:1.7}.mut{color:var(--mut)} .huge{font-size:clamp(64px,14vw,150px);font-weight:900;line-height:1;color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid color-mix(in srgb,var(--mut) 35%,transparent);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.card b{font-size:20px}.num{font-size:40px;font-weight:900;color:var(--acc)}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.exp{background:#fee2e2;color:#991b1b}.live{background:#d1fae5;color:#065f46}.soon{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+td,th{padding:10px 12px;border-bottom:1px solid color-mix(in srgb,var(--mut) 25%,transparent);text-align:right}
+.node{cursor:pointer}.node:hover rect{stroke:var(--acc2);stroke-width:3}
+#nav{position:fixed;bottom:14px;inset-inline:0;display:flex;justify-content:center;gap:10px;z-index:30;flex-wrap:wrap;padding:0 10px}
+#notes{position:fixed;bottom:64px;inset-inline:14px;max-width:860px;margin:auto;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:14px 18px;z-index:35;display:none;line-height:1.8}
+#modal{position:fixed;inset:0;background:rgba(5,3,15,.72);display:none;place-items:center;z-index:50;padding:16px}
+#modal .box{background:var(--card);color:var(--fg);max-width:640px;width:100%;border-radius:20px;padding:24px;max-height:86vh;overflow:auto;line-height:1.8}
+#overview{position:fixed;inset:0;background:var(--bg);z-index:45;display:none;padding:80px 20px;overflow:auto}
+#overview .grid{max-width:1080px;margin:auto}
+canvas.fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+input[type=range]{width:100%}select,input[type=text]{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--mut);background:var(--card);color:var(--fg);width:100%}
+.out{background:color-mix(in srgb,var(--acc) 8%,var(--card));border-inline-start:5px solid var(--acc);border-radius:12px;padding:14px;line-height:1.9;white-space:pre-wrap}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){main{padding-top:225px}h1{font-size:29px}header .mut{display:none}}
 </style></head><body>
-
-<section class="slide on" data-note="قول كده: صاحب مشروع صغير سأل روبوت عام: لسه أقدر أستفيد من قانون 5؟ الروبوت قال أيوه. الحقيقة؟ النوافذ قفلت من 2025. [اسكت ثانيتين] في الضرائب، الإجابة الغلط مش غلطة… دي فلوس ومواعيد بتضيع.">
-<h1>«لسه أقدر أستفيد<br>من قانون 5؟»</h1>
-<p>روبوت عام هيقول: <span class="red"><b>أيوه، قدّم دلوقتي.</b></span><br>الحقيقة: النوافذ <b>انتهت</b>. والإجابة الغلط هنا = فلوس ومواعيد ضايعة.</p>
-</section>
-
-<section class="slide" data-note="قول كده: في 18 شهر القواعد اتغيرت مرتين. المواطن بيسأل بالعامية، والقانون مكتوب بلغة تانية، والمواعيد بتقفل. المشكلة مش نقص قوانين… المشكلة نقص إجابة موثقة في وقتها.">
-<h2>القواعد اتغيرت مرتين في 18 شهرًا… والمواعيد بتقفل</h2>
-<div class="row">
-<div class="card"><div class="big acc">5·6·7</div><p>قوانين 2025 — قانون 5 <span class="red">انتهى</span></p></div>
-<div class="card"><div class="big acc">148–155</div><p>حزمة 2026 الثانية</p></div>
-<div class="card"><div class="big red">31/12</div><p>آخر طلبات لجان المنازعات 2026</p></div>
-</div></section>
-
-<section class="slide" data-note="قول كده: وعدي في خمس دقايق: هتشوفوا مساعد بيجاوب بالعامية، بيحسب الأهلية، وبيعرف يسكت لما ما يعرفش. دي ميزان.">
-<h2>في 5 دقائق سترون مساعدًا يجيب… ويعرف متى يصمت</h2>
-<p><b>ميزان MIZAN</b> — اسأل بالعامية المصرية، خذ إجابة فصحى مبسطة <b>بمصدر وتاريخ نفاذ</b>، أو تحويلًا لموظف بملخص جاهز.</p>
-<p class="acc"><b>Citation or Silence — مصدر أو صمت.</b></p>
-</section>
-
-<section class="slide" data-note="قول كده: دي مش واجهة شات وخلاص. كل إجابة مربوطة بمصدر معتمد ساري. لو المصدر انتهى أو مش موجود، النظام بيقف. ده الفرق بين روبوت بيخمّن ومساعد حكومي يتحاسب.">
-<h2>لا مصدر سارٍ؟ لا إجابة. نقطة.</h2>
-<svg viewBox="0 0 980 240" role="img" aria-label="flow">
-<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#e8b33d"/></marker></defs>
-<rect class="box" x="760" y="70" width="200" height="100" rx="14"/><text x="800" y="115">سؤال بالعامية</text><text x="815" y="145">نص · صوت · مسح</text>
-<rect class="box" x="500" y="70" width="200" height="100" rx="14"/><text x="530" y="115">استرجاع موثّق</text><text x="525" y="145">مصدر + تاريخ سريان</text>
-<rect class="box" x="240" y="70" width="200" height="100" rx="14"/><text x="275" y="115">بوابة الثقة</text><text x="265" y="145">انتهى؟ غير مغطى؟</text>
-<rect class="box" x="10" y="20" width="180" height="80" rx="14"/><text x="35" y="65">إجابة بمرجع ✔</text>
-<rect class="box" x="10" y="140" width="180" height="80" rx="14"/><text x="25" y="185">صمت + تحويل لموظف</text>
-<path class="arrow" d="M760,120 L705,120"/><path class="arrow" d="M500,120 L445,120"/>
-<path class="arrow" d="M240,95 L195,65"/><path class="arrow" d="M240,150 L195,175"/>
-</svg>
-<p>محرك انتهاء + مرجع في كل إجابة + تنبيه «ليست قرارًا ملزمًا».</p>
-</section>
-
-<section class="slide" data-note="ديمو: مشروع 4 مليون. النظام المبسط شريحة 1 في المية، تقدير استرشادي 40 ألف، بالشروط والمرجع. لاحظوا: الحساب حتمي، النموذج اللغوي ما بيحسبش ضرائب.">
-<h2>«مشروعي 4 ملايين… هدفع كام؟» إجابة محسوبة، لا مخمّنة</h2>
-<div class="row">
-<div class="card"><div class="big grn">1%</div><p>شريحة النظام المبسط (3–10 ملايين) — قانون 6/2025</p></div>
-<div class="card"><div class="big acc">40,000</div><p>جنيه/سنة — <b>تقدير استرشادي</b> مُعلَّم بوضوح</p></div>
-<div class="card"><p><b>الشروط:</b> طلب استفادة · إقرارات في موعدها · فاتورة/إيصال إلكتروني</p></div>
-</div></section>
-
-<section class="slide" data-note="قول كده: قيمة هورموزي ببساطة: نتيجة كبيرة، احتمال نجاح عالي لأن كل إجابة بمرجع، وقت قصير لأن التحديث بدون إعادة بناء، ومجهود صفر على المواطن: لا رقم قومي ولا تسجيل.">
-<h2>قيمة واضحة: نتيجة كبيرة، بلا مجهود على المواطن</h2>
-<div class="row">
-<div class="card"><p><b>النتيجة ↑</b><br>استفادة قبل انتهاء المواعيد</p></div>
-<div class="card"><p><b>الثقة ↑</b><br>مرجع وتاريخ في كل إجابة</p></div>
-<div class="card"><p><b>الوقت ↓</b><br>تحديث المعرفة دون إعادة بناء</p></div>
-<div class="card"><p><b>المجهود ↓</b><br>لا رقم قومي، لا رقم تسجيل</p></div>
-</div></section>
-
-<section class="slide" data-note="قول كده: تحت الغطاء مكونات مفتوحة برخص سماحية ومستضافة ذاتيًا. الخصوصية قانون 151 لسنة 2020 بالتصميم، مش بوعد.">
-<h2>مفتوح المصدر، مستضاف ذاتيًا، خصوصية بالتصميم</h2>
-<p>Haystack · Qdrant (فلترة بتاريخ السريان) · BGE-M3 · CAMeL Tools للعامية · Docling · faster-whisper</p>
-<p>وضعان من قاعدة واحدة: <b>خارجي</b> للممولين والمستثمرين + <b>داخلي</b> لموظفي المصلحة · لوحة أسئلة متكررة · جاهز لموقع المصلحة ومركز الاتصال</p>
-</section>
-
-<section class="slide" data-note="قول كده: المرحلة الثانية من 10 يناير لـ4 فبراير 2027: MVP وفيديو خمس دقايق وتقرير فني. النجاح عندنا أرقام: مية في المية إجابات بمرجع، صفر قواعد مخترعة في الاختبار.">
-<h2>المرحلة الثانية: MVP قابل للقياس، لا عرض تجميلي</h2>
-<div class="row">
-<div class="card"><div class="big grn">100%</div><p>إجابات بمرجع وتاريخ نفاذ</p></div>
-<div class="card"><div class="big grn">0</div><p>قواعد مخترعة في اختبار الخصومة</p></div>
-<div class="card"><div class="big acc">&lt;1h</div><p>من نشر قرار جديد لإجابة موثقة</p></div>
-</div>
-<p>10 يناير – 4 فبراير 2027: MVP + فيديو 5 دقائق + تقرير فني</p>
-</section>
-
-<section class="slide" data-note="اختم كده: ارجعوا لأول سؤال. ميزان هيقول: قانون 5 انتهى، بس لجان المنازعات مفتوحة لآخر السنة، ودي خطواتك. مصدر أو صمت. شكرًا، اسألوني أصعب سؤال.">
-<h1>مصدر… أو صمت.</h1>
-<p>«قانون 5 انتهى ⚠️ — لكن لجان المنازعات مفتوحة حتى 31 ديسمبر 2026، وهذه خطواتك.»</p>
-<p><b>ميزان MIZAN</b> · TAX-02 · شكرًا — اسألوني أصعب سؤال.</p>
-</section>
-
-<div id="notes" dir="rtl"></div><div id="bar"></div>
-<div id="hud">← → navigate · N speaker notes · F fullscreen</div>
+<div id="bar"></div>
+<header><div class="logo">⚖️ ميزان <span>MIZAN</span></div>
+<span class="pill soon" id="countdown">⏳ لجان المنازعات: متبقٍ 17 يومًا (14 ديسمبر 2026)</span>
+<button data-persona="exec" class="on">تنفيذي</button><button data-persona="arch">معماري</button><button data-persona="aud">مدقق</button>
+<button id="themeBtn" title="D">🌗 السمة</button><button id="notesBtn" title="N">🎤 النص</button><button id="ovBtn" title="G">▦ الكل</button>
+<span class="mut" style="font-size:13px">مسافة تشغيل · ←/→ تنقل · L ليزر · A حبر · C مسح · P تركيز · F ملء شاشة</span></header>
+<main id="main"></main>
+<div id="notes" role="note"></div>
+<div id="overview"><h1>الرحلة كلها — العناوين وحدها تحكي القصة</h1><div class="grid" id="ovGrid"></div></div>
+<div id="modal" role="dialog" aria-modal="true"><div class="box"><div id="modalBody"></div><p><button onclick="closeModal()">إغلاق ✕</button></p></div></div>
+<nav id="nav"><button id="prev">→ السابق</button><button id="play">▶ تشغيل</button><span id="pos" class="pill live"></span><button id="next">التالي ←</button></nav>
+<canvas class="fx" id="fx"></canvas>
 <script>
-const S=[...document.querySelectorAll('.slide')];let i=0;
-const notes=document.getElementById('notes'),bar=document.getElementById('bar');
-function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
-bar.style.width=((i+1)/S.length*100)+'%';notes.textContent=S[i].dataset.note||'';}
-addEventListener('keydown',e=>{
- if(e.key==='ArrowLeft'||e.key===' '){show(i+1)}        // RTL: left = next
- else if(e.key==='ArrowRight'){show(i-1)}
- else if(e.key.toLowerCase()==='n'){notes.style.display=notes.style.display==='block'?'none':'block'}
- else if(e.key.toLowerCase()==='f'){document.documentElement.requestFullscreen?.()}
- else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(S.length-1)}});
-addEventListener('click',e=>{if(e.clientX<innerWidth/2)show(i+1);else show(i-1)});
-show(0);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let persona='exec';
+const S=[
+{k:'الدخلة الجامدة · 0:00',h:'«هل لسه أقدر أستفيد من قانون 5؟» — روبوت عادي هيقولك: أيوه!',b:`<p class="big">توقّع قبل ما نكشف: الإجابة الصحيحة إيه؟</p>
+<div class="grid"><button class="card vote" data-v="0"><b>أيوه، قدّم دلوقتي</b></button>
+<button class="card vote" data-v="1"><b>لأ — المهلة انتهت 12 أغسطس 2025</b></button>
+<button class="card vote" data-v="2"><b>مش متأكد، جرّب وحظك</b></button></div>
+<div class="out" id="voteOut" hidden>⚠️ <b>منتهٍ EXPIRED:</b> مصلحة الضرائب أكدت أن 12 أغسطس 2025 كان الفرصة الأخيرة لقانون 5 لسنة 2025.
+📌 المصدر: إعلان رسمي للمصلحة · الحالة تُعرض قبل أي تفاصيل. <b>المعلومة المنتهية أخطر من غياب المعلومة.</b></div>`,
+n:'قول كده: «هل لسه أقدر أستفيد من قانون 5؟» [صمت ثانيتين] «خدوا ثانية توقعوا…» [اسأل القاعة] اكشف بعد التصويت. دي مش خدعة: دي لحظة الخطر الحقيقية.',t:'0:00–0:45'},
+{k:'المخاطر · But',h:'لكن المواعيد لا تنتظر: طلبات المنازعات تُغلق بعد <em>17 يومًا</em>',b:`<div class="huge" id="days">17</div>
+<p class="big">يومًا متبقيًا من 14 ديسمبر 2026 حتى <b>31 ديسمبر 2026</b> — آخر موعد لطلبات لجان إنهاء المنازعات الجديدة
+(قانون 152 لسنة 2026، مادة أولى). القواعد تغيّرت مرتين في 18 شهرًا، وصدر حتى <b>استدراك رسمي</b> في 8 أغسطس 2026.</p>`,
+n:'قول كده: «المسابقة بتخلص 17 ديسمبر، والمهلة الحقيقية بتخلص 31 ديسمبر. إحنا بنبني للموعد اللي المواطن هيخسره فعلًا.»',t:'0:45–1:30'},
+{k:'الوعد · Therefore',h:'لذلك: في 5 دقائق هتعرفوا تحكموا على أي مساعد ضريبي بثلاثة أسئلة',b:`<div class="grid">
+<div class="card"><div class="num">1</div><b>المصدر فين؟</b><p>قانون + مادة + رابط، ولا كلام مرسل؟</p></div>
+<div class="card"><div class="num">2</div><b>لسه ساري؟</b><p>تاريخ نفاذ وانتهاء وحالة — قبل التفاصيل.</p></div>
+<div class="card"><div class="num">3</div><b>لو ميعرفش؟</b><p>يصمت ويحوّل لإنسان، ولا يخمّن بثقة؟</p></div></div>
+<p class="big">الرحلة: المشكلة ← العقد ← ديمو حي ← البيانات ← الفوضى ← الطلب. <b>قصة الأول، مصطلحات بعدين. قاطعوني في أي وقت.</b></p>`,
+n:'قول كده: «ثلاثة أسئلة بس. لو أي مساعد جاوبهم، يستاهل ثقة المواطن. وهنختبر ميزان بيهم قدامكم.»',t:'1:30–2:00'},
+{k:'المفهوم الخاطئ',h:'تفتكروا الحل روبوت أذكى؟ لأ — الحل <em>ميزان</em> لا يميل',b:`<p class="big"><b>التشبيه:</b> الميزان لا يخترع الوزن؛ إن غاب الثقل المعاير، لا يتحرك. كذلك ميزان: إن غاب المصدر المعتمد، يصمت.</p>
+<div class="grid"><div class="card"><b>كفة المصدر</b><p>نص رسمي ← إعلان مصلحة ← ملخص مهني مُعلَّم</p></div>
+<div class="card"><b>كفة السريان</b><p>نافذ؟ منتهٍ؟ يغلق قريبًا؟ بعدّ تنازلي</p></div>
+<div class="card"><b>لسان الميزان</b><p>إجابة موثقة… أو صمت + تصعيد لموظف بملخص</p></div></div>
+<p class="mut">أين ينكسر التشبيه؟ الميزان الحقيقي لا يشرح؛ ميزان يشرح بالعامية ويقترح أسئلة متابعة — لكنه لا يصدر قرارًا ملزمًا أبدًا.</p>`,
+n:'قول كده: «إحنا مش بنبني روبوت أذكى، إحنا بنبني ميزان أصدق. الذكاء من غير مصدر خطر.»',t:'2:00–2:45'},
+{k:'الرحلة · اضغط أي صندوق',h:'سؤال واحد يمشي الرحلة كلها — وكل محطة قابلة للفحص',b:`<svg viewBox="0 0 960 190" width="100%" role="img" aria-label="مخطط رحلة السؤال">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#7c3aed"/></marker></defs>
+${[['سؤال بالعامية',760],['حارس الخصوصية',600],['تصفية السريان',440],['بوابة المصدر',280],['إجابة أو صمت',90]].map((x,i)=>`
+<g class="node" data-node="${i}"><rect x="${x[1]}" y="55" width="140" height="70" rx="16" fill="var(--card)" stroke="#7c3aed" stroke-width="2"/>
+<text x="${x[1]+70}" y="95" text-anchor="middle" fill="var(--fg)" font-size="17" font-weight="700">${x[0]}</text></g>
+${i<4?`<line x1="${x[1]}" y1="90" x2="${x[1]-18}" y2="90" stroke="#7c3aed" stroke-width="3" marker-end="url(#ar)"/>`:''}`).join('')}
+<circle id="token" r="10" fill="#f59e0b"><animate attributeName="cx" values="830;670;510;350;160" dur="6s" repeatCount="indefinite"/>
+<animate attributeName="cy" values="40;40;40;40;40" dur="6s" repeatCount="indefinite"/></circle></svg>
+<p class="big" data-p="exec">كل محطة تسأل: «إيه اللي ممكن يبوظ هنا؟» — والبوابة الأخيرة تمنع الإجابة بلا مصدر.</p>
+<p class="big" data-p="arch" hidden>Haystack pipeline: PII guard → CAMeL normalise → Qdrant hybrid + payload validity filter → citation gate → grounded generation.</p>
+<p class="big" data-p="aud" hidden>كل إجابة مرتبطة بـ chunk id وبصمة مصدر وتاريخ استرجاع — قابلة لإعادة التشغيل والتدقيق.</p>`,
+n:'قول كده: «تابعوا النقطة الذهبية. عند كل محطة اسألوا: إيه اللي ممكن يبوظ؟» [اضغط بوابة المصدر]',t:'2:45–3:30'},
+{k:'⭐ لحظة النجوم · ديمو حي',h:'جرّب بنفسك: أهلية النظام المبسط في ثوانٍ — حساب حتمي، لا تخمين',b:`<div class="card"><label><b>حجم الأعمال السنوي (جنيه): <span id="turnOut">4,000,000</span></b></label>
+<input type="range" id="turn" min="100000" max="30000000" step="100000" value="4000000">
+<label><input type="checkbox" id="einv" checked> ملتزم بالفاتورة/الإيصال الإلكتروني</label>
+<div class="out" id="eligOut"></div></div>
+<div class="grid"><button class="card ask" data-q="cap"><b>What is the cap on late-payment charges?</b></button>
+<button class="card ask" data-q="customs"><b>رسوم الجمارك على عربية مستوردة؟</b></button>
+<button class="card ask" data-q="pii"><b>رقمي القومي 12345678901234</b></button></div>
+<div class="out" id="askOut">اضغط سؤالًا…</div>`,
+n:'قول كده: «حرّكوا المؤشر لحد 20 مليون وشوفوا النسبة. النموذج اللغوي ما بيحسبش؛ شجرة قرار حتمية من المادة 10.» [ديمو]',t:'3:30–4:30'},
+{k:'محرك الانتهاء',h:'كل تيسير له تاريخ ميلاد وتاريخ وفاة — والميزان يقرأهما أولًا',b:`<table><tr><th>الحكم</th><th>نافذ من</th><th>ينتهي</th><th>الحالة</th></tr>
+<tr><td>قانون 5/2025 تسوية الأوضاع</td><td>13 فبراير 2025</td><td>12 أغسطس 2025</td><td><span class="pill exp">منتهٍ</span></td></tr>
+<tr><td>قانون 6/2025 النظام المبسط</td><td>1 مارس 2025 (مادة 16)</td><td>—</td><td><span class="pill live">سارٍ</span></td></tr>
+<tr><td>قانون 7/2025 سقف مقابل التأخير 100%</td><td>13 فبراير 2025</td><td>—</td><td><span class="pill live">سارٍ</span></td></tr>
+<tr><td>قانون 152/2026 لجان المنازعات</td><td>29 يوليو 2026</td><td>31 ديسمبر 2026</td><td><span class="pill soon">يغلق بعد 17 يومًا</span></td></tr>
+<tr><td>دفاتر منتظمة للجميع (قانون 150)</td><td>29 يوليو 2026</td><td>تطبيق كلي 2028</td><td><span class="pill live">مرحلي</span></td></tr></table>`,
+n:'قول كده: «لاحظوا قانون 6: نافذ من أول مارس مش 13 فبراير — المادة 16. الدقة دي هي المنتج.»',t:'4:30–5:15'},
+{k:'بيانات حقيقية',h:'مش وعود: 6 ملفات رسمية و35 مقطعًا موثّقًا بالمادة والتاريخ',b:`<div class="grid">
+<div class="card"><div class="num">2.87MB</div><b>نصوص رسمية من eta.gov.eg</b><p>قوانين 6 و7/2025، 151 و152/2026، قرار 450، استدراك 8 أغسطس — ببصمات SHA-256</p></div>
+<div class="card"><div class="num">35</div><b>مقطعًا مرتّب المستوى</b><p>14 نصًا رسميًا · 5 إعلانات مصلحة · 16 ملخصًا مهنيًا مُعلَّمًا «تحقق من النص»</p></div>
+<div class="card"><div class="num">42/42</div><b>مجموعة تقييم</b><p>عامية/إنجليزية/خارج نطاق/بيانات شخصية + 8 اختبارات وحدة — وحدودها معلنة: من تأليفنا</p></div></div>`,
+n:'قول كده: «إحنا بنعلن حدودنا قبل ما تسألوا: التقييم من تأليفنا، والتحقق المستقل خطوة المرحلة الثانية.»',t:'5:15–6:00'},
+{k:'أفضل مفتوح المصدر',h:'نبني على عمالقة مُتحقق منهم — لا نعيد اختراع العجلة',b:`<table><tr><th>المكون</th><th>النجوم*</th><th>الرخصة</th><th>ليه؟</th></tr>
+<tr><td>Docling</td><td>71,940</td><td>MIT</td><td>تحليل PDF بالمادة</td></tr>
+<tr><td>Qdrant</td><td>36,035</td><td>Apache-2.0</td><td>تصفية سريان قبل الترتيب</td></tr>
+<tr><td>Haystack</td><td>27,227</td><td>Apache-2.0</td><td>خط أنابيب قابل للتدقيق</td></tr>
+<tr><td>BGE-M3 / FlagEmbedding</td><td>12,421</td><td>MIT</td><td>عربي+إنجليزي، كثيف+متفرق</td></tr>
+<tr><td>CAMeL Tools</td><td>603</td><td>MIT</td><td>عامية مصرية — الأداة الصح</td></tr></table>
+<p class="mut">*مُتحقق عبر GitHub API في 14 ديسمبر 2026؛ النجوم تتحرك يوميًا. النموذج الحالي بلا اعتماديات ليعمل عند أي محكّم.</p>`,
+n:'قول كده: «CAMeL نجومه قليلة بس هو الأداة الصح للعامية. بنختار بالملاءمة والرخصة، مش بالضجيج.»',t:'6:00–6:45'},
+{k:'فوضى مقصودة · What-if',h:'اكسر النظام بنفسك: أربع كوارث، وأربع إجابات آمنة',b:`<div class="grid">
+${[['انتهى قانون فجأة','يتحول تلقائيًا إلى ⚠️ منتهٍ ويُعرض البديل الساري — لا إجابة قديمة بثقة'],
+['لائحة تنفيذية لم تصدر','يقول «التعليمات لم تصدر بعد» ويصعّد — لا يخترع إجراءً'],
+['سؤال بالعامية الصعبة','تطبيع CAMeL + مرادفات + طلب توضيح عند الغموض'],
+['مواطن كتب رقمه القومي','يُرفض فورًا ولا يُخزَّن — خصوصية بالتصميم (151/2020)']]
+.map(x=>`<button class="card chaos"><b>💥 ${x[0]}</b><p hidden>${x[1]}</p></button>`).join('')}</div>`,
+n:'قول كده: «اختاروا كارثة.» [اسأل القاعة] «كل فشل له سلوك آمن مصمم، مش اعتذار مرتجل.»',t:'6:45–7:30'},
+{k:'القيمة · Hormozi',h:'نتيجة كبيرة، احتمال عالٍ، وقت قصير، جهد صفر على المواطن',b:`<div class="grid">
+<div class="card"><b>النتيجة ↑</b><p>استفادة قبل الانتهاء + إجابات موحدة قابلة للتدقيق</p></div>
+<div class="card"><b>الاحتمال ↑</b><p>نموذج عامل + بيانات رسمية + تقييم معلن الحدود</p></div>
+<div class="card"><b>الوقت ↓</b><p>تحديث معرفة &lt; ساعة دون إعادة بناء</p></div>
+<div class="card"><b>الجهد ↓</b><p>عامية/صوت/ملف — بلا حساب ولا بيانات شخصية</p></div></div>
+<p class="big">أوزان التحكيم: أثر 30 · ابتكار 20 · تقنية 20 · جدوى 15 · فريق/استدامة 15 — ولكل وزن مؤشر قياس في ملف KPI.</p>`,
+n:'قول كده: «المواطن لا يغيّر شيئًا في عاداته: يسأل زي ما بيتكلم. التغيير كله عندنا.»',t:'7:30–8:15'},
+{k:'الطلب · New Bliss',h:'اختاروا ميزان للمرحلة الثانية — قبل ما الموعد يختار عنا',b:`<p class="big">تخيّلوا 31 ديسمبر: مواطن يسأل بالعامية، فيعرف في ثوانٍ أن اليوم آخر فرصة، ويقدّم طلبه بمصدره في يده.
+وموظف مركز اتصال يرى نفس الحقيقة. ومصلحة تصلّح إرشاداتها من أسئلة الناس الحقيقية.</p>
+<div class="grid"><div class="card"><b>الطلب</b><p>اختيار للمرحلة الثانية: 10 يناير – 4 فبراير 2027</p></div>
+<div class="card"><b>المسلَّم</b><p>MVP + فيديو 5 دقائق + تقرير فني</p></div>
+<div class="card"><b>المخاطرة المزالة</b><p>لا ربط بأنظمة حقيقية أثناء المسابقة؛ تجربة لاحقة بعقد تشغيل معرفة</p></div></div>
+<h1 style="text-align:center">⚖️ مصدرٌ أو صمت — <em>والموعد لا ينتظر</em></h1>
+<p style="text-align:center" class="big">شكرًا. اسألوني أصعب سؤال عندكم.</p>`,
+n:'قول كده: «رجعنا لسؤال أول ثانية: قانون 5 انتهى، والمنازعات بتقفل. الفرق إن المواطن دلوقتي عنده ميزان.» [صمت] «اسألوني أصعب سؤال.»',t:'8:15–9:00'}];
+const NODES=[['سؤال بالعامية','إدخال نصي/صوتي/ملف/مسح. «مشروعي 4 مليون هدفع كام؟» مثال حي.'],
+['حارس الخصوصية','يرفض الرقم القومي ورقم التسجيل الضريبي قبل أي معالجة. لا بيانات شخصية تُطلب أو تُخزَّن (قانون 151/2020).'],
+['تصفية السريان','Qdrant payload filter: effective ≤ اليوم < expiry، والمستوى والموضوع والوضع — قبل الترتيب لا بعده.'],
+['بوابة المصدر','ثقة استرجاع + مصدر معتمد + سريان. فشل أي شرط = صمت + توضيح + تصعيد بملخص.'],
+['إجابة أو صمت','إجابة بالفصحى المبسطة/العامية/الإنجليزية مع قانون ومادة وتاريخ ورابط وتنبيه، و3 أسئلة متابعة وزر إنسان.']];
+let cur=0,playing=false,timer=null;
+$('#main').innerHTML=S.map((s,i)=>`<section class="scene" id="sc${i}"><div class="kick">${s.k} · ${s.t}</div><h1>${s.h}</h1>${s.b}</section>`).join('');
+$('#ovGrid').innerHTML=S.map((s,i)=>`<button class="card" data-go="${i}"><b>${i+1}. ${s.h.replace(/<[^>]+>/g,'')}</b><p class="mut">${s.t}</p></button>`).join('');
+function show(i){cur=Math.max(0,Math.min(S.length-1,i));$$('.scene').forEach((e,j)=>e.classList.toggle('act',j===cur));
+$('#bar').style.width=((cur+1)/S.length*100)+'%';$('#pos').textContent=(cur+1)+' / '+S.length;
+$('#notes').innerHTML='<b>🎤 '+S[cur].t+'</b> — '+esc(S[cur].n);applyPersona();}
+function applyPersona(){$$('[data-p]').forEach(e=>e.hidden=e.dataset.p!==persona)}
+$$('[data-persona]').forEach(b=>b.onclick=()=>{persona=b.dataset.persona;$$('[data-persona]').forEach(x=>x.classList.toggle('on',x===b));applyPersona()});
+$('#next').onclick=()=>show(cur+1);$('#prev').onclick=()=>show(cur-1);
+$('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'⏸ إيقاف':'▶ تشغيل';
+clearInterval(timer);if(playing)timer=setInterval(()=>{if(cur<S.length-1)show(cur+1);else $('#play').click()},8000)};
+function toggleTheme(){const r=document.documentElement;const k=getComputedStyle(r).getPropertyValue('--k').trim()==='1'?'0':'1';r.style.setProperty('--k',k)}
+$('#themeBtn').onclick=toggleTheme;
+$('#notesBtn').onclick=()=>{const n=$('#notes');n.style.display=n.style.display==='block'?'none':'block'};
+$('#ovBtn').onclick=()=>{const o=$('#overview');o.style.display=o.style.display==='block'?'none':'block'};
+$$('[data-go]').forEach(b=>b.onclick=()=>{$('#overview').style.display='none';show(+b.dataset.go)});
+function openModal(h){$('#modalBody').innerHTML=h;$('#modal').style.display='grid'}
+function closeModal(){$('#modal').style.display='none'}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('click',e=>{
+const v=e.target.closest('.vote');if(v){$('#voteOut').hidden=false;$$('.vote').forEach(x=>x.classList.toggle('on',x===v))}
+const nd=e.target.closest('[data-node]');if(nd){const n=NODES[+nd.dataset.node];
+openModal(`<h2>${n[0]}</h2><p>${n[1]}</p><p class="mut">قبل ← بعد: سؤال خام ← حالة موثقة قابلة للتدقيق. ★ LOOK: البوابة لا تُتجاوز.</p>`)}
+const ch=e.target.closest('.chaos');if(ch)ch.querySelector('p').hidden=false;
+const ask=e.target.closest('.ask');if(ask){const q=ask.dataset.q;
+$('#askOut').textContent=q==='cap'?'⚖️ Late-payment charges may not exceed 100% of principal tax.\n📌 Law 7/2025, Art.45 bis (Law 206/2020), effective 13 Feb 2025 · official text\nDisclaimer: not a binding ruling.'
+:q==='customs'?'🤐 مصدر أو صمت: الجمارك خارج النطاق الضريبي لميزان. لن أخمّن.\n📋 ملخص للموظف جاهز · الخط الساخن 16395'
+:'🛡️ لا ترسل رقمًا قوميًا — ميزان لا يحتاجه ولا يخزّنه (قانون 151/2020). اسأل سؤالك العام فقط.'}});
+const BANDS=[[500000,.004],[2000000,.005],[3000000,.0075],[10000000,.01],[20000000,.015]];
+function elig(){const t=+$('#turn').value;$('#turnOut').textContent=t.toLocaleString('en-US');
+const r=BANDS.find(b=>t<b[0]||(b[0]===20000000&&t<=b[0]));
+$('#eligOut').textContent=!$('#einv').checked?'⚠️ الفاتورة/الإيصال الإلكتروني شرط (مادة 3) — أكمله أولًا وإلا الاستبعاد من النظام المبسط.'
+:!r?'⚠️ فوق 20 مليون جنيه: خارج النظام المبسط (مادة 1)، إلا قاعدة التجاوز مرة واحدة ≤20% للمشتركين أصلًا.'
+:`✅ مؤهل مبدئيًا: النسبة ${(r[1]*100).toFixed(2)}% على كامل حجم الأعمال = ${Math.round(t*r[1]).toLocaleString('en-US')} جنيه/سنة (استرشادي)\n📌 قانون 6/2025 مادة 10 + قرار 420/2025 نموذج (1/10) · لا عدول قبل 5 سنوات (مادة 5)`}
+document.addEventListener('input',e=>{if(e.target.id==='turn'||e.target.id==='einv')elig()});
+let laser=false,ink=false,drawing=false;const fx=$('#fx'),ctx=fx.getContext('2d');
+function sizeFx(){fx.width=innerWidth;fx.height=innerHeight}sizeFx();addEventListener('resize',sizeFx);
+addEventListener('pointermove',e=>{if(laser){ctx.fillStyle='rgba(217,70,239,.85)';ctx.beginPath();ctx.arc(e.clientX,e.clientY,7,0,7);ctx.fill();
+setTimeout(()=>ctx.clearRect(e.clientX-9,e.clientY-9,18,18),350)}
+if(ink&&drawing){ctx.strokeStyle='#f59e0b';ctx.lineWidth=3;ctx.lineTo(e.clientX,e.clientY);ctx.stroke()}});
+addEventListener('pointerdown',e=>{if(ink){drawing=true;ctx.beginPath();ctx.moveTo(e.clientX,e.clientY)}});
+addEventListener('pointerup',()=>drawing=false);
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+if(k==='arrowleft')show(cur+1);else if(k==='arrowright')show(cur-1);else if(k===' '){e.preventDefault();$('#play').click()}
+else if(k==='d')toggleTheme();else if(k==='n')$('#notesBtn').click();else if(k==='g')$('#ovBtn').click();
+else if(k==='l')laser=!laser;else if(k==='a'){ink=!ink;fx.style.pointerEvents=ink?'auto':'none'}
+else if(k==='c')ctx.clearRect(0,0,fx.width,fx.height);
+else if(k==='p')document.querySelector('header').style.display=document.querySelector('header').style.display==='none'?'flex':'none';
+else if(k==='f')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+else if(k==='escape'){closeModal();$('#overview').style.display='none'}});
+show(0);elig();
 </script></body></html>

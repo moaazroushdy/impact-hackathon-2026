@@ -60,9 +60,11 @@ land: bias, MAE, by institution         budget sensitivities, coefficients
    with trade-offs; human approves before circulation. RTL-first Arabic,
    mirrored English.
 
-**Gap/shift detection:** missing series (e.g. WDI returned no Egypt cash-deficit values —
-verified live), stale indicators, forecast dispersion spikes, and narrative
-shifts across institutions raise alerts to analysts.
+**Gap/shift detection (verified 2026-12-14 on 25,136 real WDI obs):** WDI cash
+deficit = zero Egypt values; central-gov debt only 2007 (85.8%); revenue/
+expense/tax end 2015; IMF general-gov debt current (86.8% GDP 2025). Missing/
+stale series, forecast dispersion spikes and narrative shifts raise alerts.
+See data/DATA_CARD.md for counts, licenses, vintages, honest gaps.
 
 ## MVP (Phase 2: 10 Jan–4 Feb 2027)
 - Ingest: MoF monthly reports (24 months) + IMF/WB Egypt reports + WDI/CBE series.

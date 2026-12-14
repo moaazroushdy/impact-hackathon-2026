@@ -1,10 +1,4 @@
-# RASD-360 prototype (MED-04)
-Python 3 stdlib only — no installs.
-```bash
-cd prototype
-python3 demo.py            # synthetic labelled corpus → dashboard.html + results.json
-python3 demo.py --live     # also tries a real lawful RSS fetch (BBC Arabic headlines), falls back gracefully
-open dashboard.html        # search/filter by topic, sentiment, medium; evidence words per item
-```
-Shows: Egyptian-dialect lexicon sentiment **with evidence words** (incl. negation «مش وحش»), topic classification (taxes/customs/debt/minister/subsidies/wages/services), spike early-warning (z-score vs baseline), rumor flags vs official-statement list (claim % vs official %), complaints/suggestions mining, topic share.
-⚠ Corpus items are **synthetic illustrative examples**, labelled as such in code, console and dashboard. Production replaces the lexicon with fine-tuned MARBERT/CAMeLBERT + evidence layer and ingests lawful RSS/official APIs (see ../research.md).
+# RASD-360 prototype v2 (real data)
+Run: `python3 rasd360.py` → results_v2.json + dashboard.html (234 real RSS headlines).
+Tests: `python3 -c "import sys;sys.path.insert(0,'tests');sys.path.insert(0,'.');import test_rasd360 as t;[getattr(t,n)() for n in dir(t) if n.startswith('test_')];print('ALL PASS')"` (5 tests, stdlib only; pytest optional).
+Legacy synthetic demo.py kept labelled illustrative; v2 is the real-data path.

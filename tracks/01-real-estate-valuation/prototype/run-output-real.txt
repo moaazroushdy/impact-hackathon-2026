@@ -1,0 +1,32 @@
+قيمة QIMA v2 — REAL DATA | usable listings 850 (dropped 150 outliers/incomplete)
+Subject: 150 m2 Apartment in New Cairo, 3 bed/2 bath, Fully Finished, Ready
+Market value (cash-equiv): 6,815,550 EGP  (45,437 EGP/m2)
+80% interval: 4,183,946 – 11,102,371 EGP | Confidence A | tier: same city + type (pool n=88)
+Blend: hedonic 50,836 + comparables median 40,038 EGP/m2
+Rental indicative: 31,238 EGP/month (indicative @5.5% gross yield assumption (labelled; rent model = Phase 2))
+Top factors (log contribution): intercept +11.010, portal2=PropertyFinder Egypt -0.309, ptype=Apartment -0.245, compound_g=Other +0.160, bath +0.155, city=New Cairo +0.126
+Comparables (real listings; installment list -> cash PV):
+  #122994659 PropertyFinder Egypt New Cairo/ Apartment 150m2 list 37,600 (0y,pv 1.0) -> cash 37,600 EGP/m2 [2026-11-05]
+  #122994980 PropertyFinder Egypt New Cairo/Zed Apartment 152m2 list 26,316 (0y,pv 1.0) -> cash 26,316 EGP/m2 [2026-11-05]
+  #122994882 PropertyFinder Egypt New Cairo/ Apartment 155m2 list 28,000 (1.0y,pv 1.0) -> cash 28,000 EGP/m2 [2026-11-05]
+  #122994941 PropertyFinder Egypt New Cairo/Eastown Apartment 156m2 list 92,949 (0y,pv 1.0) -> cash 92,949 EGP/m2 [2026-11-05]
+  #122994877 PropertyFinder Egypt New Cairo/ Apartment 156m2 list 33,974 (0y,pv 1.0) -> cash 33,974 EGP/m2 [2026-11-05]
+  #122995185 PropertyFinder Egypt New Cairo/Hyde Park Apartment 157m2 list 89,045 (10.0y,pv 0.489) -> cash 43,575 EGP/m2 [2026-11-05]
+  #77184 Nawy New Cairo/Madinaty Apartment 142m2 list 75,444 (10.0y,pv 0.563) -> cash 42,475 EGP/m2 [2026-11-05]
+  #109241 Nawy New Cairo/Madinaty Apartment 142m2 list 108,965 (10.0y,pv 0.574) -> cash 62,578 EGP/m2 [2026-11-05]
+Price map (real sample medians, EGP/m2): city | n | list | cash-equiv | installment %
+  Alexandria        150   54,464   47,544  30%
+  New Cairo         119   83,333   54,839  62%
+  North Coast        82   98,708   82,315  44%
+  Ain Sokhna         72   64,547   53,832  31%
+  Sheikh Zayed       71   91,525   68,182  34%
+  New Capital        71   56,803   47,213  49%
+  6th of October     69   62,650   54,912  42%
+  Cairo              68   73,800   63,818  43%
+  Mostakbal City     52   42,436   38,832  25%
+  Red Sea            47   97,500   97,500  28%
+  Madinaty           46   64,178   62,587   7%
+  Giza                3   76,786   47,708  67%
+PV check: 8y/10% down @18% factor=0.575 (nominal 100 -> PV 57.5)
+SELFTEST: {"holdout_n": 170, "train_n": 680, "MedAPE_pct": 23.8, "within_15_pct": 32.4, "within_25_pct": 51.2, "log_resid_q80": 0.488, "by_city": {"Ain Sokhna": {"n": 16, "MedAPE_pct": 17.5}, "Alexandria": {"n": 34, "MedAPE_pct": 14.8}, "Cairo": {"n": 13, "MedAPE_pct": 28.2}, "Madinaty": {"n": 8, "MedAPE_pct": 18.6}, "Mostakbal City": {"n": 9, "MedAPE_pct": 25.9}, "New Cairo": {"n": 24, "MedAPE_pct": 31.6}, "New Capital": {"n": 15, "MedAPE_pct": 23.1}, "North Coast": {"n": 21, "MedAPE_pct": 32.9}, "Red Sea": {"n": 8, "MedAPE_pct": 11.4}, "Sheikh Zayed": {"n": 15, "MedAPE_pct": 23.0}}, "note": "real asking listings holdout; asking!=sale, not transaction accuracy"}
+Wrote report_real.html
