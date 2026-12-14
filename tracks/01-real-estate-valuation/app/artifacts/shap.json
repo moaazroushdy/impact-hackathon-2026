@@ -1,49 +1,145 @@
 {
- "method": "SHAP TreeExplainer, mean |SHAP| on log EGP/m2",
+ "method": "SHAP TreeExplainer on LightGBM leg, mean |SHAP| log EGP/m2",
  "importance": [
   {
-   "feature": "district_g",
-   "mean_abs_shap": 0.1576
+   "feature": "years",
+   "mean_abs_shap": 0.1184
   },
   {
    "feature": "ptype",
-   "mean_abs_shap": 0.1467
+   "mean_abs_shap": 0.1035
   },
   {
-   "feature": "city",
-   "mean_abs_shap": 0.1256
+   "feature": "district_g_te",
+   "mean_abs_shap": 0.0839
   },
   {
-   "feature": "compound_g",
-   "mean_abs_shap": 0.1016
+   "feature": "pv",
+   "mean_abs_shap": 0.0671
+  },
+  {
+   "feature": "city_te",
+   "mean_abs_shap": 0.0506
+  },
+  {
+   "feature": "dist0",
+   "mean_abs_shap": 0.0504
+  },
+  {
+   "feature": "developer_g_te",
+   "mean_abs_shap": 0.048
+  },
+  {
+   "feature": "compound_g_te",
+   "mean_abs_shap": 0.0465
+  },
+  {
+   "feature": "district_g",
+   "mean_abs_shap": 0.046
+  },
+  {
+   "feature": "down",
+   "mean_abs_shap": 0.0378
   },
   {
    "feature": "log_area",
-   "mean_abs_shap": 0.0929
+   "mean_abs_shap": 0.0352
   },
   {
    "feature": "bed_per_100m2",
-   "mean_abs_shap": 0.0624
+   "mean_abs_shap": 0.0306
   },
   {
    "feature": "finish",
-   "mean_abs_shap": 0.0608
+   "mean_abs_shap": 0.0304
+  },
+  {
+   "feature": "dist1",
+   "mean_abs_shap": 0.0281
   },
   {
    "feature": "bath",
-   "mean_abs_shap": 0.0477
+   "mean_abs_shap": 0.0279
   },
   {
-   "feature": "completion",
-   "mean_abs_shap": 0.0418
+   "feature": "area_x_bed",
+   "mean_abs_shap": 0.0255
+  },
+  {
+   "feature": "dist4",
+   "mean_abs_shap": 0.0248
+  },
+  {
+   "feature": "bath_per_bed",
+   "mean_abs_shap": 0.0234
+  },
+  {
+   "feature": "developer_g",
+   "mean_abs_shap": 0.0216
+  },
+  {
+   "feature": "lat",
+   "mean_abs_shap": 0.0186
+  },
+  {
+   "feature": "city",
+   "mean_abs_shap": 0.0182
+  },
+  {
+   "feature": "months_delivery",
+   "mean_abs_shap": 0.0172
+  },
+  {
+   "feature": "area",
+   "mean_abs_shap": 0.0171
+  },
+  {
+   "feature": "lon",
+   "mean_abs_shap": 0.0167
+  },
+  {
+   "feature": "furnished",
+   "mean_abs_shap": 0.0149
+  },
+  {
+   "feature": "dist5",
+   "mean_abs_shap": 0.0106
+  },
+  {
+   "feature": "dist3",
+   "mean_abs_shap": 0.0103
   },
   {
    "feature": "bed",
-   "mean_abs_shap": 0.0212
+   "mean_abs_shap": 0.01
+  },
+  {
+   "feature": "dist2",
+   "mean_abs_shap": 0.0089
+  },
+  {
+   "feature": "completion",
+   "mean_abs_shap": 0.0085
+  },
+  {
+   "feature": "listing_age",
+   "mean_abs_shap": 0.0063
+  },
+  {
+   "feature": "verified",
+   "mean_abs_shap": 0.0033
+  },
+  {
+   "feature": "compound_g",
+   "mean_abs_shap": 0.0028
+  },
+  {
+   "feature": "seller",
+   "mean_abs_shap": 0.0027
   },
   {
    "feature": "portal",
-   "mean_abs_shap": 0.0118
+   "mean_abs_shap": 0.0011
   }
  ]
 }
