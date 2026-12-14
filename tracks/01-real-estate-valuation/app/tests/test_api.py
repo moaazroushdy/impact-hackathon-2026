@@ -75,3 +75,32 @@ def test_stats_and_frontend():
     assert s.status_code == 200 and s.json()["cities"]
     assert home.status_code == 200 and "QIMA" in home.text
     assert js.status_code == 200
+
+
+def test_forecast_bands_and_drivers():
+    with client:
+        f = client.post("/forecast", json=dict(value_egp=7_092_992, years=5,
+                                               city="New Cairo"))
+        d = client.get("/drivers")
+        v = client.get("/validation")
+    assert f.status_code == 200
+    sc = f.json()["scenarios"]
+    assert set(sc) == {"conservative", "base", "upside"}
+    y5 = sc["base"]["years"][4]
+    assert y5["low_egp"] < y5["base_egp"] < y5["high_egp"]
+    assert y5["base_real_egp"] < y5["base_egp"]  # inflation illusion exposed
+    assert len(d.json()["egypt_value_drivers"]) >= 8
+    assert v.json()["group_compound_holdout"]["MedAPE_pct"] < 30
+
+
+def test_simulate_and_ai_status():
+    with client:
+        s = client.post("/simulate", json=dict(value_egp=7_092_992, years=5,
+                                               runs=1000, notes="test"))
+        a = client.get("/ai-status")
+    assert s.status_code == 200
+    b = s.json()
+    assert len(b["bands"]) == 5 and len(b["sample_paths"]) == 60
+    assert b["bands"][4]["p10_egp"] < b["bands"][4]["p50_egp"] < b["bands"][4]["p90_egp"]
+    assert 0 <= b["bands"][4]["prob_beat_inflation_pct"] <= 100
+    assert "no key needed" in a.json()["local_ml_model"]

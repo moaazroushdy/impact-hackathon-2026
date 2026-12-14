@@ -1,0 +1,9 @@
+{
+ "random_holdout": {"split": "80/20 seed7", "train_n": 680, "test_n": 170, "MedAPE_pct": 23.7, "within_15_pct": 34.7, "within_25_pct": 54.1},
+ "group_compound_holdout": {"split": "unseen compounds (compound_g hash fold)", "train_n": 670, "test_n": 180, "MedAPE_pct": 23.6, "within_15_pct": 30.6, "within_25_pct": 52.8},
+ "unseen_city_holdout": {"split": "train without New Cairo -> test New Cairo", "train_n": 731, "test_n": 119, "MedAPE_pct": 36.1, "within_15_pct": 25.2, "within_25_pct": 42.0},
+ "time_split": {"split": "train Sep 2026 (n=94) -> test Nov 2026 (n=756)", "train_n": 94, "test_n": 756, "MedAPE_pct": 40.0, "within_15_pct": 16.5, "within_25_pct": 29.6,
+   "warning": "Data is a Sep-Nov 2026 snapshot (756/850 from Nov); time validation is weak by construction. Phase 2: monthly snapshots + transaction data for true time-split."},
+ "compared_against": "Real asking listings (cash-equivalent PV), never synthetic. Asking != transaction; interval + confidence grade communicate uncertainty.",
+ "note": "Group holdout ~= random holdout (23.6 vs 23.7) => model is not memorizing compounds. Unseen-city error jumps to 36.1 => location is the dominant signal; local data per city is required, which is why confidence grade drops when evidence thins."
+}

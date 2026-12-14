@@ -29,6 +29,7 @@ async function init() {
       s.cities.map(c => `<tr><td>${c.city}</td><td>${c.n}</td>` +
         `<td>${fmt(c.median_list_ppm)}</td><td>${fmt(c.median_cash_ppm)}</td>` +
         `<td>${c.installment_share_pct}%</td></tr>`).join("");
+    loadDrivers(); loadValidation();
     await predict();
     if (new URLSearchParams(location.search).get("demo") === "optimize") {
       await optimize();
@@ -53,6 +54,7 @@ function drawHist(hist) {
 }
 async function predict() {
   $("predictBtn").disabled = true; $("err").textContent = "";
+  $("resultCard").innerHTML = '<h2>جارٍ حساب القيمة والدليل…</h2><div class="skeleton" role="status" aria-label="جارٍ التحميل"></div>';
   try {
     const body = {city: $("city").value, ptype: $("ptype").value,
       area: +$("area").value, bed: +$("bed").value, bath: +$("bath").value,
@@ -62,7 +64,7 @@ async function predict() {
     const maxShap = Math.max(...r.shap_top_factors.map(f => Math.abs(f.shap_log)), .01);
     $("resultCard").innerHTML = `
       <h2>القيمة السوقية الاسترشادية — ${r.city} • ${r.ptype} • ${r.area} م²</h2>
-      <div class="big">${fmt(r.value_egp)} ج.م</div>
+      <div class="big" id="bigValue" aria-live="polite">0 ج.م</div>
       <div class="kpis">
         <div class="kpi"><span>سعر المتر نقدي مكافئ</span><b>${fmt(r.ppm_cash)} ج.م</b></div>
         <div class="kpi"><span>فترة 80%</span><b>${fmt(r.interval_80_egp[0])} – ${fmt(r.interval_80_egp[1])}</b></div>
@@ -84,6 +86,7 @@ async function predict() {
         <td>${c.years ? c.years + " سنة" : "كاش"}</td>
         <td>${fmt(c.ppm_cash)}</td><td>${c.scraped}</td></tr>`).join("")}</table></div>
       <p class="mut">${r.disclaimer}</p>`;
+    renderForecast(r.forecast_5y); countUp(r.value_egp);
   } catch (e) { $("err").textContent = e.message; }
   $("predictBtn").disabled = false;
 }
@@ -120,3 +123,119 @@ async function optimize() {
 $("predictBtn").onclick = predict;
 $("optBtn").onclick = optimize;
 init();
+
+function renderForecast(f){
+  if(!f) return;
+  const el=$("forecastCard"); el.style.display="block";
+  const names={conservative:"متحفظ",base:"أساسي",upside:"صاعد"};
+  el.innerHTML=`<h2>🔮 سعر المستقبل: سيناريوهات لا وعود (${f.city})</h2>
+  <p class="mut">قيمة اليوم ${fmt(f.value_now_egp)} ج.م. النمو الاسمي لازم يتقارن
+  بالتضخم (${f.inflation_assumption_pct}% افتراض): عمود «حقيقي» هو القوة الشرائية.</p>
+  <div class="scroll"><table><tr><th>السيناريو</th><th>نمو سنوي</th>
+  <th>بعد سنة</th><th>بعد 3 سنوات</th><th>بعد 5 سنوات (اسمي / حقيقي)</th></tr>
+  ${Object.entries(f.scenarios).map(([k,s])=>`<tr><td>${names[k]}<br>
+    <span class="mut">${s.label}</span></td>
+    <td>${s.annual_growth_pct.low}–${s.annual_growth_pct.high}%</td>
+    <td>${fmt(s.years[0].base_egp)}</td><td>${fmt(s.years[2].base_egp)}</td>
+    <td><b>${fmt(s.years[4].base_egp)}</b><br><span class="mut">
+    ${fmt(s.years[4].low_egp)} – ${fmt(s.years[4].high_egp)}<br>
+    حقيقي: ${fmt(s.years[4].base_real_egp)}</span></td>
+    </tr>`).join("")}
+  </table></div><p class="mut">${f.disclaimer}</p>`;
+}
+async function loadDrivers(){
+  try{const d=await api("/drivers");
+    $("drivers").innerHTML=d.egypt_value_drivers.map(x=>
+      `<p><b style="color:var(--txt)">${x.driver}</b> — ${x.effect}<br>${x.detail}</p>`).join("")
+      +`<p>المصادر: ${d.sources.join(" • ")}</p>`;
+  }catch(e){$("drivers").textContent=e.message;}
+}
+async function loadValidation(){
+  try{const v=await api("/validation");
+    const row=(n,x)=>`<tr><td>${n}</td><td>${x.train_n}→${x.test_n}</td>
+      <td>${x.MedAPE_pct}%</td><td>${x.within_15_pct}%</td><td>${x.within_25_pct}%</td></tr>`;
+    $("validation").innerHTML=`<div class="scroll"><table>
+      <tr><th>طريقة التحقق</th><th>تدريب→اختبار</th><th>MedAPE</th><th>±15%</th><th>±25%</th></tr>
+      ${row("Holdout عشوائي",v.random_holdout)}
+      ${row("كمبوندات لم يرها النموذج",v.group_compound_holdout)}
+      ${row("مدينة كاملة محجوبة",v.unseen_city_holdout)}
+      ${row("تقسيم زمني (ضعيف: لقطة شهرين)",v.time_split)}
+      </table></div><p>${v.compared_against}</p><p>${v.note}</p>
+      <p>${v.time_split.warning}</p>`;
+  }catch(e){$("validation").textContent=e.message;}
+}
+
+function countUp(target){
+  const el=$("bigValue"); if(!el) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+    el.textContent=fmt(target)+" ج.م"; return;}
+  const t0=performance.now(), dur=900;
+  (function tick(now){const p=Math.min(1,(now-t0)/dur);
+    el.textContent=fmt(target*(1-Math.pow(1-p,3)))+" ج.م";
+    if(p<1) requestAnimationFrame(tick);})(t0);
+}
+
+/* --- Monte Carlo simulation: animated progress + streaming paths --- */
+async function simulate(){
+  const btn=$("simBtn"); btn.disabled=true; $("err3").textContent="";
+  const speed=parseFloat($("simSpeed").value);
+  const body={value_egp:+$("simValue").value,years:+$("simYears").value,
+    runs:+$("simRuns").value,growth_mean:+$("simGrowth").value/100,
+    volatility:+$("simVol").value/100,inflation:+$("simInfl").value/100,
+    egp_shock_prob:+$("simShockP").value/100,egp_shock_pct:+$("simShock").value/100,
+    supply_pressure:+$("simSupply").value/100,notes:$("simNotes").value};
+  const stages=["تجهيز الافتراضات والبيانات…","تشغيل مسارات مونت كارلو…",
+    "حساب المئويات واحتمال هزيمة التضخم…","رسم النتائج…"];
+  try{
+    $("simStage").textContent=stages[0];
+    const r=await api("/simulate",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const totalMs=3600/speed, t0=performance.now();
+    const paths=r.sample_paths, years=r.years;
+    const all=[r.value_now_egp,...paths.flat()];
+    const min=Math.min(...all)*0.95, max=Math.max(...all)*1.03;
+    await new Promise(done=>{
+      (function frame(now){
+        const p=Math.min(1,(now-t0)/totalMs);
+        $("simBar").style.width=(p*100)+"%";
+        $("simCount").textContent=fmt(Math.round(r.runs*p));
+        $("simStage").textContent=stages[Math.min(3,Math.floor(p*4))]+
+          " "+Math.round(p*100)+"%";
+        drawSim(paths,r,p,min,max,years);
+        if(p<1) requestAnimationFrame(frame); else done();
+      })(t0);
+    });
+    $("simStage").textContent="اكتملت المحاكاة ✅ "+fmt(r.runs)+" مسار";
+    $("simResult").innerHTML=
+      `<div class="scroll"><table><tr><th>السنة</th><th>متشائم P10</th>
+       <th>وسيط P50</th><th>متفائل P90</th><th>حقيقي P50</th>
+       <th>احتمال هزيمة التضخم</th></tr>
+       ${r.bands.map(b=>`<tr><td>${b.year}</td><td>${fmt(b.p10_egp)}</td>
+       <td><b>${fmt(b.p50_egp)}</b></td><td>${fmt(b.p90_egp)}</td>
+       <td>${fmt(b.p50_real_egp)}</td><td>${b.prob_beat_inflation_pct}%</td></tr>`).join("")}
+       </table></div>
+       ${r.user_notes?`<p class="mut">ملاحظاتك: ${r.user_notes}</p>`:""}
+       <p class="mut">${r.note}</p>`;
+  }catch(e){$("err3").textContent=e.message;}
+  btn.disabled=false;
+}
+function drawSim(paths,r,p,min,max,years){
+  const c=$("simChart"),x=c.getContext("2d");
+  x.clearRect(0,0,c.width,c.height);
+  const X=yr=>60+(c.width-90)*(yr/years), Y=v=>c.height-35-(c.height-70)*(v-min)/(max-min);
+  x.strokeStyle="#2b2b38";x.fillStyle="#a7a29a";x.font="12px system-ui";
+  for(let yr=0;yr<=years;yr++){x.beginPath();x.moveTo(X(yr),15);
+    x.lineTo(X(yr),c.height-35);x.stroke();x.fillText("سنة "+yr,X(yr)-14,c.height-14);}
+  const shown=Math.max(1,Math.floor(paths.length*p));
+  paths.slice(0,shown).forEach((path,i)=>{
+    x.beginPath();x.strokeStyle=i%7?"#e8c76655":"#4ade8088";x.lineWidth=1;
+    x.moveTo(X(0),Y(r.value_now_egp));
+    path.forEach((v,yr)=>x.lineTo(X(yr+1),Y(v)));x.stroke();});
+  x.beginPath();x.strokeStyle="#e8c766";x.lineWidth=3;
+  x.moveTo(X(0),Y(r.value_now_egp));
+  r.bands.forEach(b=>x.lineTo(X(b.year),Y(b.p50_egp)));x.stroke();
+}
+document.getElementById("simBtn").onclick=simulate;
+if(new URLSearchParams(location.search).get("demo")==="simulate"){
+  setTimeout(()=>{document.getElementById("simCard").scrollIntoView();simulate();},1200);
+}

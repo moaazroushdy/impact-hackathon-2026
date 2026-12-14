@@ -21,6 +21,8 @@ from pydantic import BaseModel, Field
 from .data import (ANCHORS, CAT_FEATURES, comp_pool, feature_frame,
                    load_listings, public_comp, subject_row)
 from .optimizer import optimal_comparables, optimal_portfolio
+from .forecast import DRIVERS, SOURCES, forecast as run_forecast
+from .simulation import monte_carlo
 
 APP = pathlib.Path(__file__).resolve().parents[1]
 STATE = {}
@@ -60,6 +62,27 @@ class PredictIn(BaseModel):
     bath: float = Field(default=2, ge=0, le=20)
     finish: str = "Fully Finished"
     completion: str = "Ready"
+
+
+class ForecastIn(BaseModel):
+    value_egp: float = Field(gt=0, examples=[7092992])
+    years: int = Field(default=5, ge=1, le=15)
+    city: str = "New Cairo"
+    inflation: float = Field(default=0.13, ge=0, le=0.6)
+
+
+class SimulateIn(BaseModel):
+    value_egp: float = Field(gt=0, examples=[7092992])
+    years: int = Field(default=5, ge=1, le=15)
+    runs: int = Field(default=2000, ge=100, le=20000)
+    growth_mean: float = Field(default=0.12, ge=-0.1, le=0.5)
+    volatility: float = Field(default=0.07, ge=0.0, le=0.4)
+    inflation: float = Field(default=0.13, ge=0.0, le=0.6)
+    inflation_sd: float = Field(default=0.03, ge=0.0, le=0.2)
+    egp_shock_prob: float = Field(default=0.15, ge=0.0, le=1.0)
+    egp_shock_pct: float = Field(default=0.18, ge=0.0, le=0.8)
+    supply_pressure: float = Field(default=0.0, ge=0.0, le=0.2)
+    notes: str = ""
 
 
 class OptimizeIn(BaseModel):
@@ -136,6 +159,7 @@ def predict(body: PredictIn):
         rental=dict(monthly_egp=round(value * 0.055 / 12),
                     note="Indicative at 5.5% gross-yield assumption; "
                          "no rent rows in source data (Phase 2)."),
+        forecast_5y=run_forecast(value, 5, body.city),
         disclaimer="Indicative only: trained on asking prices, not transactions.")
 
 
@@ -155,6 +179,49 @@ def optimize(body: OptimizeIn):
     return optimal_portfolio(STATE["rows"], body.budget_egp, body.max_units,
                              body.min_total_area, body.max_per_city,
                              body.city, body.ptype)
+
+
+@app.post("/forecast")
+def forecast_endpoint(body: ForecastIn):
+    return run_forecast(body.value_egp, body.years, body.city, body.inflation)
+
+
+@app.get("/drivers")
+def drivers():
+    import json as _json
+    shap_path = APP / "artifacts" / "shap.json"
+    shap_data = _json.loads(shap_path.read_text(encoding="utf-8")) if shap_path.exists() else {}
+    return dict(egypt_value_drivers=DRIVERS, sources=SOURCES,
+                model_feature_importance_shap=shap_data)
+
+
+@app.get("/validation")
+def validation():
+    import json as _json
+    path = APP / "artifacts" / "validation.json"
+    return _json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+@app.post("/simulate")
+def simulate(body: SimulateIn):
+    result = monte_carlo(body.value_egp, body.years, body.runs,
+                         body.growth_mean, body.volatility, body.inflation,
+                         body.inflation_sd, body.egp_shock_prob,
+                         body.egp_shock_pct, body.supply_pressure)
+    result["user_notes"] = body.notes
+    return result
+
+
+@app.get("/ai-status")
+def ai_status():
+    import os
+    return dict(
+        local_ml_model="active (LightGBM + Optuna + OR-Tools + SHAP, no key needed)",
+        llm_explanations=("enabled" if os.environ.get("QIMA_LLM_API_KEY")
+                          else "disabled (optional)"),
+        how_to_enable="Set QIMA_LLM_API_KEY (+ optional QIMA_LLM_BASE_URL, "
+                      "QIMA_LLM_MODEL) in environment, restart server. "
+                      "See AI_ACTIVATION_AR.md. Never commit keys to GitHub.")
 
 
 @app.get("/stats")
@@ -218,6 +285,38 @@ INDEX_SHELL = """<!DOCTYPE html>
 <h2>📊 توزيع سعر المتر النقدي المكافئ (850 إعلانًا حقيقيًا)</h2>
 <canvas id="hist" width="900" height="260"></canvas>
 <div class="mut" id="metrics"></div></div>
+<div class="card" id="forecastCard" style="margin-top:18px;display:none"></div>
+<div class="card" id="simCard" style="margin-top:18px">
+<h2>🎬 محاكاة مونت كارلو — شوف المستقبل بيتحرك قدامك</h2>
+<div class="row">
+<div><label>القيمة الحالية ج.م</label><input id="simValue" type="number" value="7092992"></div>
+<div><label>سنوات</label><input id="simYears" type="number" value="5" min="1" max="15"></div>
+<div><label>عدد المسارات</label><input id="simRuns" type="number" value="2000" min="100" max="20000" step="500"></div></div>
+<div class="row">
+<div><label>نمو سنوي متوسط %</label><input id="simGrowth" type="number" value="12" step="0.5"></div>
+<div><label>تقلب %</label><input id="simVol" type="number" value="7" step="0.5"></div>
+<div><label>تضخم %</label><input id="simInfl" type="number" value="13" step="0.5"></div></div>
+<div class="row">
+<div><label>احتمال صدمة جنيه %</label><input id="simShockP" type="number" value="15" step="1"></div>
+<div><label>حجم الصدمة %</label><input id="simShock" type="number" value="18" step="1"></div>
+<div><label>ضغط عرض/تسليمات %</label><input id="simSupply" type="number" value="0" step="0.5"></div></div>
+<label>سرعة المحاكاة</label>
+<select id="simSpeed"><option value="0.5">بطيئة 0.5×</option>
+<option value="1" selected>عادية 1×</option><option value="2">سريعة 2×</option>
+<option value="4">خاطفة 4×</option></select>
+<label>ملاحظاتك وافتراضاتك (تتسجل مع النتيجة)</label>
+<input id="simNotes" type="text" placeholder="مثال: أتوقع افتتاح محور جديد قرب الكمبوند">
+<button id="simBtn">▶ شغّل المحاكاة</button>
+<div class="err" id="err3"></div>
+<div id="simStage" class="mut" aria-live="polite"></div>
+<div class="bar" style="height:18px"><i id="simBar" style="width:0%"></i></div>
+<div class="mut"><span id="simCount">0</span> مسار اكتمل</div>
+<canvas id="simChart" width="900" height="300"></canvas>
+<div id="simResult"></div></div>
+<div class="card" style="margin-top:18px"><h2>🔑 إيه اللي بيرفع قيمة العقار في مصر؟</h2>
+<div id="drivers" class="mut">جارٍ التحميل…</div></div>
+<div class="card" style="margin-top:18px"><h2>🎯 الدقة بصدق: بنقارن ضد إيه؟</h2>
+<div id="validation" class="mut">جارٍ التحميل…</div></div>
 <div class="card" style="margin-top:18px"><h2>🗺️ خريطة الأسعار — وسيط كل مدينة</h2>
 <div class="scroll"><table id="cityTable"></table></div></div>
 </section></div>

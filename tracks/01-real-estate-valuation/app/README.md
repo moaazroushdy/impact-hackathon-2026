@@ -78,3 +78,13 @@ curl -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' \
 # → value_egp 7,092,992 · 47,287 EGP/m² cash-equiv · 80% interval
 #   4,472,617–11,248,567 · confidence A · 8 OR-Tools comparables
 ```
+
+## Windows (one double-click)
+
+1. Install Python 3.11+ from python.org — tick **"Add python.exe to PATH"**.
+2. Download/clone the repo, open `tracks/01-real-estate-valuation/app/`.
+3. Double-click **`RUN_WINDOWS.bat`** — it checks Python, creates `.venv`,
+   installs requirements, trains only if `artifacts/model.pkl` is missing,
+   starts the server and opens http://127.0.0.1:8000 automatically.
+4. Keep the black window open while using QIMA; Ctrl+C stops it.
+   Port busy? Run `set PORT=8123` in cmd, then `RUN_WINDOWS.bat`.
