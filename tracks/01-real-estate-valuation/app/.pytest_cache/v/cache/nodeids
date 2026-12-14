@@ -1,9 +1,0 @@
-[
-  "tests/test_api.py::test_comparables_diversity",
-  "tests/test_api.py::test_health",
-  "tests/test_api.py::test_optimize_infeasible_is_honest",
-  "tests/test_api.py::test_optimize_portfolio_respects_budget",
-  "tests/test_api.py::test_predict_new_cairo",
-  "tests/test_api.py::test_predict_validation",
-  "tests/test_api.py::test_stats_and_frontend"
-]
