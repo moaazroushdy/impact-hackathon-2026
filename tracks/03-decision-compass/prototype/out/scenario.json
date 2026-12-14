@@ -1,0 +1,35 @@
+{
+  "source": "REAL World Bank API (https://api.worldbank.org/v2/country/EGY/indicator/<indicator>?format=json) fetched 2026-12-14; missing ['GC.BAL.CASH.GD.ZS']",
+  "scenario": {
+    "oil_pp_gdp": 0.25,
+    "rates_pp_gdp": 0.45,
+    "fx_pp_gdp": 2.85,
+    "total_pp_gdp": 3.55,
+    "shocks": {
+      "oil_usd": 10.0,
+      "rates_bp": 100.0,
+      "egp_dep_pct": 10.0
+    }
+  },
+  "assumptions": {
+    "oil_usd_per_bbl": {
+      "fuel_subsidy_pp_gdp": 0.35,
+      "energy_revenue_pp_gdp": -0.1,
+      "note_en": "Net importer position assumed; subsidy pass-through partial.",
+      "note_ar": "افتراض: مصر مستورد صافٍ؛ تمرير جزئي للدعم."
+    },
+    "global_rates_bp": {
+      "debt_service_pp_gdp": 0.45,
+      "refinancing_share": 0.35,
+      "note_en": "Only refinanced share reprices in year 1.",
+      "note_ar": "الجزء المُعاد تمويله فقط يُعاد تسعيره في السنة الأولى."
+    },
+    "egp_depreciation_pct": {
+      "fx_debt_valuation_pp_gdp": 2.8,
+      "import_bill_pp_gdp": 0.3,
+      "export_tourism_gain_pp_gdp": -0.25,
+      "note_en": "Valuation effect on FX-denominated debt dominates year 1.",
+      "note_ar": "أثر تقييم الدين بالعملة الأجنبية هو الغالب في السنة الأولى."
+    }
+  }
+}
