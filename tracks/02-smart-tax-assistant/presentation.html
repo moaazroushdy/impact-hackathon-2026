@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ميزان MIZAN — TAX-02</title>
+<style>
+:root{--k:0;--bg:#0b1020;--fg:#f4f1e8;--mut:#b9bdd1;--acc:#e8b33d;--grn:#2ecc8f;--red:#ff5a5a;--card:#161d38}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;overflow:hidden}
+.slide{display:none;min-height:100vh;padding:6vh 8vw;flex-direction:column;justify-content:center}
+.slide.on{display:flex}
+h1{font-size:clamp(34px,6vw,72px);line-height:1.25;margin:.2em 0}
+h2{font-size:clamp(28px,4.4vw,52px);line-height:1.35;margin:.2em 0}
+p,li{font-size:clamp(18px,2.2vw,26px);line-height:1.7;color:var(--mut)}
+b,.acc{color:var(--acc)} .grn{color:var(--grn)} .red{color:var(--red)}
+.card{background:var(--card);border:1px solid #2a3464;border-radius:18px;padding:22px 26px;margin:12px 0}
+.row{display:flex;gap:18px;flex-wrap:wrap}.row>.card{flex:1;min-width:240px}
+.big{font-size:clamp(44px,8vw,96px);font-weight:800}
+#bar{position:fixed;bottom:0;right:0;height:5px;background:var(--acc);transition:width .3s}
+#hud{position:fixed;bottom:14px;left:18px;color:var(--mut);font-size:14px;direction:ltr}
+#notes{position:fixed;inset:auto 4vw 7vh 4vw;background:#fff8e6;color:#222;border-radius:14px;padding:18px 22px;font-size:20px;line-height:1.8;display:none;z-index:9}
+svg{max-width:100%;height:auto}
+text{fill:var(--fg);font-size:19px;font-family:inherit}
+.box{fill:var(--card);stroke:#3a4680;rx:14}
+.arrow{stroke:var(--acc);stroke-width:3;fill:none;marker-end:url(#ah)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<section class="slide on" data-note="قول كده: صاحب مشروع صغير سأل روبوت عام: لسه أقدر أستفيد من قانون 5؟ الروبوت قال أيوه. الحقيقة؟ النوافذ قفلت من 2025. [اسكت ثانيتين] في الضرائب، الإجابة الغلط مش غلطة… دي فلوس ومواعيد بتضيع.">
+<h1>«لسه أقدر أستفيد<br>من قانون 5؟»</h1>
+<p>روبوت عام هيقول: <span class="red"><b>أيوه، قدّم دلوقتي.</b></span><br>الحقيقة: النوافذ <b>انتهت</b>. والإجابة الغلط هنا = فلوس ومواعيد ضايعة.</p>
+</section>
+
+<section class="slide" data-note="قول كده: في 18 شهر القواعد اتغيرت مرتين. المواطن بيسأل بالعامية، والقانون مكتوب بلغة تانية، والمواعيد بتقفل. المشكلة مش نقص قوانين… المشكلة نقص إجابة موثقة في وقتها.">
+<h2>القواعد اتغيرت مرتين في 18 شهرًا… والمواعيد بتقفل</h2>
+<div class="row">
+<div class="card"><div class="big acc">5·6·7</div><p>قوانين 2025 — قانون 5 <span class="red">انتهى</span></p></div>
+<div class="card"><div class="big acc">148–155</div><p>حزمة 2026 الثانية</p></div>
+<div class="card"><div class="big red">31/12</div><p>آخر طلبات لجان المنازعات 2026</p></div>
+</div></section>
+
+<section class="slide" data-note="قول كده: وعدي في خمس دقايق: هتشوفوا مساعد بيجاوب بالعامية، بيحسب الأهلية، وبيعرف يسكت لما ما يعرفش. دي ميزان.">
+<h2>في 5 دقائق سترون مساعدًا يجيب… ويعرف متى يصمت</h2>
+<p><b>ميزان MIZAN</b> — اسأل بالعامية المصرية، خذ إجابة فصحى مبسطة <b>بمصدر وتاريخ نفاذ</b>، أو تحويلًا لموظف بملخص جاهز.</p>
+<p class="acc"><b>Citation or Silence — مصدر أو صمت.</b></p>
+</section>
+
+<section class="slide" data-note="قول كده: دي مش واجهة شات وخلاص. كل إجابة مربوطة بمصدر معتمد ساري. لو المصدر انتهى أو مش موجود، النظام بيقف. ده الفرق بين روبوت بيخمّن ومساعد حكومي يتحاسب.">
+<h2>لا مصدر سارٍ؟ لا إجابة. نقطة.</h2>
+<svg viewBox="0 0 980 240" role="img" aria-label="flow">
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#e8b33d"/></marker></defs>
+<rect class="box" x="760" y="70" width="200" height="100" rx="14"/><text x="800" y="115">سؤال بالعامية</text><text x="815" y="145">نص · صوت · مسح</text>
+<rect class="box" x="500" y="70" width="200" height="100" rx="14"/><text x="530" y="115">استرجاع موثّق</text><text x="525" y="145">مصدر + تاريخ سريان</text>
+<rect class="box" x="240" y="70" width="200" height="100" rx="14"/><text x="275" y="115">بوابة الثقة</text><text x="265" y="145">انتهى؟ غير مغطى؟</text>
+<rect class="box" x="10" y="20" width="180" height="80" rx="14"/><text x="35" y="65">إجابة بمرجع ✔</text>
+<rect class="box" x="10" y="140" width="180" height="80" rx="14"/><text x="25" y="185">صمت + تحويل لموظف</text>
+<path class="arrow" d="M760,120 L705,120"/><path class="arrow" d="M500,120 L445,120"/>
+<path class="arrow" d="M240,95 L195,65"/><path class="arrow" d="M240,150 L195,175"/>
+</svg>
+<p>محرك انتهاء + مرجع في كل إجابة + تنبيه «ليست قرارًا ملزمًا».</p>
+</section>
+
+<section class="slide" data-note="ديمو: مشروع 4 مليون. النظام المبسط شريحة 1 في المية، تقدير استرشادي 40 ألف، بالشروط والمرجع. لاحظوا: الحساب حتمي، النموذج اللغوي ما بيحسبش ضرائب.">
+<h2>«مشروعي 4 ملايين… هدفع كام؟» إجابة محسوبة، لا مخمّنة</h2>
+<div class="row">
+<div class="card"><div class="big grn">1%</div><p>شريحة النظام المبسط (3–10 ملايين) — قانون 6/2025</p></div>
+<div class="card"><div class="big acc">40,000</div><p>جنيه/سنة — <b>تقدير استرشادي</b> مُعلَّم بوضوح</p></div>
+<div class="card"><p><b>الشروط:</b> طلب استفادة · إقرارات في موعدها · فاتورة/إيصال إلكتروني</p></div>
+</div></section>
+
+<section class="slide" data-note="قول كده: قيمة هورموزي ببساطة: نتيجة كبيرة، احتمال نجاح عالي لأن كل إجابة بمرجع، وقت قصير لأن التحديث بدون إعادة بناء، ومجهود صفر على المواطن: لا رقم قومي ولا تسجيل.">
+<h2>قيمة واضحة: نتيجة كبيرة، بلا مجهود على المواطن</h2>
+<div class="row">
+<div class="card"><p><b>النتيجة ↑</b><br>استفادة قبل انتهاء المواعيد</p></div>
+<div class="card"><p><b>الثقة ↑</b><br>مرجع وتاريخ في كل إجابة</p></div>
+<div class="card"><p><b>الوقت ↓</b><br>تحديث المعرفة دون إعادة بناء</p></div>
+<div class="card"><p><b>المجهود ↓</b><br>لا رقم قومي، لا رقم تسجيل</p></div>
+</div></section>
+
+<section class="slide" data-note="قول كده: تحت الغطاء مكونات مفتوحة برخص سماحية ومستضافة ذاتيًا. الخصوصية قانون 151 لسنة 2020 بالتصميم، مش بوعد.">
+<h2>مفتوح المصدر، مستضاف ذاتيًا، خصوصية بالتصميم</h2>
+<p>Haystack · Qdrant (فلترة بتاريخ السريان) · BGE-M3 · CAMeL Tools للعامية · Docling · faster-whisper</p>
+<p>وضعان من قاعدة واحدة: <b>خارجي</b> للممولين والمستثمرين + <b>داخلي</b> لموظفي المصلحة · لوحة أسئلة متكررة · جاهز لموقع المصلحة ومركز الاتصال</p>
+</section>
+
+<section class="slide" data-note="قول كده: المرحلة الثانية من 10 يناير لـ4 فبراير 2027: MVP وفيديو خمس دقايق وتقرير فني. النجاح عندنا أرقام: مية في المية إجابات بمرجع، صفر قواعد مخترعة في الاختبار.">
+<h2>المرحلة الثانية: MVP قابل للقياس، لا عرض تجميلي</h2>
+<div class="row">
+<div class="card"><div class="big grn">100%</div><p>إجابات بمرجع وتاريخ نفاذ</p></div>
+<div class="card"><div class="big grn">0</div><p>قواعد مخترعة في اختبار الخصومة</p></div>
+<div class="card"><div class="big acc">&lt;1h</div><p>من نشر قرار جديد لإجابة موثقة</p></div>
+</div>
+<p>10 يناير – 4 فبراير 2027: MVP + فيديو 5 دقائق + تقرير فني</p>
+</section>
+
+<section class="slide" data-note="اختم كده: ارجعوا لأول سؤال. ميزان هيقول: قانون 5 انتهى، بس لجان المنازعات مفتوحة لآخر السنة، ودي خطواتك. مصدر أو صمت. شكرًا، اسألوني أصعب سؤال.">
+<h1>مصدر… أو صمت.</h1>
+<p>«قانون 5 انتهى ⚠️ — لكن لجان المنازعات مفتوحة حتى 31 ديسمبر 2026، وهذه خطواتك.»</p>
+<p><b>ميزان MIZAN</b> · TAX-02 · شكرًا — اسألوني أصعب سؤال.</p>
+</section>
+
+<div id="notes" dir="rtl"></div><div id="bar"></div>
+<div id="hud">← → navigate · N speaker notes · F fullscreen</div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+const notes=document.getElementById('notes'),bar=document.getElementById('bar');
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+bar.style.width=((i+1)/S.length*100)+'%';notes.textContent=S[i].dataset.note||'';}
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key===' '){show(i+1)}        // RTL: left = next
+ else if(e.key==='ArrowRight'){show(i-1)}
+ else if(e.key.toLowerCase()==='n'){notes.style.display=notes.style.display==='block'?'none':'block'}
+ else if(e.key.toLowerCase()==='f'){document.documentElement.requestFullscreen?.()}
+ else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(S.length-1)}});
+addEventListener('click',e=>{if(e.clientX<innerWidth/2)show(i+1);else show(i-1)});
+show(0);
+</script></body></html>
