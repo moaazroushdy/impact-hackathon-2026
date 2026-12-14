@@ -11,3 +11,11 @@ ITIDA Impact Hackathon 2026 · RE-01 · Public finance · deadline 17 Dec 2026
 | **Edge** | PV normalisation (New Cairo 83,333 list → 54,839 cash median) + audit pack + honest widening/grade D. Generic AVMs give a number; QIMA gives a defensible number. |
 | **Stack** | LightGBM 19,077★ MIT · SHAP 25,926★ · MAPIE conformal · OSMnx/PostGIS/H3 · MapLibre · FastAPI 105,380★ · MLflow. AGPL OpenAVMKit/Cook County = pattern reference, licence gate explicit. |
 | **Ask** | Phase-2 slot + pilot entity (one authority, one governorate) + data partnership path. 4-week MVP, budget in SUBMISSION.md. |
+
+## Update 2026-12-14 — full-stack app shipped (`app/`)
+FastAPI backend + Arabic RTL frontend, one-command run (`app/run.sh`).
+LightGBM tuned by Optuna (60 trials, 5-fold CV): holdout MedAPE **23.7%**,
+within ±15% **34.7%**, within ±25% **54.1%** (ridge baseline 23.8/32.4/51.2).
+Google OR-Tools CP-SAT selects comparables (diversity constraints) and the
+optimal budget portfolio (anti-bait guardrails, 35% upside cap). SHAP factors
+in UI/API. 7/7 tests pass; desktop+mobile screenshots in `app/screenshots/`.

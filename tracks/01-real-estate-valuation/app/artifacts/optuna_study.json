@@ -1,0 +1,257 @@
+{
+ "optimizer": "Optuna TPE",
+ "trials": 60,
+ "best_cv_MedAPE_pct": 24.21,
+ "best_params": {
+  "n_estimators": 1054,
+  "learning_rate": 0.03988267077465915,
+  "num_leaves": 42,
+  "min_child_samples": 51,
+  "subsample": 0.8563033248536314,
+  "colsample_bytree": 0.752867209329501,
+  "reg_alpha": 1.1274580514334416,
+  "reg_lambda": 0.0017023455954381832
+ },
+ "trial_history": [
+  {
+   "number": 0,
+   "value": 25.77
+  },
+  {
+   "number": 1,
+   "value": 25.61
+  },
+  {
+   "number": 2,
+   "value": 29.04
+  },
+  {
+   "number": 3,
+   "value": 25.36
+  },
+  {
+   "number": 4,
+   "value": 25.19
+  },
+  {
+   "number": 5,
+   "value": 26.0
+  },
+  {
+   "number": 6,
+   "value": 26.24
+  },
+  {
+   "number": 7,
+   "value": 25.41
+  },
+  {
+   "number": 8,
+   "value": 25.28
+  },
+  {
+   "number": 9,
+   "value": 26.36
+  },
+  {
+   "number": 10,
+   "value": 25.92
+  },
+  {
+   "number": 11,
+   "value": 25.44
+  },
+  {
+   "number": 12,
+   "value": 24.99
+  },
+  {
+   "number": 13,
+   "value": 25.46
+  },
+  {
+   "number": 14,
+   "value": 24.55
+  },
+  {
+   "number": 15,
+   "value": 24.21
+  },
+  {
+   "number": 16,
+   "value": 25.23
+  },
+  {
+   "number": 17,
+   "value": 24.64
+  },
+  {
+   "number": 18,
+   "value": 26.09
+  },
+  {
+   "number": 19,
+   "value": 24.58
+  },
+  {
+   "number": 20,
+   "value": 25.22
+  },
+  {
+   "number": 21,
+   "value": 25.91
+  },
+  {
+   "number": 22,
+   "value": 25.11
+  },
+  {
+   "number": 23,
+   "value": 24.56
+  },
+  {
+   "number": 24,
+   "value": 24.56
+  },
+  {
+   "number": 25,
+   "value": 26.11
+  },
+  {
+   "number": 26,
+   "value": 25.28
+  },
+  {
+   "number": 27,
+   "value": 24.4
+  },
+  {
+   "number": 28,
+   "value": 25.55
+  },
+  {
+   "number": 29,
+   "value": 25.13
+  },
+  {
+   "number": 30,
+   "value": 25.37
+  },
+  {
+   "number": 31,
+   "value": 25.05
+  },
+  {
+   "number": 32,
+   "value": 24.95
+  },
+  {
+   "number": 33,
+   "value": 24.96
+  },
+  {
+   "number": 34,
+   "value": 25.23
+  },
+  {
+   "number": 35,
+   "value": 25.53
+  },
+  {
+   "number": 36,
+   "value": 25.5
+  },
+  {
+   "number": 37,
+   "value": 24.6
+  },
+  {
+   "number": 38,
+   "value": 24.94
+  },
+  {
+   "number": 39,
+   "value": 24.9
+  },
+  {
+   "number": 40,
+   "value": 25.08
+  },
+  {
+   "number": 41,
+   "value": 24.94
+  },
+  {
+   "number": 42,
+   "value": 25.06
+  },
+  {
+   "number": 43,
+   "value": 24.58
+  },
+  {
+   "number": 44,
+   "value": 26.29
+  },
+  {
+   "number": 45,
+   "value": 25.95
+  },
+  {
+   "number": 46,
+   "value": 25.1
+  },
+  {
+   "number": 47,
+   "value": 25.18
+  },
+  {
+   "number": 48,
+   "value": 24.92
+  },
+  {
+   "number": 49,
+   "value": 25.01
+  },
+  {
+   "number": 50,
+   "value": 25.14
+  },
+  {
+   "number": 51,
+   "value": 26.21
+  },
+  {
+   "number": 52,
+   "value": 25.83
+  },
+  {
+   "number": 53,
+   "value": 25.47
+  },
+  {
+   "number": 54,
+   "value": 24.91
+  },
+  {
+   "number": 55,
+   "value": 24.77
+  },
+  {
+   "number": 56,
+   "value": 24.62
+  },
+  {
+   "number": 57,
+   "value": 25.07
+  },
+  {
+   "number": 58,
+   "value": 25.16
+  },
+  {
+   "number": 59,
+   "value": 26.6
+  }
+ ]
+}

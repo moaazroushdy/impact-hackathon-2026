@@ -1,0 +1,55 @@
+{
+ "usable_rows": 850,
+ "dropped": 150,
+ "train_n": 680,
+ "holdout_n": 170,
+ "model": "LightGBM (Optuna TPE, 5-fold CV in train)",
+ "MedAPE_pct": 23.7,
+ "within_15_pct": 34.7,
+ "within_25_pct": 54.1,
+ "log_resid_q80": 0.461,
+ "by_city": {
+  "Ain Sokhna": {
+   "n": 16,
+   "MedAPE_pct": 19.4
+  },
+  "Alexandria": {
+   "n": 34,
+   "MedAPE_pct": 28.0
+  },
+  "Cairo": {
+   "n": 13,
+   "MedAPE_pct": 40.2
+  },
+  "Madinaty": {
+   "n": 8,
+   "MedAPE_pct": 14.4
+  },
+  "Mostakbal City": {
+   "n": 9,
+   "MedAPE_pct": 23.9
+  },
+  "New Cairo": {
+   "n": 24,
+   "MedAPE_pct": 40.1
+  },
+  "New Capital": {
+   "n": 15,
+   "MedAPE_pct": 18.6
+  },
+  "North Coast": {
+   "n": 21,
+   "MedAPE_pct": 24.1
+  },
+  "Red Sea": {
+   "n": 8,
+   "MedAPE_pct": 11.3
+  },
+  "Sheikh Zayed": {
+   "n": 15,
+   "MedAPE_pct": 13.6
+  }
+ },
+ "baseline_ridge_MedAPE_pct": 23.8,
+ "note": "Holdout = real asking listings; asking != sale price. Not transaction accuracy."
+}

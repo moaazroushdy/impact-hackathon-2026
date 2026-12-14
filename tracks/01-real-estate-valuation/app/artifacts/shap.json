@@ -1,0 +1,49 @@
+{
+ "method": "SHAP TreeExplainer, mean |SHAP| on log EGP/m2",
+ "importance": [
+  {
+   "feature": "district_g",
+   "mean_abs_shap": 0.1576
+  },
+  {
+   "feature": "ptype",
+   "mean_abs_shap": 0.1467
+  },
+  {
+   "feature": "city",
+   "mean_abs_shap": 0.1256
+  },
+  {
+   "feature": "compound_g",
+   "mean_abs_shap": 0.1016
+  },
+  {
+   "feature": "log_area",
+   "mean_abs_shap": 0.0929
+  },
+  {
+   "feature": "bed_per_100m2",
+   "mean_abs_shap": 0.0624
+  },
+  {
+   "feature": "finish",
+   "mean_abs_shap": 0.0608
+  },
+  {
+   "feature": "bath",
+   "mean_abs_shap": 0.0477
+  },
+  {
+   "feature": "completion",
+   "mean_abs_shap": 0.0418
+  },
+  {
+   "feature": "bed",
+   "mean_abs_shap": 0.0212
+  },
+  {
+   "feature": "portal",
+   "mean_abs_shap": 0.0118
+  }
+ ]
+}

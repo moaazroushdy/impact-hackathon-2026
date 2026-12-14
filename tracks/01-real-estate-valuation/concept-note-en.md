@@ -43,3 +43,8 @@ LightGBM + geospatial features + wider data. No unmeasured accuracy claimed.
 certified valuation expert, product/government-contracting lead.
 **Sustainability:** annual government licence + data/model refresh subscription
 + committee training.
+
+**Update (2026-12-14):** full-stack app now in `app/` — FastAPI + Arabic RTL
+frontend, LightGBM tuned by Optuna (holdout MedAPE 23.7%, ±15% hit 34.7%),
+Google OR-Tools CP-SAT for comparable selection and budget-portfolio
+optimization, SHAP explanations, 7/7 tests passing, one-command run.
