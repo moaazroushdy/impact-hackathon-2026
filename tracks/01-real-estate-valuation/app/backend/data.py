@@ -65,7 +65,12 @@ def load_listings(rate=DISCOUNT_RATE):
                 price_cash=price * pv, years=years or 0, down=down,
                 lat=_f(r["latitude"]), lon=_f(r["longitude"]),
                 scraped=(r["scrapedAt"] or "")[:10],
-                seller=r["sellerType"] or "Unknown"))
+                seller=r["sellerType"] or "Unknown",
+                developer=r["developerName"] or "Unknown",
+                furnished=r["furnished"] or "Unknown",
+                delivery=(r["deliveryDate"] or "")[:7],
+                listed=(r["listedAt"] or "")[:10],
+                verified=r["isVerified"] or "Unknown"))
     seen, ded = set(), []
     for r in rows:
         k = (r["city"], r["ptype"], round(r["area"]), round(r["price"]))
@@ -74,37 +79,110 @@ def load_listings(rate=DISCOUNT_RATE):
             continue
         seen.add(k)
         ded.append(r)
-    for key, thr in (("district", 8), ("compound", 5)):
+    for key, thr in (("district", 8), ("compound", 5), ("developer", 5)):
         c = Counter(r[key] for r in ded)
         for r in ded:
             r[key + "_g"] = r[key] if c[r[key]] >= thr else "Other"
     return ded, dropped
 
 
-NUM_FEATURES = ["log_area", "bed", "bath", "bed_per_100m2"]
-CAT_FEATURES = ["city", "district_g", "compound_g", "ptype", "finish", "completion", "portal"]
+NUM_FEATURES = ["log_area", "area", "bed", "bath", "bed_per_100m2",
+                "bath_per_bed", "years", "down", "pv", "months_delivery",
+                "listing_age", "lat", "lon", "area_x_bed",
+                "dist0", "dist1", "dist2", "dist3", "dist4", "dist5"]
+CAT_FEATURES = ["city", "district_g", "compound_g", "ptype", "finish",
+                "completion", "portal", "developer_g", "furnished",
+                "seller", "verified"]
+TE_COLS = ["compound_g", "district_g", "developer_g", "city"]
+ANCHOR_POINTS = [(30.0444, 31.2357), (30.0074, 31.4913), (30.1219, 31.4056),
+                 (29.9869, 31.4400), (31.2001, 29.9187), (30.0131, 31.2089)]
 
 
-def feature_frame(rows):
-    """Rows -> pandas DataFrame with LightGBM-ready categorical dtypes."""
+def _hav(lat, lon, a, b):
+    if lat is None or lon is None:
+        return float("nan")
+    p = math.pi / 180
+    h = (math.sin((a - lat) * p / 2) ** 2
+         + math.cos(lat * p) * math.cos(a * p) * math.sin((lon - b) * p / 2) ** 2)
+    return 2 * 6371 * math.asin(math.sqrt(h))
+
+
+def _months_delivery(d):
+    try:
+        y, m = [int(v) for v in d[:7].split("-")]
+        return (y - 2026) * 12 + (m - 11)
+    except Exception:
+        return float("nan")
+
+
+def _listing_age(r):
+    import datetime
+    try:
+        return (datetime.date.fromisoformat(r["scraped"])
+                - datetime.date.fromisoformat(r["listed"])).days
+    except Exception:
+        return float("nan")
+
+
+def te_maps(rows, y):
+    """Smoothed target encoding from TRAIN rows only (leakage-safe)."""
+    import numpy as np
+    y = np.asarray(y, dtype=float)
+    maps = {}
+    for col in TE_COLS:
+        groups = {}
+        for r, v in zip(rows, y):
+            groups.setdefault(r.get(col, "Other"), []).append(v)
+        maps[col] = {k: (sum(v) + 10 * y.mean()) / (len(v) + 10)
+                     for k, v in groups.items()}
+        maps[col]["__global__"] = float(y.mean())
+    return maps
+
+
+def feature_frame(rows, maps=None):
+    """Rows -> pandas DataFrame. NOTE: monthly installment / dealScore /
+    pricePerSqm are deliberately excluded: derived from price = leakage."""
     import pandas as pd
     recs = []
     for r in rows:
-        recs.append(dict(
-            log_area=math.log(r["area"] / 150.0), bed=r["bed"], bath=r["bath"],
-            bed_per_100m2=r["bed"] / max(r["area"], 1) * 100,
-            **{c: r[c] for c in CAT_FEATURES}))
-    df = pd.DataFrame(recs, columns=NUM_FEATURES + CAT_FEATURES)
+        rec = dict(
+            log_area=math.log(r["area"] / 150.0), area=r["area"], bed=r["bed"],
+            bath=r["bath"], bed_per_100m2=r["bed"] / max(r["area"], 1) * 100,
+            bath_per_bed=r["bath"] / max(r["bed"], 1),
+            years=r.get("years") or 0,
+            down=r.get("down") if r.get("down") is not None else float("nan"),
+            pv=r.get("pv", 1.0),
+            months_delivery=_months_delivery(r.get("delivery") or ""),
+            listing_age=_listing_age(r),
+            lat=r.get("lat") if r.get("lat") else float("nan"),
+            lon=r.get("lon") if r.get("lon") else float("nan"),
+            area_x_bed=r["area"] * r["bed"],
+            **{c: r.get(c, "Other") for c in CAT_FEATURES})
+        for i, (a, b) in enumerate(ANCHOR_POINTS):
+            rec[f"dist{i}"] = _hav(r.get("lat"), r.get("lon"), a, b)
+        recs.append(rec)
+    cols = NUM_FEATURES + CAT_FEATURES
+    df = pd.DataFrame(recs, columns=cols)
+    if maps:
+        for col, mp in maps.items():
+            df[col + "_te"] = df[col].map(mp).fillna(mp["__global__"])
     for c in CAT_FEATURES:
         df[c] = df[c].astype("category")
     return df
 
 
 def subject_row(city, ptype, area, bed, bath, finish, completion,
-                district_g="Other", compound_g="Other", portal="PropertyFinder Egypt"):
+                district_g="Other", compound_g="Other",
+                portal="PropertyFinder Egypt", developer_g="Other",
+                furnished="Unknown", seller="Unknown", verified="Unknown",
+                years=0, down=None, delivery="", lat=None, lon=None):
+    pv = pv_factor(years, down) if years and years >= 2 else 1.0
     return dict(city=city, district_g=district_g, compound_g=compound_g,
                 portal=portal, ptype=ptype, area=area, bed=bed, bath=bath,
-                finish=finish, completion=completion)
+                finish=finish, completion=completion,
+                developer_g=developer_g, furnished=furnished, seller=seller,
+                verified=verified, years=years or 0, down=down, pv=pv,
+                delivery=delivery, listed="", scraped="", lat=lat, lon=lon)
 
 
 def comp_distance(r, area, bed, ptype):
