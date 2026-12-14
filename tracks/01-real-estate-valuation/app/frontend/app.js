@@ -18,6 +18,8 @@ async function init() {
     fill("city", m.cities, "New Cairo"); fill("ptype", m.types, "Apartment");
     fill("finish", m.finishes, "Fully Finished");
     fill("completion", m.completions, "Ready");
+    fill("district", m.districts, "Other"); fill("compound", m.compounds, "Other");
+    fill("developer", m.developers, "Other");
     const s = await api("/stats"); drawHist(s.ppm_cash_histogram);
     $("metrics").textContent =
       `دقة النموذج على Holdout حقيقي (n=${s.metrics.holdout_n}): ` +
@@ -58,7 +60,14 @@ async function predict() {
   try {
     const body = {city: $("city").value, ptype: $("ptype").value,
       area: +$("area").value, bed: +$("bed").value, bath: +$("bath").value,
-      finish: $("finish").value, completion: $("completion").value};
+      finish: $("finish").value, completion: $("completion").value,
+      district: $("district").value, compound: $("compound").value,
+      developer: $("developer").value, furnished: $("furnished").value,
+      seller: $("seller").value, installment_years: +$("years").value,
+      down_payment_pct: $("down").value ? +$("down").value : null,
+      delivery: $("delivery").value,
+      lat: $("latlon").value ? +$("latlon").value.split(",")[0] : null,
+      lon: $("latlon").value ? +$("latlon").value.split(",")[1] : null};
     const r = await api("/predict", {method: "POST",
       headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
     const maxShap = Math.max(...r.shap_top_factors.map(f => Math.abs(f.shap_log)), .01);
