@@ -1,0 +1,45 @@
+========================================================================
+قيمة QIMA — تقدير استرشادي | Indicative valuation (SYNTHETIC demo data)
+Subject: 150 m2 residential in New Cairo (التجمع), age 5y, finished, floor 3
+Market value : 7,721,668 EGP  (51,478 EGP/m2 cash-equivalent)
+80% interval : 6,681,133 – 8,924,258 EGP | Confidence B (sigma 0.113)
+Rental value : 30,887 EGP/month (gross yield 4.8%)
+Blend: hedonic 49,821 + comparables 52,874 EGP/m2 | tier: same zone + use (n=8)
+Source/date  : synthetic-seed42 (demo only) / 2026-12-01
+
+Top factors (log contribution):
+  intercept                          +10.957
+  age/10y                            -0.061
+  dist_metro_km                      -0.060
+  dist_school_km                     -0.024
+  floor/10                           +0.009
+  log(area/140)                      -0.004
+
+Comparables (installment list prices converted to present value):
+  #1262  New Cairo (التجمع)               152m2 age 7.3 list  62,496 (0y) -> cash  62,496 EGP/m2 [synthetic-seed42 2026-12-01]
+  #1261  New Cairo (التجمع)               150m2 age 3.7 list  52,364 (0y) -> cash  52,364 EGP/m2 [synthetic-seed42 2026-12-01]
+  #2325  New Cairo (التجمع)               135m2 age 5.3 list  57,260 (0y) -> cash  57,260 EGP/m2 [synthetic-seed42 2026-12-01]
+  #959   New Cairo (التجمع)               137m2 age 8.8 list  69,931 (7y) -> cash  42,642 EGP/m2 [synthetic-seed42 2026-12-01]
+  #749   New Cairo (التجمع)               142m2 age 1.2 list  95,256 (10y) -> cash  49,175 EGP/m2 [synthetic-seed42 2026-12-01]
+  #2081  New Cairo (التجمع)               129m2 age   1 list  92,894 (5y) -> cash  64,162 EGP/m2 [synthetic-seed42 2026-12-01]
+  #353   New Cairo (التجمع)               177m2 age 8.4 list  98,881 (10y) -> cash  51,046 EGP/m2 [synthetic-seed42 2026-12-01]
+  #1326  New Cairo (التجمع)               180m2 age 3.8 list  77,546 (7y) -> cash  47,285 EGP/m2 [synthetic-seed42 2026-12-01]
+
+Price map — homogeneous zones, avg cash EGP/m2 by use (n>=5):
+  zone                   | residential            | commercial             | admin                  | industrial             | hotel                  | land                  
+  New Cairo (التجمع)     | 48,896                 | 88,149                 | 66,149                 | 25,911                 | 80,358                 | 26,834                
+  Nasr City (مدينة نصر)  | 27,194                 | 46,119                 | 37,070                 | 14,195                 | 41,283                 | 14,221                
+  Maadi (المعادي)        | 29,240                 | 53,597                 | 42,617                 | 15,668                 | 50,729                 | 15,534                
+  Zamalek (الزمالك)      | 57,527                 | 106,569                | 80,897                 | —                      | —                      | 30,946                
+  New Capital (العاصمة ا | 40,760                 | 74,054                 | 54,882                 | 22,535                 | 64,675                 | 20,649                
+  6th of October (٦ أكتو | 32,432                 | 59,668                 | 42,015                 | 17,309                 | 48,796                 | 17,048                
+  Sheikh Zayed (الشيخ زا | 44,577                 | 76,747                 | 59,518                 | 23,208                 | —                      | 23,237                
+  Alexandria Smouha (سمو | 33,400                 | 60,808                 | 48,294                 | 18,886                 | 54,232                 | 16,723                
+  Mansoura (المنصورة)    | 21,141                 | 39,291                 | 25,774                 | 9,204                  | —                      | 11,343                
+  Tanta (طنطا)           | 18,130                 | 29,050                 | 21,194                 | 9,060                  | —                      | 9,553                 
+  Assiut (أسيوط)         | 14,564                 | 26,721                 | 20,733                 | —                      | —                      | 8,161                 
+  Luxor (الأقصر)         | 18,722                 | 32,656                 | 21,613                 | —                      | —                      | —                     
+
+Installment PV check: 8y plan factor = 0.575 (nominal 100 -> PV 57.5)
+SELFTEST: {"holdout_n": 300, "MedAPE_%": 8.5, "within_15_%": 76.3, "note": "synthetic holdout — sanity check only, not real-world accuracy"}
+Wrote report.html
