@@ -63,3 +63,23 @@ background-size:200% 100%;animation:shimmer 1.2s infinite}
 tr{transition:background .12s ease}tbody tr:hover,tr:hover{background:#ffffff08}
 @media(prefers-reduced-motion:reduce){
 *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* --- clarity layer: required/optional, price-now, explanation --- */
+.formhead{margin:20px 0 4px;font-size:16px;color:var(--gold)}
+.req{background:#4ade8022;color:var(--ok);border:1px solid #4ade8066;
+border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.opt{background:#e8c76622;color:var(--gold);border:1px solid #e8c76666;
+border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.impact{color:var(--mut);font-size:11px}
+.qualitybox{margin-top:16px;background:#0e0e14;border:1px solid var(--line);
+border-radius:14px;padding:14px}
+.pricelabel{font-size:19px;font-weight:800;color:var(--txt);margin-bottom:6px}
+.rangebar{position:relative;height:14px;border-radius:99px;margin:18px 0 8px;
+background:linear-gradient(90deg,#ff6b5e88,var(--gold2),#4ade8088)}
+.rangebar i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;
+background:#fff;box-shadow:0 0 0 2px #0009}
+.formula{direction:rtl;background:#0e0e14;border:1px dashed var(--gold2);
+border-radius:12px;padding:12px 14px;font-weight:800;color:var(--gold);
+font-size:16px;margin:8px 0}
+.step{line-height:1.85;margin:6px 0;font-size:14.5px}
+.step.missing{color:#f0d9a8}
