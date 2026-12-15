@@ -31,7 +31,7 @@ async function init() {
       s.cities.map(c => `<tr><td>${c.city}</td><td>${c.n}</td>` +
         `<td>${fmt(c.median_list_ppm)}</td><td>${fmt(c.median_cash_ppm)}</td>` +
         `<td>${c.installment_share_pct}%</td></tr>`).join("");
-    loadDrivers(); loadValidation();
+    loadDrivers(); loadValidation(); liveQuality();
     await predict();
     if (new URLSearchParams(location.search).get("demo") === "optimize") {
       await optimize();
@@ -54,6 +54,33 @@ function drawHist(hist) {
     x.fillText((h.from_ppm / 1000) + "k", i * w + w / 2, c.height - 14);
   });
 }
+
+const FEATURE_AR={city:"المدينة",ptype:"نوع العقار",area:"المساحة",bed:"الغرف",
+bath:"الحمّامات",finish:"التشطيب",completion:"جاهز/تحت الإنشاء",
+district_g:"الحي",compound_g:"الكمبوند",developer_g:"المطوّر",
+furnished:"مفروش",seller:"البائع",installment_years:"سنوات التقسيط",
+down_payment_pct:"المقدم %",months_to_delivery:"شهور حتى التسليم",
+lat:"الموقع",lon:"الموقع",ppm_list:"سعر القائمة"};
+const featureAr=f=>FEATURE_AR[f]||f.replace(/_te$|_g$/,"").replaceAll("_"," ");
+function liveQuality(){
+  const opt=[["district","Other",12],["compound","Other",18],["developer","Other",7],
+    ["furnished","Unknown",3],["seller","Unknown",7]];
+  let got=62; // required fields weight share of the backend score
+  opt.forEach(([id,neutral,w])=>{ if($(id).value!==neutral) got+=w; });
+  if($("delivery").value) got+=7;
+  if($("latlon").value.includes(",")) got+=7;
+  if(+$("years").value===0||$("down").value) got+=12;
+  const score=Math.min(100,Math.round(got/1.35));
+  $("qualityScore").textContent=score+"%";
+  $("qualityBar").style.width=score+"%";
+  $("qualityHint").textContent = $("compound").value==="Other"
+    ? "أهم إضافة دلوقتي: اختر الكمبوند — بدونه النطاق أوسع بكتير."
+    : score>=85 ? "بيانات قوية: التقدير في أضيق نطاق متاح."
+    : "كل ما تملا اختياري، النطاق يضيق والثقة تعلى.";
+}
+["district","compound","developer","furnished","seller","delivery","latlon","years","down"]
+  .forEach(id=>document.addEventListener("change",e=>{if(e.target.id===id)liveQuality();}));
+
 async function predict() {
   $("predictBtn").disabled = true; $("err").textContent = "";
   $("resultCard").innerHTML = '<h2>جارٍ حساب القيمة والدليل…</h2><div class="skeleton" role="status" aria-label="جارٍ التحميل"></div>';
@@ -71,30 +98,49 @@ async function predict() {
     const r = await api("/predict", {method: "POST",
       headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
     const maxShap = Math.max(...r.shap_top_factors.map(f => Math.abs(f.shap_log)), .01);
+    const q=r.input_quality, ex=r.explanation;
+    const lo=r.interval_80_egp[0], hi=r.interval_80_egp[1];
+    const pos=Math.min(96,Math.max(4,100*(r.value_egp-lo)/(hi-lo)));
     $("resultCard").innerHTML = `
-      <h2>القيمة السوقية الاسترشادية — ${r.city} • ${r.ptype} • ${r.area} م²</h2>
+      <div class="pricelabel">💰 سعر عقارك دلوقتي — ${r.city} • ${r.ptype} • ${r.area} م²</div>
       <div class="big" id="bigValue" aria-live="polite">0 ج.م</div>
+      <div class="mut">تقدير استرشادي بسعر نقدي مكافئ (كاش)، مش سعر تقسيط اسمي.</div>
+      <div class="rangebar" role="img" aria-label="نطاق السعر المتوقع">
+        <i style="inset-inline-start:${pos}%"></i></div>
+      <div class="factor"><span>${fmt(lo)} ج.م</span>
+        <span>النطاق المتوقع بثقة 80%</span><span>${fmt(hi)} ج.م</span></div>
       <div class="kpis">
-        <div class="kpi"><span>سعر المتر نقدي مكافئ</span><b>${fmt(r.ppm_cash)} ج.م</b></div>
-        <div class="kpi"><span>فترة 80%</span><b>${fmt(r.interval_80_egp[0])} – ${fmt(r.interval_80_egp[1])}</b></div>
-        <div class="kpi"><span>درجة الثقة / الأدلة</span><b>${r.confidence_grade} • n=${r.pool_n}</b></div>
-        <div class="kpi"><span>إيجار استرشادي/شهر</span><b>${fmt(r.rental.monthly_egp)} ج.م</b></div>
+        <div class="kpi"><span>سعر المتر نقدي</span><b>${fmt(r.ppm_cash)} ج.م</b></div>
+        <div class="kpi"><span>درجة الثقة ${r.confidence_grade}</span>
+          <b style="font-size:15px;line-height:1.6">${r.confidence.meaning_ar}</b></div>
+        <div class="kpi"><span>اكتمال بياناتك</span><b>${q.score_pct}%</b></div>
+        <div class="kpi"><span>عقارات مشابهة قارنّا بيها</span><b>8 من ${r.pool_n}</b></div>
       </div>
-      <p class="mut">المزج: نموذج ${fmt(r.blend.model_ppm)} ج.م/م² + وسيط مقارنات
-      ${fmt(r.blend.comparables_median_ppm)} ج.م/م² (${r.blend.weights}).
-      اختيار المقارنات: ${r.comparables_solver}. ${r.rental.note}</p>
-      <h3>أهم العوامل (SHAP)</h3>
-      ${r.shap_top_factors.map(f => `<div class="factor"><span>${f.feature}</span>
-        <span class="${f.shap_log >= 0 ? "up" : "down"}">${f.shap_log >= 0 ? "▲ يرفع" : "▼ يخفض"} ${Math.abs(f.shap_log)}</span></div>
+      <h3>🧮 ${ex.headline_ar}</h3>
+      <div class="formula">${ex.formula_ar}</div>
+      ${ex.steps_ar.map(t=>`<p class="step">${t}</p>`).join("")}
+      <p class="mut">${ex.accuracy_ar}</p>
+      <h3>📋 البيانات اللي استخدمناها واللي ناقصة</h3>
+      <p class="step">✅ عندنا: ${q.provided.map(x=>x.label_ar).join("، ")}</p>
+      ${q.missing.length?`<p class="step">⚠️ ناقص وبيوسّع النطاق:</p>
+        ${q.missing.map(x=>`<p class="step missing">• <b>${x.label_ar}</b>
+          (تأثير ${x.impact_ar}) — ${x.effect_ar}</p>`).join("")}`
+        :`<p class="step">🎉 مفيش بيانات ناقصة مؤثرة.</p>`}
+      <p class="mut">${q.verdict_ar}</p>
+      <h3>أهم العوامل اللي حرّكت السعر</h3>
+      ${r.shap_top_factors.map(f => `<div class="factor"><span>${featureAr(f.feature)}</span>
+        <span class="${f.shap_log >= 0 ? "up" : "down"}">${f.shap_log >= 0 ? "▲ يرفع" : "▼ يخفض"}</span></div>
         <div class="bar"><i style="width:${100 * Math.abs(f.shap_log) / maxShap}%"></i></div>`).join("")}
-      <h3>المقارنات الحقيقية المختارة بـ OR-Tools</h3>
+      <h3>العقارات الحقيقية اللي قارنّا بيها</h3>
       <div class="scroll"><table><tr><th>المصدر</th><th>المكان</th><th>م²</th>
       <th>قائمة/م²</th><th>تقسيط</th><th>نقدي/م²</th><th>تاريخ</th></tr>
       ${r.comparables.map(c => `<tr><td>${c.portal}</td><td>${c.city} / ${c.compound}</td>
         <td>${fmt(c.area)}</td><td>${fmt(c.ppm_list)}</td>
         <td>${c.years ? c.years + " سنة" : "كاش"}</td>
         <td>${fmt(c.ppm_cash)}</td><td>${c.scraped}</td></tr>`).join("")}</table></div>
-      <p class="mut">${r.disclaimer}</p>`;
+      <p class="mut">إيجار استرشادي ${fmt(r.rental.monthly_egp)} ج.م/شهر
+      (افتراض عائد 5.5%). ${r.disclaimer}</p>
+      <p class="mut">🔮 سعر المستقبل والمحاكاة تحت — ثانوي، الأهم سعر دلوقتي فوق.</p>`;
     renderForecast(r.forecast_5y); countUp(r.value_egp);
   } catch (e) { $("err").textContent = e.message; }
   $("predictBtn").disabled = false;
