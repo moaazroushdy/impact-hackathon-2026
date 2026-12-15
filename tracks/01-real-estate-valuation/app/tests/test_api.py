@@ -182,3 +182,31 @@ def test_installment_vs_cash_breakdown():
     pv_sum = (pay["down_payment"]["pv_egp"] + pay["delivery_payment"]["pv_egp"]
               + pay["installments"]["pv_egp"])
     assert abs(pv_sum - pay["cash_equivalent_egp"]) < 0.01 * pay["cash_equivalent_egp"]
+
+
+def test_completeness_layer():
+    base = dict(city="New Cairo", ptype="Apartment", area=150, bed=3, bath=2)
+    with client:
+        cash = client.post("/predict", json=base).json()
+        inst = client.post("/predict", json={**base, "installment_years": 8,
+            "down_payment_pct": 10, "payments_per_year": 4,
+            "brokerage_pct": 2.5, "registration_pct": 1.5,
+            "annual_maintenance_egp": 60000,
+            "utilities": "Full", "facade": "Premium",
+            "layout_efficiency": "Excellent"}).json()
+        meta = client.get("/meta").json()
+        variables = client.get("/variables").json()
+    # cash value invariant to financing choice (utilities etc. aside,
+    # compare same property cash vs installment separately)
+    with client:
+        same_inst = client.post("/predict", json={**base,
+            "installment_years": 8, "down_payment_pct": 10}).json()
+    assert same_inst["value_egp"] == cash["value_egp"]
+    assert inst["value_egp"] > cash["value_egp"]  # utilities/facade/layout
+    assert inst["acquisition"]["total_cash_to_own_egp"] > inst["value_egp"]
+    assert inst["payment"]["installments"]["payments_per_year"] == 4
+    assert inst["sanity"]["pool_median_ppm"] > 0
+    assert len(inst["negotiation_scenarios"]) == 4
+    assert inst["sensitivity"]
+    assert meta["by_city"]["New Cairo"]["compounds"]
+    assert len(variables["groups"]) == 6
