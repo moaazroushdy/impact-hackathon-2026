@@ -112,6 +112,16 @@ class PredictIn(BaseModel):
     delivery_payment_pct: float = Field(default=0, ge=0, le=60)
     maintenance_deposit_pct: float = Field(default=0, ge=0, le=30)
     installment_interest_pct: float = Field(default=0, ge=0, le=60)
+    payments_per_year: int = Field(default=12, ge=1, le=12)
+    # condition / services micro-variables (labelled assumptions)
+    utilities: str = "Unknown"      # Full/Partial/None (gas/electric/water/net)
+    facade: str = "Unknown"         # Premium/Good/Poor
+    layout_efficiency: str = "Unknown"  # Excellent/Good/Wasteful
+    ceiling_height_m: float | None = Field(default=None, ge=2, le=8)
+    # total acquisition cost inputs (editable assumptions, not legal advice)
+    brokerage_pct: float = Field(default=0, ge=0, le=10)
+    registration_pct: float = Field(default=0, ge=0, le=10)
+    annual_maintenance_egp: float = Field(default=0, ge=0, le=10_000_000)
 
 
 class ForecastIn(BaseModel):
@@ -214,6 +224,19 @@ def _input_quality(body: PredictIn):
               body.maid_room, body.driver_room, body.main_road,
               body.garden_area > 0, bool(body.land_area)]), "متوسط",
          "الناصية والبول الخاص والحديقة علاوات حقيقية في السوق."),
+        ("legal_status", "الوضع القانوني", body.legal_status != "Unknown",
+         "عالي", "مسجل شهر عقاري غير عقد ابتدائي غير نزاع؛ فرق سعري حقيقي."),
+        ("maintenance", "حالة الصيانة والمبنى",
+         body.maintenance != "Unknown", "متوسط",
+         "الصيانة الضعيفة خصم مباشر ومصروف قادم."),
+        ("utilities", "المرافق (غاز/كهرباء/مياه/نت)",
+         body.utilities != "Unknown", "متوسط",
+         "غياب مرافق أساسية يخصم ويؤخر السكن."),
+        ("sea_position", "الصف/المسافة من البحر (ساحلي)",
+         body.city not in ("North Coast", "Red Sea", "Ain Sokhna")
+         or body.sea_row is not None or body.distance_sea_m is not None
+         or body.view in ("Beachfront", "Sea"), "عالي",
+         "في الساحل الصف من البحر أكبر عامل منفرد في السعر."),
     ]
     weights = {"عالي جداً": 18, "عالي": 12, "متوسط": 7, "منخفض": 3}
     total = sum(weights[c[3]] for c in checks)
@@ -261,6 +284,13 @@ def meta():
             new_capital_villas=city_type[("New Capital", "Villa")],
             note_ar="لا يوجد سقف للسعر في التقييم؛ أغلى إعلان في "
                     "المصدر نفسه فوق 100 مليون جنيه."),
+        by_city={c: dict(
+            districts=sorted({r["district_g"] for r in rows if r["city"] == c}),
+            compounds=sorted({r["compound_g"] for r in rows if r["city"] == c}),
+            developers=sorted({r["developer_g"] for r in rows if r["city"] == c}),
+            types=sorted({r["ptype"] for r in rows if r["city"] == c}),
+            n=sum(1 for r in rows if r["city"] == c))
+            for c in sorted({r["city"] for r in rows})},
         finishes=sorted({r["finish"] for r in rows}),
         completions=sorted({r["completion"] for r in rows}),
         districts=sorted({r["district_g"] for r in rows}),
@@ -275,8 +305,8 @@ def predict(body: PredictIn):
                           body.bath, body.finish, body.completion,
                           district_g=body.district, compound_g=body.compound,
                           developer_g=body.developer, furnished=body.furnished,
-                          seller=body.seller, years=body.installment_years,
-                          down=body.down_payment_pct, delivery=body.delivery,
+                          seller=body.seller, years=0,  # cash value is invariant to buyer financing
+                          down=None, delivery=body.delivery,
                           lat=body.lat, lon=body.lon)
     model_ppm, X = _predict_ppm(subject)
     tier, pool = comp_pool(STATE["rows"], body.city, body.ptype)
@@ -352,9 +382,56 @@ def predict(body: PredictIn):
         delivery_months=None if dm != dm else max(0, int(dm)),
         delivery_payment_pct=body.delivery_payment_pct,
         maintenance_deposit_pct=body.maintenance_deposit_pct,
-        annual_interest_pct=body.installment_interest_pct)
+        annual_interest_pct=body.installment_interest_pct,
+        payments_per_year=body.payments_per_year)
+    pool_ppms = sorted(c["ppm_cash"] for c in pool)
+    pool_median = statistics.median(pool_ppms)
+    percentile = round(100 * sum(1 for v in pool_ppms if v <= ppm)
+                       / max(1, len(pool_ppms)))
+    sanity = dict(pool_median_ppm=round(pool_median),
+                  subject_ppm=round(ppm), percentile=percentile,
+                  vs_median_pct=round(100 * (ppm / pool_median - 1), 1),
+                  verdict_ar=("سعر متر أعلى بكثير من وسيط العينة: تحقق من "
+                              "الفيو/الكمبوند/المساحة" if percentile >= 90 else
+                              "سعر متر أقل بكثير من وسيط العينة: تحقق من "
+                              "القانوني/التشطيب/البيانات" if percentile <= 10 else
+                              "سعر المتر داخل النطاق المعتاد لعينة المقارنة"))
+    brokerage = value * body.brokerage_pct / 100
+    registration = value * body.registration_pct / 100
+    maint_pv_10y = sum(body.annual_maintenance_egp / 1.18 ** y
+                       for y in range(1, 11))
+    acquisition = dict(
+        cash_price_egp=round(value), brokerage_pct=body.brokerage_pct,
+        brokerage_egp=round(brokerage), registration_pct=body.registration_pct,
+        registration_egp=round(registration),
+        maintenance_deposit_egp=payment.get("maintenance_deposit", {}).get("egp", 0),
+        annual_maintenance_egp=round(body.annual_maintenance_egp),
+        annual_maintenance_pv_10y_egp=round(maint_pv_10y),
+        total_cash_to_own_egp=round(value + brokerage + registration),
+        note_ar="عمولة/تسجيل افتراضات قابلة للتعديل وليست استشارة قانونية؛ "
+                "وديعة الصيانة والصيانة السنوية التزامات فوق السعر.")
+    negotiation = [dict(discount_pct=d, price_egp=round(value * (1 - d / 100)))
+                   for d in (0, 3, 5, 8)]
+    # sensitivity: what single changes would do (premium layer only)
+    sens = []
+    for field, label, upd in [
+            ("corner", "لو ناصية", dict(corner=True)),
+            ("orientation", "لو بحري", dict(orientation="Bahari")),
+            ("floor", "لو دور 3 (الأمثل)", dict(floor=3)),
+            ("view", "لو فيو حديقة", dict(view="Garden")),
+            ("legal", "لو مسجل شهر عقاري", dict(legal_status="Registered")),
+            ("pool", "لو بول خاص", dict(private_pool=True))]:
+        m2, _, _ = premium_adjustments(body.model_copy(update=upd))
+        delta = base_ppm * body.area * (m2 - mult)
+        if abs(delta) >= 1000:
+            sens.append(dict(field=field, label_ar=label,
+                             delta_egp=round(delta),
+                             new_value_egp=round(value + delta)))
     return dict(
-        payment=payment,
+        payment=payment, acquisition=acquisition, sanity=sanity,
+        negotiation_scenarios=negotiation, sensitivity=sens,
+        model_only_value_egp=round(model_ppm * mult * body.area + extras_egp),
+        comparables_only_value_egp=round(comp_ppm * mult * body.area + extras_egp),
         city=body.city, ptype=body.ptype, area=body.area,
         value_egp=round(value), price_now_egp=round(value),
         ppm_cash=round(ppm),
@@ -381,6 +458,41 @@ def predict(body: PredictIn):
                          "no rent rows in source data (Phase 2)."),
         forecast_5y=run_forecast(value, 5, body.city),
         disclaimer="Indicative only: trained on asking prices, not transactions.")
+
+
+@app.get("/variables")
+def variables():
+    """Full price-variable catalog: what is modelled, assumed, or missing."""
+    return dict(groups=[
+        dict(group_ar="الموقع", modelled=["المدينة", "الحي", "الكمبوند",
+             "المطور", "إحداثيات ومسافات لمحاور"],
+             assumed=["كمبوند/حي/مدينة جديدة", "قرب خدمات", "قرب مواصلات",
+                      "ضوضاء", "عرض شارع", "طريق رئيسي"],
+             missing=["قرب مدرسة بعينها", "فيضان/صرف", "مشاريع مستقبلية مؤكدة"]),
+        dict(group_ar="الوحدة", modelled=["النوع", "المساحة", "غرف", "حمام",
+             "تشطيب", "جاهز/تحت الإنشاء", "مفروش", "بائع", "تسليم"],
+             assumed=["ناصية", "مميز", "فيو", "بحري/قبلي", "بلكونة", "دور 2-4",
+                      "أرضي/أخير", "أسانسير", "حديقة", "أرض", "بول", "روف",
+                      "بدروم", "مربية/سائق", "جراج", "مخزن", "حصة أرض",
+                      "مرافق", "واجهة", "كفاءة توزيع", "ارتفاع سقف"],
+             missing=["حالة سباكة/كهرباء داخلية", "عزل صوت/حرارة مقاس"]),
+        dict(group_ar="المبنى والقانون", modelled=[],
+             assumed=["عمر مبنى", "صيانة", "مسجل/عقد/نزاع", "خدمات كمبوند"],
+             missing=["رخصة/مخالفات تفصيلية", "اتحاد ملاك وديون صيانة"]),
+        dict(group_ar="الساحل", modelled=["مدينة ساحلية", "نوع شاليه/فيلا"],
+             assumed=["صف أول بحر", "صف من البحر", "مسافة للبحر", "لاجون"],
+             missing=["حق انتفاع شاطئ", "موسمية تشغيل/إيجار فعلي"]),
+        dict(group_ar="المال", modelled=["تقسيط الإعلانات محول لقيمة حاضرة"],
+             assumed=["مقدم", "دفعة استلام", "وديعة صيانة", "فائدة",
+                      "عدد دفعات/سنة", "عمولة", "تسجيل", "صيانة سنوية",
+                      "خصم تفاوض سيناريوهات"],
+             missing=["ضرائب/رسوم محدثة رسمياً", "تمويل عقاري بنكي فعلي"]),
+        dict(group_ar="السوق والزمن", modelled=["تاريخ إعلان", "عمر إعلان",
+             "منصة", "موثق"],
+             assumed=["سيناريوهات مستقبل", "مونت كارلو"],
+             missing=["صفقات منفذة", "مؤشر رسمي منشور", "عرض/طلب حي"]),
+    ], accuracy_note_ar="المتغيرات الافتراضية معلنة بنسبها في كل نتيجة؛ "
+                        "لا تُقدَّم كمتعلمة من البيانات.")
 
 
 @app.get("/comparables")
@@ -583,6 +695,27 @@ INDEX_SHELL = """<!DOCTYPE html>
 <div><label>حصة الأرض</label><select id="landShare"><option value="Unknown">غير محدد</option>
 <option value="High">كبيرة</option><option value="Normal">عادية</option></select></div>
 <div><label><input type="checkbox" id="storage" style="width:auto"> مخزن خاص</label></div></div>
+<h3 class="formhead">٥) مرافق وتكلفة امتلاك كاملة <span class="opt">اختياري</span></h3>
+<div class="row">
+<div><label>المرافق</label><select id="utilities"><option value="Unknown">غير محدد</option>
+<option value="Full">كاملة غاز/كهرباء/مياه/نت</option><option value="Partial">جزئية</option>
+<option value="None">بدون مرافق</option></select></div>
+<div><label>الواجهة</label><select id="facade"><option value="Unknown">غير محدد</option>
+<option value="Premium">مميزة</option><option value="Good">جيدة</option>
+<option value="Poor">ضعيفة</option></select></div>
+<div><label>التوزيع الداخلي</label><select id="layoutEff"><option value="Unknown">غير محدد</option>
+<option value="Excellent">ممتاز بلا هدر</option><option value="Good">جيد</option>
+<option value="Wasteful">مهدر</option></select></div></div>
+<div class="row">
+<div><label>ارتفاع السقف م</label><input id="ceilingH" type="number" step="0.1" placeholder="3.0" min="2" max="8"></div>
+<div><label>دفعات التقسيط/سنة</label><select id="payFreq">
+<option value="12">شهري 12</option><option value="4">ربع سنوي 4</option>
+<option value="2">نصف سنوي 2</option><option value="1">سنوي 1</option></select></div>
+<div><label>صيانة سنوية ج.م</label><input id="annualMaint" type="number" value="0" min="0"></div></div>
+<div class="row">
+<div><label>عمولة % (افتراض قابل للتعديل)</label><input id="brokeragePct" type="number" value="2.5" step="0.5" min="0" max="10"></div>
+<div><label>تسجيل % (افتراض قابل للتعديل)</label><input id="registrationPct" type="number" value="1.5" step="0.5" min="0" max="10"></div>
+<div><label>كتالوج كل المتغيرات</label><input type="text" value="/variables" disabled></div></div>
 <div class="qualitybox"><div class="factor"><span>اكتمال البيانات</span>
 <b id="qualityScore">—</b></div><div class="bar"><i id="qualityBar" style="width:0%"></i></div>
 <div class="mut" id="qualityHint">كل ما تملا اختياري، النطاق يضيق.</div></div>
