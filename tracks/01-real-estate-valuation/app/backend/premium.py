@@ -210,6 +210,27 @@ def premium_adjustments(body):
         elif d >= 1500 and body.city in ("North Coast", "Red Sea", "Ain Sokhna"):
             add("distance_sea", "بعيد عن البحر 1.5كم+", -0.03, "يفقد ميزة الساحل.")
 
+    UTIL = {"Full": (0.01, "مرافق كاملة (غاز/كهرباء/مياه/نت)"),
+            "Partial": (-0.02, "مرافق جزئية"),
+            "None": (-0.05, "بدون مرافق أساسية")}
+    if getattr(body, "utilities", "Unknown") in UTIL:
+        pct, label = UTIL[body.utilities]
+        add("utilities", label, pct, "جاهزية السكن الفعلي.")
+    FAC = {"Premium": (0.02, "واجهة مميزة"), "Poor": (-0.03, "واجهة ضعيفة/مهملة")}
+    if getattr(body, "facade", "Unknown") in FAC:
+        pct, label = FAC[body.facade]
+        add("facade", label, pct, "الانطباع وإعادة البيع.")
+    LAY = {"Excellent": (0.02, "توزيع داخلي ممتاز بلا هدر"),
+           "Wasteful": (-0.03, "توزيع مهدر للمساحة")}
+    if getattr(body, "layout_efficiency", "Unknown") in LAY:
+        pct, label = LAY[body.layout_efficiency]
+        add("layout", label, pct, "نفس المساحة بقيمة استخدام مختلفة.")
+    ch = getattr(body, "ceiling_height_m", None)
+    if ch is not None and ch >= 3.2:
+        add("ceiling", f"ارتفاع سقف {ch:g}م", 0.01, "إحساس اتساع وتهوية.")
+    elif ch is not None and ch < 2.6:
+        add("ceiling", f"ارتفاع سقف منخفض {ch:g}م", -0.02, "ضيق بصري وحراري.")
+
     raw = 1.0
     for a in adj:
         raw *= 1 + a["pct"] / 100.0
