@@ -121,6 +121,56 @@ def _shap_top(X, n=6):
         return [dict(feature="unavailable", shap_log=0, direction=str(exc)[:80])]
 
 
+def _input_quality(body: PredictIn):
+    """What the user gave us, what is missing, and why each gap matters.
+
+    Required fields always arrive (validated); optional fields left at
+    their neutral default are reported as missing so the UI can show the
+    user exactly which extra datum would sharpen the price.
+    """
+    checks = [
+        ("city", "المدينة", True, "عالي", "الموقع هو أقوى محدد لسعر المتر."),
+        ("ptype", "نوع العقار", True, "عالي", "شقة وفيلا وشاليه لكل منها سوق مختلف."),
+        ("area", "المساحة", True, "عالي", "السعر الكلي = سعر المتر × المساحة."),
+        ("bed", "عدد الغرف", True, "متوسط", "يفرّق بين وحدات بنفس المساحة."),
+        ("bath", "عدد الحمّامات", True, "منخفض", "مؤشر مستوى وتجهيز."),
+        ("finish", "التشطيب", True, "عالي", "فرق كبير بين طوب أحمر وسوبر لوكس."),
+        ("completion", "جاهز أم تحت الإنشاء", True, "عالي",
+         "الجاهز أغلى من الاستلام المستقبلي عادة."),
+        ("district", "الحي", body.district != "Other", "عالي",
+         "بدونه نستخدم متوسط المدينة كلها بدل حيّك بالظبط."),
+        ("compound", "الكمبوند", body.compound != "Other", "عالي جداً",
+         "بدونه لا نعرف علاوة الكمبوند؛ خطأ الكمبوندات غير المعروفة 29.2%."),
+        ("developer", "المطوّر", body.developer != "Other", "متوسط",
+         "اسم المطوّر يحمل علاوة سمعة وتسليم."),
+        ("delivery", "تاريخ التسليم", bool(body.delivery), "متوسط",
+         "كلما تأخر التسليم قلّت القيمة الحاضرة."),
+        ("installment", "شروط التقسيط",
+         body.installment_years == 0 or body.down_payment_pct is not None,
+         "عالي", "سعر التقسيط أعلى اسمياً؛ نحوّله لقيمة نقدية حاضرة."),
+        ("furnished", "مفروش؟", body.furnished != "Unknown", "منخفض",
+         "الفرش يرفع القيمة خاصة في الساحلي."),
+        ("seller", "البائع (مطوّر/ريسيل)", body.seller != "Unknown", "متوسط",
+         "الريسيل غالباً أرخص من سعر المطوّر."),
+        ("latlon", "الموقع الدقيق (إحداثيات)",
+         body.lat is not None and body.lon is not None, "متوسط",
+         "القرب من المحاور والخدمات يحرّك السعر داخل نفس الحي."),
+    ]
+    weights = {"عالي جداً": 18, "عالي": 12, "متوسط": 7, "منخفض": 3}
+    total = sum(weights[c[3]] for c in checks)
+    got = sum(weights[c[3]] for c in checks if c[2])
+    provided = [dict(field=c[0], label_ar=c[1], impact_ar=c[3])
+                for c in checks if c[2]]
+    missing = [dict(field=c[0], label_ar=c[1], impact_ar=c[3],
+                    effect_ar=c[4]) for c in checks if not c[2]]
+    score = round(100 * got / total)
+    verdict = ("بيانات قوية: التقدير في أضيق نطاق متاح" if score >= 85 else
+               "بيانات جيدة: إضافة الناقص تضيّق النطاق" if score >= 65 else
+               "بيانات أساسية فقط: النطاق واسع، أضف الكمبوند والحي أولاً")
+    return dict(score_pct=score, verdict_ar=verdict,
+                provided=provided, missing=missing)
+
+
 @app.get("/health")
 def health():
     return dict(status="ok", usable_listings=len(STATE["rows"]),
@@ -163,9 +213,43 @@ def predict(body: PredictIn):
     q = STATE["q80"] * widen
     lo, hi = ppm * math.exp(-q), ppm * math.exp(q)
     value = ppm * body.area
+    quality = _input_quality(body)
+    grade_meaning = {
+        "A": "أدلة قوية: مقارنات كثيرة من نفس المدينة والنوع",
+        "B": "أدلة جيدة: نفس المدينة والنوع لكن عينة أصغر",
+        "C": "أدلة محدودة: اضطررنا لتوسيع نوع العقار",
+        "D": "أدلة ضعيفة: عينة صغيرة، النطاق واسع عمداً",
+    }[grade]
+    explanation = dict(
+        headline_ar="السعر ده اتحدد إزاي؟",
+        steps_ar=[
+            f"١) النموذج (Ensemble من 3 موديلات) قدّر سعر المتر "
+            f"{round(model_ppm):,} ج.م من مواصفات عقارك و850 إعلانًا حقيقيًا.",
+            f"٢) اخترنا 8 عقارات حقيقية مشابهة بـ OR-Tools، ووسيط سعر مترها "
+            f"النقدي {round(comp_ppm):,} ج.م (أسعار التقسيط محوّلة لقيمة "
+            f"نقدية حاضرة بخصم 18% حتى نقارن كاش بكاش).",
+            f"٣) سعر المتر النهائي = نصف النموذج + نصف المقارنات = "
+            f"{round(ppm):,} ج.م/م².",
+            f"٤) السعر الكلي دلوقتي = {round(ppm):,} × {body.area:g} م² = "
+            f"{round(value):,} ج.م.",
+            "٥) النطاق حوله فاصل ثقة 80% معايَر على بيانات لم يرها النموذج؛ "
+            "اتساعه يعكس نقص الأدلة لا خطأ حسابيًا.",
+        ],
+        formula_ar=f"({round(model_ppm):,} + {round(comp_ppm):,}) ÷ 2 × "
+                   f"{body.area:g} م² = {round(value):,} ج.م",
+        accuracy_ar=(
+            f"دقة مقاسة على 170 إعلانًا لم يرها النموذج: وسيط الخطأ "
+            f"{STATE['metrics']['MedAPE_pct']}%، وداخل ±25% في "
+            f"{STATE['metrics']['within_25_pct']}% من الحالات. "
+            "دي أسعار عرض مطلوبة لا صفقات منفذة، فالتقدير استرشادي."),
+    )
     return dict(
         city=body.city, ptype=body.ptype, area=body.area,
-        value_egp=round(value), ppm_cash=round(ppm),
+        value_egp=round(value), price_now_egp=round(value),
+        ppm_cash=round(ppm),
+        input_quality=quality, explanation=explanation,
+        confidence=dict(grade=grade, meaning_ar=grade_meaning,
+                        evidence_tier=tier, pool_n=len(pool)),
         interval_80_egp=[round(lo * body.area), round(hi * body.area)],
         confidence_grade=grade, evidence_tier=tier, pool_n=len(pool),
         blend=dict(model_ppm=round(model_ppm), comparables_median_ppm=round(comp_ppm),
@@ -275,27 +359,34 @@ INDEX_SHELL = """<!DOCTYPE html>
 نموذج LightGBM مضبوط بـ Optuna، ومقارنات ومحفظة مختارة بـ Google OR-Tools.</div></div>
 <div class="badge" id="health">جارٍ الاتصال بالخادم…</div></header>
 <div class="grid">
-<section class="card"><h2>🏠 قيّم عقارك</h2>
-<label>المدينة</label><select id="city"></select>
-<label>نوع العقار</label><select id="ptype"></select>
+<section class="card"><h2>🏠 عقارك يساوي كام دلوقتي؟</h2>
+<p class="mut">املى <b>المطلوب</b> بس وهنديك السعر فوراً. كل خانة اختيارية
+تملاها بتضيّق نطاق السعر وترفع الثقة — ومكتوب جنبها تأثيرها.</p>
+<h3 class="formhead">١) بيانات مطلوبة <span class="req">لازم</span></h3>
+<label>المدينة <span class="req">مطلوب</span> <span class="impact">تأثير عالي</span></label><select id="city"></select>
+<label>نوع العقار <span class="req">مطلوب</span> <span class="impact">تأثير عالي</span></label><select id="ptype"></select>
 <div class="row">
-<div><label>المساحة م²</label><input id="area" type="number" value="150" min="20" max="3000"></div>
-<div><label>غرف</label><input id="bed" type="number" value="3" min="0" max="20"></div>
-<div><label>حمّام</label><input id="bath" type="number" value="2" min="0" max="20"></div></div>
-<label>التشطيب</label><select id="finish"></select>
-<label>حالة الإتمام</label><select id="completion"></select>
-<label>الحي</label><select id="district"></select>
-<label>الكمبوند</label><select id="compound"></select>
-<label>المطوّر</label><select id="developer"></select>
+<div><label>المساحة م² <span class="req">مطلوب</span></label><input id="area" type="number" value="150" min="20" max="3000"></div>
+<div><label>غرف <span class="req">مطلوب</span></label><input id="bed" type="number" value="3" min="0" max="20"></div>
+<div><label>حمّام <span class="req">مطلوب</span></label><input id="bath" type="number" value="2" min="0" max="20"></div></div>
+<label>التشطيب <span class="req">مطلوب</span> <span class="impact">تأثير عالي</span></label><select id="finish"></select>
+<label>جاهز أم تحت الإنشاء <span class="req">مطلوب</span> <span class="impact">تأثير عالي</span></label><select id="completion"></select>
+<h3 class="formhead">٢) بيانات اختيارية <span class="opt">بتزوّد الدقة</span></h3>
+<label>الحي <span class="opt">اختياري</span> <span class="impact">تأثير عالي</span></label><select id="district"></select>
+<label>الكمبوند <span class="opt">اختياري</span> <span class="impact">أهم خانة اختيارية</span></label><select id="compound"></select>
+<label>المطوّر <span class="opt">اختياري</span> <span class="impact">تأثير متوسط</span></label><select id="developer"></select>
 <div class="row">
-<div><label>سنوات التقسيط</label><input id="years" type="number" value="0" min="0" max="20"></div>
-<div><label>المقدم %</label><input id="down" type="number" placeholder="10" min="0" max="100"></div>
-<div><label>التسليم (YYYY-MM)</label><input id="delivery" type="text" placeholder="2028-06"></div></div>
+<div><label>سنوات التقسيط <span class="opt">اختياري</span></label><input id="years" type="number" value="0" min="0" max="20"></div>
+<div><label>المقدم % <span class="opt">اختياري</span></label><input id="down" type="number" placeholder="10" min="0" max="100"></div>
+<div><label>التسليم (YYYY-MM) <span class="opt">اختياري</span></label><input id="delivery" type="text" placeholder="2028-06"></div></div>
 <div class="row">
-<div><label>مفروش؟</label><select id="furnished"><option>Unknown</option><option>Yes</option><option>No</option></select></div>
-<div><label>البائع</label><select id="seller"><option>Unknown</option><option>Developer</option><option>Resale</option><option>Agent</option></select></div>
-<div><label>خط العرض/الطول</label><input id="latlon" type="text" placeholder="30.03,31.47"></div></div>
-<button id="predictBtn">احسب القيمة والدليل</button><div class="err" id="err"></div>
+<div><label>مفروش؟ <span class="opt">اختياري</span></label><select id="furnished"><option>Unknown</option><option>Yes</option><option>No</option></select></div>
+<div><label>البائع <span class="opt">اختياري</span></label><select id="seller"><option>Unknown</option><option>Developer</option><option>Resale</option><option>Agent</option></select></div>
+<div><label>الموقع الدقيق lat,lon <span class="opt">اختياري</span></label><input id="latlon" type="text" placeholder="30.03,31.47"></div></div>
+<div class="qualitybox"><div class="factor"><span>اكتمال البيانات</span>
+<b id="qualityScore">—</b></div><div class="bar"><i id="qualityBar" style="width:0%"></i></div>
+<div class="mut" id="qualityHint">كل ما تملا اختياري، النطاق يضيق.</div></div>
+<button id="predictBtn">اعرف سعر عقارك دلوقتي</button><div class="err" id="err"></div>
 <h2 style="margin-top:28px">🎯 محفظة مثلى بالميزانية</h2>
 <label>الميزانية النقدية (ج.م)</label>
 <input id="budget" type="number" value="15000000" min="100000" step="500000">
