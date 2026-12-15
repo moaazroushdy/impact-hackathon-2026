@@ -44,7 +44,7 @@ def test_predict_explains_price_and_missing_data():
             delivery="2027-01", lat=30.03, lon=31.47))
     b = r.json()
     assert b["price_now_egp"] == b["value_egp"] > 0
-    assert len(b["explanation"]["steps_ar"]) == 5
+    assert len(b["explanation"]["steps_ar"]) == 6
     assert "÷ 2" in b["explanation"]["formula_ar"]
     missing = {m["field"] for m in b["input_quality"]["missing"]}
     assert {"district", "compound", "developer"} <= missing
@@ -128,3 +128,57 @@ def test_simulate_and_ai_status():
     assert b["bands"][4]["p10_egp"] < b["bands"][4]["p50_egp"] < b["bands"][4]["p90_egp"]
     assert 0 <= b["bands"][4]["prob_beat_inflation_pct"] <= 100
     assert "no key needed" in a.json()["local_ml_model"]
+
+
+def test_luxury_villas_no_price_cap():
+    with client:
+        nc = client.post("/predict", json=dict(
+            city="North Coast", ptype="Villa", area=650, bed=6, bath=6,
+            finish="Super Lux", completion="Ready", location_type="Compound",
+            view="Beachfront", sea_row=1, corner=True, distinctive=True,
+            private_pool=True, garden_area=300, land_area=1000,
+            orientation="Bahari")).json()
+        cap = client.post("/predict", json=dict(
+            city="New Capital", ptype="Villa", area=500, bed=5, bath=5,
+            location_type="Compound", view="Park", corner=True,
+            private_pool=True, land_area=750)).json()
+    # 100M+ is reachable, never clipped
+    assert nc["value_egp"] > 100_000_000, nc["value_egp"]
+    assert nc["segment"] == "ultra-luxury" and nc["warnings_ar"]
+    assert nc["premium"]["multiplier"] > 1.2
+    assert cap["value_egp"] > 20_000_000
+    assert cap["segment"] in ("luxury", "ultra-luxury")
+    assert cap["interval_80_egp"][0] < cap["value_egp"] < cap["interval_80_egp"][1]
+
+
+def test_hedonic_variables_move_price():
+    base = dict(city="New Cairo", ptype="Apartment", area=180, bed=3, bath=2)
+    with client:
+        plain = client.post("/predict", json=base).json()
+        sweet = client.post("/predict", json={**base, "corner": True,
+            "orientation": "Bahari", "floor": 3, "total_floors": 6,
+            "elevator": "Yes", "balcony_count": 2, "view": "Garden"}).json()
+        weak = client.post("/predict", json={**base,
+            "orientation": "Qibli-West", "floor": 6, "total_floors": 6,
+            "elevator": "No", "noise_level": "High"}).json()
+    assert sweet["value_egp"] > plain["value_egp"] > weak["value_egp"]
+    labels = {a["field"] for a in sweet["premium"]["adjustments"]}
+    assert {"corner", "orientation", "floor", "balcony"} <= labels
+
+
+def test_installment_vs_cash_breakdown():
+    with client:
+        r = client.post("/predict", json=dict(
+            city="New Cairo", ptype="Apartment", area=150, bed=3, bath=2,
+            installment_years=8, down_payment_pct=10,
+            delivery_payment_pct=10, maintenance_deposit_pct=8,
+            delivery="2028-06")).json()
+    pay = r["payment"]
+    assert pay["mode"] == "installment"
+    assert pay["nominal_total_egp"] > pay["cash_equivalent_egp"] == r["value_egp"]
+    assert pay["financing_premium_pct"] > 20
+    assert pay["maintenance_deposit"]["egp"] > 0
+    assert pay["installments"]["monthly_egp"] > 0
+    pv_sum = (pay["down_payment"]["pv_egp"] + pay["delivery_payment"]["pv_egp"]
+              + pay["installments"]["pv_egp"])
+    assert abs(pv_sum - pay["cash_equivalent_egp"]) < 0.01 * pay["cash_equivalent_egp"]
