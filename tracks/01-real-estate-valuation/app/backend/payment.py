@@ -18,7 +18,7 @@ def _pv(amount, months, rate=DISCOUNT_RATE):
 
 def payment_breakdown(cash_value, years, down_pct, delivery_months=None,
                       delivery_payment_pct=0.0, maintenance_deposit_pct=0.0,
-                      annual_interest_pct=0.0, rate=DISCOUNT_RATE):
+                      annual_interest_pct=0.0, rate=DISCOUNT_RATE, payments_per_year=12):
     """Given cash-equivalent value, derive the implied nominal plan.
 
     The nominal unit price P satisfies PV(down + delivery + installments)
@@ -35,18 +35,19 @@ def payment_breakdown(cash_value, years, down_pct, delivery_months=None,
     deliv_pct = min(max((delivery_payment_pct or 0) / 100.0, 0.0), 0.6)
     maint_pct = min(max((maintenance_deposit_pct or 0) / 100.0, 0.0), 0.3)
     rest = max(0.0, 1.0 - down - deliv_pct)
-    n = max(1, round(years * 12))
+    ppy = min(12, max(1, int(payments_per_year or 12)))
+    n = max(1, round(years * ppy))
     d_months = int(delivery_months) if delivery_months else min(n, 36)
-    i = max(0.0, (annual_interest_pct or 0) / 100.0) / 12
+    i = max(0.0, (annual_interest_pct or 0) / 100.0) / ppy
     # monthly payment per 1 EGP of nominal price for the financed remainder
     if i > 0:
         monthly_per_p = rest * i / (1 - (1 + i) ** -n)
     else:
         monthly_per_p = rest / n
     # PV factor of the plan per 1 EGP nominal
-    r = rate / 12
+    r = rate / ppy
     pv_installments = monthly_per_p * (1 - (1 + r) ** -n) / r
-    pv_factor = down + deliv_pct / (1 + r) ** d_months + pv_installments
+    pv_factor = down + deliv_pct / (1 + r) ** (d_months * ppy / 12) + pv_installments
     nominal = cash_value / pv_factor if pv_factor > 0 else cash_value
     down_egp = nominal * down
     delivery_egp = nominal * deliv_pct
@@ -72,7 +73,9 @@ def payment_breakdown(cash_value, years, down_pct, delivery_months=None,
                                  pv_egp=round(pv_maint),
                                  note_ar="وديعة الصيانة فوق سعر الوحدة، "
                                          "تُدفع عند الاستلام عادة."),
-        installments=dict(years=years, months=n, monthly_egp=round(monthly),
+        installments=dict(years=years, months=round(years*12), payments=n,
+                          payments_per_year=ppy, monthly_egp=round(monthly * ppy / 12),
+                          payment_egp=round(monthly),
                           total_egp=round(installments_total),
                           annual_interest_pct=annual_interest_pct or 0,
                           interest_total_egp=round(interest_total),
