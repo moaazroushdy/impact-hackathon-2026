@@ -88,3 +88,30 @@ curl -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' \
    starts the server and opens http://127.0.0.1:8000 automatically.
 4. Keep the black window open while using QIMA; Ctrl+C stops it.
    Port busy? Run `set PORT=8123` in cmd, then `RUN_WINDOWS.bat`.
+
+## Distinctive / luxury / hedonic layer + cash vs installment (2026-12-15)
+
+- Inputs: compound vs district vs new city vs standalone; corner,
+  distinctive, view (beachfront/sea/lagoon/lake/golf/park…), floor +
+  total floors (Egypt sweet spot 2–4; ground/last discounted; no-elevator
+  high floors heavily discounted), bahari/qibli orientation, balcony
+  count/area, garden + land area, private pool/garden, roof, basement,
+  maid/driver rooms, elevator, building age, maintenance, legal status,
+  proximity to services/transport, noise, street width, compound
+  amenities, parking, storage, land share, sea row / distance to sea.
+- The 850-listing source has no corner/view/floor fields, so these are a
+  separate **labelled assumption layer** (`backend/premium.py`) with
+  evidence-informed percentages returned per adjustment; stacked
+  multiplier bounded 0.82–1.55, **final price never capped** — North
+  Coast beachfront villa example values at EGP 141.3M, New Capital villa
+  EGP 51.0M. Source itself: 162 listings ≥20M, 24 ≥50M, max 340M;
+  North Coast villas n=15, New Capital villas n=8 (sparse → grade C,
+  widened interval, explicit warnings).
+- Cash vs installment (`backend/payment.py`): down payment, delivery
+  payment, maintenance deposit, years, explicit interest → nominal
+  total vs present-value cash equivalent at 18% discount, financing
+  premium EGP + %, monthly installment. Example above: cash 141.3M vs
+  nominal installment total 243.2M (+72.1%) over 8 years, plus 8%
+  maintenance deposit EGP 19.5M on top.
+- Demo presets: `?demo=luxury-north-coast`, `?demo=luxury-new-capital`,
+  `?demo=corner-apartment`. Tests: 13 passed.
