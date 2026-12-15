@@ -18,8 +18,12 @@ async function init() {
     fill("city", m.cities, "New Cairo"); fill("ptype", m.types, "Apartment");
     fill("finish", m.finishes, "Fully Finished");
     fill("completion", m.completions, "Ready");
-    fill("district", m.districts, "Other"); fill("compound", m.compounds, "Other");
-    fill("developer", m.developers, "Other");
+    window._meta=m;
+    const applyCity=()=>{const c=m.by_city[$("city").value]||{};
+      fill("district", c.districts||m.districts, "Other");
+      fill("compound", c.compounds||m.compounds, "Other");
+      fill("developer", c.developers||m.developers, "Other"); liveQuality();};
+    applyCity(); $("city").addEventListener("change",applyCity);
     const s = await api("/stats"); drawHist(s.ppm_cash_histogram);
     $("metrics").textContent =
       `دقة النموذج على Holdout حقيقي (n=${s.metrics.holdout_n}): ` +
@@ -143,6 +147,13 @@ async function predict() {
       delivery_payment_pct: +$("deliveryPay").value,
       maintenance_deposit_pct: +$("maintDeposit").value,
       installment_interest_pct: +$("instInterest").value,
+      payments_per_year: +$("payFreq").value,
+      utilities: $("utilities").value, facade: $("facade").value,
+      layout_efficiency: $("layoutEff").value,
+      ceiling_height_m: $("ceilingH").value ? +$("ceilingH").value : null,
+      brokerage_pct: +$("brokeragePct").value,
+      registration_pct: +$("registrationPct").value,
+      annual_maintenance_egp: +$("annualMaint").value,
       lat: $("latlon").value ? +$("latlon").value.split(",")[0] : null,
       lon: $("latlon").value ? +$("latlon").value.split(",")[1] : null};
     const r = await api("/predict", {method: "POST",
@@ -212,6 +223,23 @@ async function predict() {
            (${r.payment.financing_premium_pct}%)</b> — دي تكلفة التمويل/الانتظار.
            إجمالي ما ستدفعه مع وديعة الصيانة: ${fmt(r.payment.total_outlay_with_maintenance_egp)} ج.م اسمياً.</p>
            <p class="mut">${r.payment.note_ar}</p>`}
+      <h3>🧾 التكلفة الكاملة للامتلاك وفحص السلامة</h3>
+      <p class="step">سعر كاش ${fmt(r.acquisition.cash_price_egp)} + عمولة
+      ${fmt(r.acquisition.brokerage_egp)} + تسجيل ${fmt(r.acquisition.registration_egp)}
+      = <b>${fmt(r.acquisition.total_cash_to_own_egp)} ج.م</b> للامتلاك.
+      ${r.acquisition.annual_maintenance_egp?`صيانة سنوية ${fmt(r.acquisition.annual_maintenance_egp)} (قيمتها الحاضرة 10 سنين ${fmt(r.acquisition.annual_maintenance_pv_10y_egp)}).`:""}</p>
+      <p class="mut">${r.acquisition.note_ar}</p>
+      <p class="step">فحص سلامة: مترك ${fmt(r.sanity.subject_ppm)} مقابل وسيط العينة
+      ${fmt(r.sanity.pool_median_ppm)} (${r.sanity.vs_median_pct>0?"+":""}${r.sanity.vs_median_pct}%،
+      مئوي ${r.sanity.percentile}) — ${r.sanity.verdict_ar}.</p>
+      <p class="step">نموذج وحده: ${fmt(r.model_only_value_egp)} • مقارنات وحدها:
+      ${fmt(r.comparables_only_value_egp)} • المعتمد دمجهما: ${fmt(r.value_egp)}.</p>
+      <h3>🤝 سيناريوهات تفاوض (طلب مقابل إغلاق)</h3>
+      <p class="step">${r.negotiation_scenarios.map(x=>
+        `خصم ${x.discount_pct}% = ${fmt(x.price_egp)}`).join(" • ")}</p>
+      ${r.sensitivity.length?`<h3>🎚️ حساسية: لو اتغير عامل واحد؟</h3>
+      ${r.sensitivity.map(x=>`<div class="factor"><span>${x.label_ar}</span>
+      <span class="${x.delta_egp>=0?"up":"down"}">${x.delta_egp>0?"+":""}${fmt(x.delta_egp)} ج.م</span></div>`).join("")}`:""}
       <h3>العقارات الحقيقية اللي قارنّا بيها</h3>
       <div class="scroll"><table><tr><th>المصدر</th><th>المكان</th><th>م²</th>
       <th>قائمة/م²</th><th>تقسيط</th><th>نقدي/م²</th><th>تاريخ</th></tr>
