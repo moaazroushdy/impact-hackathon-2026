@@ -31,6 +31,30 @@ def test_predict_new_cairo():
     assert "OR-Tools" in b["comparables_solver"] or "fallback" in b["comparables_solver"]
 
 
+def test_predict_explains_price_and_missing_data():
+    with client:
+        r = client.post("/predict", json=dict(
+            city="New Cairo", ptype="Apartment", area=150, bed=3, bath=2,
+            finish="Fully Finished", completion="Ready"))
+        full = client.post("/predict", json=dict(
+            city="New Cairo", ptype="Apartment", area=150, bed=3, bath=2,
+            finish="Fully Finished", completion="Ready",
+            district="Fifth Settlement", compound="Mivida",
+            developer="Emaar", furnished="No", seller="Resale",
+            delivery="2027-01", lat=30.03, lon=31.47))
+    b = r.json()
+    assert b["price_now_egp"] == b["value_egp"] > 0
+    assert len(b["explanation"]["steps_ar"]) == 5
+    assert "÷ 2" in b["explanation"]["formula_ar"]
+    missing = {m["field"] for m in b["input_quality"]["missing"]}
+    assert {"district", "compound", "developer"} <= missing
+    assert all(m["effect_ar"] for m in b["input_quality"]["missing"])
+    assert b["confidence"]["meaning_ar"]
+    # more data given -> higher completeness score
+    assert full.json()["input_quality"]["score_pct"] > \
+        b["input_quality"]["score_pct"]
+
+
 def test_predict_validation():
     with client:
         r = client.post("/predict", json=dict(city="Cairo", area=5))
