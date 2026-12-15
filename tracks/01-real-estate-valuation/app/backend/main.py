@@ -23,6 +23,9 @@ from .data import (ANCHORS, CAT_FEATURES, comp_pool, feature_frame,
 from .optimizer import optimal_comparables, optimal_portfolio
 from .forecast import DRIVERS, SOURCES, forecast as run_forecast
 from .simulation import monte_carlo
+from .payment import payment_breakdown
+from .premium import (LOCATION_TYPES, VIEWS, extra_area_value,
+                      premium_adjustments, segment_and_warnings)
 
 APP = pathlib.Path(__file__).resolve().parents[1]
 STATE = {}
@@ -56,9 +59,9 @@ app = FastAPI(title="QIMA قيمة — Real Estate Valuation",
 class PredictIn(BaseModel):
     city: str = Field(examples=["New Cairo"])
     ptype: str = Field(default="Apartment", examples=["Apartment"])
-    area: float = Field(gt=19, lt=3001, examples=[150])
-    bed: float = Field(default=3, ge=0, le=20)
-    bath: float = Field(default=2, ge=0, le=20)
+    area: float = Field(gt=19, lt=10001, examples=[150])
+    bed: float = Field(default=3, ge=0, le=30)
+    bath: float = Field(default=2, ge=0, le=30)
     finish: str = "Fully Finished"
     completion: str = "Ready"
     district: str = "Other"
@@ -71,6 +74,44 @@ class PredictIn(BaseModel):
     delivery: str = ""
     lat: float | None = None
     lon: float | None = None
+    # distinctive / luxury layer (labelled assumptions, see premium.py)
+    location_type: str = "Unknown"   # Compound/District/New City/Standalone
+    corner: bool = False
+    distinctive: bool = False
+    view: str = "Unknown"
+    floor: int | None = Field(default=None, ge=-2, le=80)
+    garden_area: float = Field(default=0, ge=0, le=10000)
+    land_area: float | None = Field(default=None, ge=0, le=20000)
+    private_pool: bool = False
+    private_garden: bool = False
+    roof_terrace: bool = False
+    basement: bool = False
+    maid_room: bool = False
+    driver_room: bool = False
+    main_road: bool = False
+    # hedonic micro-variables (labelled assumptions, see premium.py)
+    orientation: str = "Unknown"  # Bahari/Bahari-East/East/West/Qibli/Qibli-West
+    balcony_count: int = Field(default=0, ge=0, le=10)
+    balcony_area: float = Field(default=0, ge=0, le=500)
+    total_floors: int | None = Field(default=None, ge=1, le=100)
+    elevator: str = "Unknown"     # Yes/No/Unknown
+    building_age_years: float | None = Field(default=None, ge=0, le=150)
+    maintenance: str = "Unknown"  # Excellent/Good/Poor
+    legal_status: str = "Unknown" # Registered/ContractOnly/Dispute
+    proximity_services: str = "Unknown"   # Excellent/Good/Far
+    proximity_transport: str = "Unknown"  # Near/Good/Far
+    noise_level: str = "Unknown"  # Quiet/Moderate/High
+    street_width_m: float | None = Field(default=None, ge=0, le=200)
+    amenities: str = "Unknown"    # Premium/Standard/Basic
+    parking_spaces: int = Field(default=0, ge=0, le=10)
+    storage: bool = False
+    land_share: str = "Unknown"   # High/Normal
+    sea_row: int | None = Field(default=None, ge=1, le=30)
+    distance_sea_m: float | None = Field(default=None, ge=0, le=50000)
+    # installment plan detail (nominal vs cash-equivalent breakdown)
+    delivery_payment_pct: float = Field(default=0, ge=0, le=60)
+    maintenance_deposit_pct: float = Field(default=0, ge=0, le=30)
+    installment_interest_pct: float = Field(default=0, ge=0, le=60)
 
 
 class ForecastIn(BaseModel):
@@ -155,6 +196,24 @@ def _input_quality(body: PredictIn):
         ("latlon", "الموقع الدقيق (إحداثيات)",
          body.lat is not None and body.lon is not None, "متوسط",
          "القرب من المحاور والخدمات يحرّك السعر داخل نفس الحي."),
+        ("location_type", "كمبوند أم حي أم مدينة جديدة؟",
+         body.location_type != "Unknown", "عالي",
+         "يفرّق علاوة الكمبوند عن سعر الحي/المدينة الجديدة."),
+        ("view", "الفيو (بحر/لاجون/حديقة…)",
+         body.view != "Unknown", "عالي",
+         "الفيو وحده قد يحرّك السعر 5–18% خاصة في الساحل."),
+        ("orientation", "الاتجاه بحري/قبلي",
+         body.orientation != "Unknown", "متوسط",
+         "البحري أغلى في مصر للتهوية، والقبلي الغربي الأرخص."),
+        ("floor", "الدور (الأمثل 2–4)",
+         body.floor is not None, "متوسط",
+         "الأرضي والأخير أرخص، و2–4 الأغلى، وبدون أسانسير العالي يخصم."),
+        ("distinctive", "مميزات مميزة (ناصية/بول/حديقة…)",
+         any([body.corner, body.distinctive, body.private_pool,
+              body.private_garden, body.roof_terrace, body.basement,
+              body.maid_room, body.driver_room, body.main_road,
+              body.garden_area > 0, bool(body.land_area)]), "متوسط",
+         "الناصية والبول الخاص والحديقة علاوات حقيقية في السوق."),
     ]
     weights = {"عالي جداً": 18, "عالي": 12, "متوسط": 7, "منخفض": 3}
     total = sum(weights[c[3]] for c in checks)
@@ -178,12 +237,30 @@ def health():
                 holdout_MedAPE_pct=STATE["metrics"]["MedAPE_pct"])
 
 
+CANONICAL_TYPES = ["Apartment", "Villa", "Twin House", "Townhouse",
+                   "Chalet", "Penthouse", "Duplex", "Studio", "iVilla",
+                   "Hotel Apartment", "Commercial", "Medical"]
+
+
 @app.get("/meta")
 def meta():
     rows = STATE["rows"]
+    from collections import Counter
+    city_type = Counter((r["city"], r["ptype"]) for r in rows)
     return dict(
         cities=sorted({r["city"] for r in rows}),
-        types=sorted({r["ptype"] for r in rows}),
+        types=[t for t in CANONICAL_TYPES
+               if any(r["ptype"] == t for r in rows)],
+        location_types=LOCATION_TYPES, views=VIEWS,
+        coverage=dict(
+            total=len(rows),
+            luxury_20m_plus=sum(1 for r in rows if r["price"] >= 20_000_000),
+            ultra_50m_plus=sum(1 for r in rows if r["price"] >= 50_000_000),
+            max_observed_price_egp=round(max(r["price"] for r in rows)),
+            north_coast_villas=city_type[("North Coast", "Villa")],
+            new_capital_villas=city_type[("New Capital", "Villa")],
+            note_ar="لا يوجد سقف للسعر في التقييم؛ أغلى إعلان في "
+                    "المصدر نفسه فوق 100 مليون جنيه."),
         finishes=sorted({r["finish"] for r in rows}),
         completions=sorted({r["completion"] for r in rows}),
         districts=sorted({r["district_g"] for r in rows}),
@@ -205,21 +282,39 @@ def predict(body: PredictIn):
     tier, pool = comp_pool(STATE["rows"], body.city, body.ptype)
     comps, solver = optimal_comparables(pool, body.area, body.bed, body.ptype)
     comp_ppm = statistics.median(c["ppm_cash"] for c in comps)
-    ppm = 0.5 * model_ppm + 0.5 * comp_ppm
+    base_ppm = 0.5 * model_ppm + 0.5 * comp_ppm
+    # Distinctive/luxury layer: transparent labelled assumptions, bounded
+    # multiplier, NO cap on the final price (100M+ villas are real here).
+    mult, adjustments, raw_mult = premium_adjustments(body)
+    extras_egp, extras = extra_area_value(body, base_ppm)
+    value = base_ppm * mult * body.area + extras_egp
+    ppm = value / body.area
+    segment, segment_ar, widen_extra, warnings, coverage = \
+        segment_and_warnings(body, value, pool, tier)
     grade = ("A" if tier.startswith("same city +") and len(pool) >= 40 else
              "B" if tier.startswith("same city +") else
              "C" if "any type" in tier else "D")
-    widen = {"A": 1.0, "B": 1.15, "C": 1.4, "D": 1.8}[grade]
+    if segment != "standard" and grade == "A":
+        grade = "B"          # luxury evidence is never grade-A sparse-free
+    if segment == "ultra-luxury" and grade == "B":
+        grade = "C"
+    if coverage["city_type_n"] < 10 and grade in ("A", "B"):
+        grade = "C"
+    widen = {"A": 1.0, "B": 1.15, "C": 1.4, "D": 1.8}[grade] * widen_extra
     q = STATE["q80"] * widen
-    lo, hi = ppm * math.exp(-q), ppm * math.exp(q)
-    value = ppm * body.area
+    lo, hi = value * math.exp(-q), value * math.exp(q)
     quality = _input_quality(body)
     grade_meaning = {
         "A": "أدلة قوية: مقارنات كثيرة من نفس المدينة والنوع",
         "B": "أدلة جيدة: نفس المدينة والنوع لكن عينة أصغر",
-        "C": "أدلة محدودة: اضطررنا لتوسيع نوع العقار",
+        "C": "أدلة محدودة: عينة صغيرة أو شريحة فاخرة نادرة المقارنات",
         "D": "أدلة ضعيفة: عينة صغيرة، النطاق واسع عمداً",
     }[grade]
+    adj_txt = ("، ".join(f"{a['label_ar']} {a['pct']:+g}%"
+                         for a in adjustments)
+               if adjustments else "لا علاوات مميزة مُدخلة")
+    extras_txt = (" + ".join(f"{e['label_ar']} {e['value_egp']:,} ج.م"
+                             for e in extras) if extras else "لا مساحات إضافية")
     explanation = dict(
         headline_ar="السعر ده اتحدد إزاي؟",
         steps_ar=[
@@ -228,29 +323,53 @@ def predict(body: PredictIn):
             f"٢) اخترنا 8 عقارات حقيقية مشابهة بـ OR-Tools، ووسيط سعر مترها "
             f"النقدي {round(comp_ppm):,} ج.م (أسعار التقسيط محوّلة لقيمة "
             f"نقدية حاضرة بخصم 18% حتى نقارن كاش بكاش).",
-            f"٣) سعر المتر النهائي = نصف النموذج + نصف المقارنات = "
-            f"{round(ppm):,} ج.م/م².",
-            f"٤) السعر الكلي دلوقتي = {round(ppm):,} × {body.area:g} م² = "
-            f"{round(value):,} ج.م.",
-            "٥) النطاق حوله فاصل ثقة 80% معايَر على بيانات لم يرها النموذج؛ "
-            "اتساعه يعكس نقص الأدلة لا خطأ حسابيًا.",
+            f"٣) سعر المتر الأساسي = نصف النموذج + نصف المقارنات = "
+            f"{round(base_ppm):,} ج.م/م².",
+            f"٤) علاوات التميّز ({adj_txt}) = معامل ×{mult:.3f}، "
+            f"ومساحات إضافية: {extras_txt}. دي افتراضات تقييمية معلنة "
+            "لأن بيانات التدريب لا تحتوي حقول ناصية/فيو/بول.",
+            f"٥) السعر الكلي دلوقتي = {round(base_ppm):,} × {mult:.3f} × "
+            f"{body.area:g} م² + {extras_egp:,} = {round(value):,} ج.م. "
+            "لا يوجد سقف للسعر: فيلات الساحل والعاصمة تتجاوز 100 مليون "
+            "فعلاً في بيانات المصدر.",
+            "٦) النطاق حوله فاصل ثقة 80% معايَر على بيانات لم يرها النموذج، "
+            "وموسّع للشريحة الفاخرة/قلة المقارنات؛ اتساعه يعكس نقص "
+            "الأدلة لا خطأ حسابيًا.",
         ],
         formula_ar=f"({round(model_ppm):,} + {round(comp_ppm):,}) ÷ 2 × "
-                   f"{body.area:g} م² = {round(value):,} ج.م",
+                   f"{mult:.3f} (تميّز) × {body.area:g} م² + "
+                   f"{extras_egp:,} (إضافي) = {round(value):,} ج.م",
         accuracy_ar=(
             f"دقة مقاسة على 170 إعلانًا لم يرها النموذج: وسيط الخطأ "
             f"{STATE['metrics']['MedAPE_pct']}%، وداخل ±25% في "
             f"{STATE['metrics']['within_25_pct']}% من الحالات. "
             "دي أسعار عرض مطلوبة لا صفقات منفذة، فالتقدير استرشادي."),
     )
+    from .data import _months_delivery
+    dm = _months_delivery(body.delivery or "")
+    payment = payment_breakdown(
+        value, body.installment_years, body.down_payment_pct,
+        delivery_months=None if dm != dm else max(0, int(dm)),
+        delivery_payment_pct=body.delivery_payment_pct,
+        maintenance_deposit_pct=body.maintenance_deposit_pct,
+        annual_interest_pct=body.installment_interest_pct)
     return dict(
+        payment=payment,
         city=body.city, ptype=body.ptype, area=body.area,
         value_egp=round(value), price_now_egp=round(value),
         ppm_cash=round(ppm),
         input_quality=quality, explanation=explanation,
         confidence=dict(grade=grade, meaning_ar=grade_meaning,
                         evidence_tier=tier, pool_n=len(pool)),
-        interval_80_egp=[round(lo * body.area), round(hi * body.area)],
+        interval_80_egp=[round(lo), round(hi)],
+        segment=segment, segment_ar=segment_ar, warnings_ar=warnings,
+        coverage=coverage,
+        premium=dict(base_ppm=round(base_ppm), multiplier=round(mult, 4),
+                     raw_multiplier=raw_mult, adjustments=adjustments,
+                     extras=extras, extras_egp=extras_egp,
+                     note_ar="علاوات افتراضية معلنة (ناصية/فيو/بول…) "
+                             "لغيابها من بيانات التدريب؛ المعامل محصور "
+                             "بين 0.82 و1.55 لكن السعر النهائي بلا سقف."),
         confidence_grade=grade, evidence_tier=tier, pool_n=len(pool),
         blend=dict(model_ppm=round(model_ppm), comparables_median_ppm=round(comp_ppm),
                    weights="50% ensemble (LightGBM+HistGB+ExtraTrees) + 50% OR-Tools comparables"),
@@ -266,7 +385,7 @@ def predict(body: PredictIn):
 
 @app.get("/comparables")
 def comparables(city: str = Query(...), ptype: str = "Apartment",
-                area: float = Query(150, gt=19, lt=3001), bed: float = 3,
+                area: float = Query(150, gt=19, lt=10001), bed: float = 3,
                 k: int = Query(8, ge=1, le=20)):
     tier, pool = comp_pool(STATE["rows"], city, ptype)
     comps, solver = optimal_comparables(pool, area, bed, ptype, k=k)
@@ -366,7 +485,7 @@ INDEX_SHELL = """<!DOCTYPE html>
 <label>المدينة <span class="req">مطلوب</span> <span class="impact">تأثير عالي</span></label><select id="city"></select>
 <label>نوع العقار <span class="req">مطلوب</span> <span class="impact">تأثير عالي</span></label><select id="ptype"></select>
 <div class="row">
-<div><label>المساحة م² <span class="req">مطلوب</span></label><input id="area" type="number" value="150" min="20" max="3000"></div>
+<div><label>المساحة م² <span class="req">مطلوب</span></label><input id="area" type="number" value="150" min="20" max="10000"></div>
 <div><label>غرف <span class="req">مطلوب</span></label><input id="bed" type="number" value="3" min="0" max="20"></div>
 <div><label>حمّام <span class="req">مطلوب</span></label><input id="bath" type="number" value="2" min="0" max="20"></div></div>
 <label>التشطيب <span class="req">مطلوب</span> <span class="impact">تأثير عالي</span></label><select id="finish"></select>
@@ -380,9 +499,90 @@ INDEX_SHELL = """<!DOCTYPE html>
 <div><label>المقدم % <span class="opt">اختياري</span></label><input id="down" type="number" placeholder="10" min="0" max="100"></div>
 <div><label>التسليم (YYYY-MM) <span class="opt">اختياري</span></label><input id="delivery" type="text" placeholder="2028-06"></div></div>
 <div class="row">
+<div><label>دفعة الاستلام % <span class="opt">اختياري</span></label><input id="deliveryPay" type="number" value="0" min="0" max="60"></div>
+<div><label>وديعة الصيانة % <span class="opt">اختياري</span></label><input id="maintDeposit" type="number" value="0" min="0" max="30" placeholder="8"></div>
+<div><label>فائدة التقسيط السنوية %</label><input id="instInterest" type="number" value="0" min="0" max="60"></div></div>
+<p class="mut">هنحسب لك الفرق بين الكاش والسعر الاسمي بالتقسيط: مقدم + دفعة استلام + وديعة صيانة + أقساط، وقيمتها الحاضرة.</p>
+<div class="row">
 <div><label>مفروش؟ <span class="opt">اختياري</span></label><select id="furnished"><option>Unknown</option><option>Yes</option><option>No</option></select></div>
 <div><label>البائع <span class="opt">اختياري</span></label><select id="seller"><option>Unknown</option><option>Developer</option><option>Resale</option><option>Agent</option></select></div>
 <div><label>الموقع الدقيق lat,lon <span class="opt">اختياري</span></label><input id="latlon" type="text" placeholder="30.03,31.47"></div></div>
+<h3 class="formhead">٣) عقار مميز / فاخر <span class="opt">ناصية • فيو • فيلا</span></h3>
+<p class="mut">كمبوند ولا حي ولا مدينة جديدة؟ ناصية؟ فيو بحر؟ فيلات الساحل
+والعاصمة ممكن تعدّي 100 مليون — مفيش سقف للسعر عندنا، بس النطاق بيوسع
+بصدق لما المقارنات الفاخرة قليلة.</p>
+<div class="row">
+<div><label>المكان <span class="opt">اختياري</span></label><select id="locationType">
+<option value="Unknown">غير محدد</option><option value="Compound">داخل كمبوند</option>
+<option value="District">حي سكني</option><option value="New City">مدينة جديدة</option>
+<option value="Standalone">مبنى مستقل</option></select></div>
+<div><label>الفيو <span class="opt">تأثير عالي</span></label><select id="view">
+<option value="Unknown">غير محدد</option><option value="Beachfront">صف أول بحر</option>
+<option value="Sea">بحر</option><option value="Lagoon">لاجون</option>
+<option value="Lake">بحيرة</option><option value="Golf">جولف</option>
+<option value="Park">حديقة/بارك</option><option value="Garden">حديقة داخلية</option>
+<option value="Landscape">لاندسكيب</option><option value="Street">شارع</option>
+<option value="Internal">داخلي</option></select></div>
+<div><label>الدور <span class="opt">اختياري</span></label>
+<input id="floor" type="number" placeholder="0=أرضي" min="-2" max="80"></div></div>
+<div class="row">
+<div><label>حديقة إضافية م²</label><input id="gardenArea" type="number" value="0" min="0" max="10000"></div>
+<div><label>مساحة الأرض م² (فيلا)</label><input id="landArea" type="number" placeholder="مثال 800" min="0" max="20000"></div>
+<div><label>غرف نوم إضافية؟</label><input type="text" value="في الغرف فوق" disabled></div></div>
+<div class="checks">
+<label><input type="checkbox" id="corner"> ناصية (كورنر)</label>
+<label><input type="checkbox" id="distinctive"> عقار/موقع مميز</label>
+<label><input type="checkbox" id="privatePool"> حمّام سباحة خاص</label>
+<label><input type="checkbox" id="privateGarden"> حديقة خاصة</label>
+<label><input type="checkbox" id="roofTerrace"> روف/تراس خاص</label>
+<label><input type="checkbox" id="basement"> بدروم</label>
+<label><input type="checkbox" id="maidRoom"> غرفة مربية</label>
+<label><input type="checkbox" id="driverRoom"> غرفة سائق</label>
+<label><input type="checkbox" id="mainRoad"> على طريق رئيسي</label>
+</div>
+<h3 class="formhead">٤) متغيرات السعر الدقيقة <span class="opt">بحري/قبلي • دور • بلكونة</span></h3>
+<div class="row">
+<div><label>الاتجاه</label><select id="orientation">
+<option value="Unknown">غير محدد</option><option value="Bahari">بحري</option>
+<option value="Bahari-East">بحري شرقي</option><option value="East">شرقي</option>
+<option value="West">غربي</option><option value="Qibli">قبلي</option>
+<option value="Qibli-West">قبلي غربي</option></select></div>
+<div><label>عدد البلكونات</label><input id="balconyCount" type="number" value="0" min="0" max="10"></div>
+<div><label>مساحة البلكونة م²</label><input id="balconyArea" type="number" value="0" min="0" max="500"></div></div>
+<div class="row">
+<div><label>إجمالي أدوار المبنى</label><input id="totalFloors" type="number" placeholder="مثال 6" min="1" max="100"></div>
+<div><label>أسانسير؟</label><select id="elevator"><option value="Unknown">غير محدد</option>
+<option value="Yes">يوجد</option><option value="No">لا يوجد</option></select></div>
+<div><label>عمر المبنى (سنة)</label><input id="buildingAge" type="number" placeholder="0=جديد" min="0" max="150"></div></div>
+<div class="row">
+<div><label>الصيانة</label><select id="maintenance"><option value="Unknown">غير محدد</option>
+<option value="Excellent">ممتازة</option><option value="Good">جيدة</option>
+<option value="Poor">ضعيفة</option></select></div>
+<div><label>الوضع القانوني</label><select id="legalStatus"><option value="Unknown">غير محدد</option>
+<option value="Registered">مسجل شهر عقاري</option><option value="ContractOnly">عقد ابتدائي</option>
+<option value="Dispute">نزاع</option></select></div>
+<div><label>خدمات الكمبوند</label><select id="amenities"><option value="Unknown">غير محدد</option>
+<option value="Premium">مميزة</option><option value="Standard">عادية</option>
+<option value="Basic">أساسية</option></select></div></div>
+<div class="row">
+<div><label>قرب الخدمات</label><select id="proxServices"><option value="Unknown">غير محدد</option>
+<option value="Excellent">ممتاز</option><option value="Good">جيد</option>
+<option value="Far">بعيد</option></select></div>
+<div><label>قرب المواصلات/المحاور</label><select id="proxTransport"><option value="Unknown">غير محدد</option>
+<option value="Near">قريب</option><option value="Good">متوسط</option>
+<option value="Far">بعيد</option></select></div>
+<div><label>الضوضاء</label><select id="noiseLevel"><option value="Unknown">غير محدد</option>
+<option value="Quiet">هادئ</option><option value="Moderate">متوسطة</option>
+<option value="High">عالية</option></select></div></div>
+<div class="row">
+<div><label>عرض الشارع م</label><input id="streetWidth" type="number" placeholder="مثال 20" min="0" max="200"></div>
+<div><label>أماكن جراج</label><input id="parking" type="number" value="0" min="0" max="10"></div>
+<div><label>الصف من البحر (ساحل)</label><input id="seaRow" type="number" placeholder="1=أول" min="1" max="30"></div></div>
+<div class="row">
+<div><label>المسافة للبحر م</label><input id="distanceSea" type="number" placeholder="مثال 200" min="0" max="50000"></div>
+<div><label>حصة الأرض</label><select id="landShare"><option value="Unknown">غير محدد</option>
+<option value="High">كبيرة</option><option value="Normal">عادية</option></select></div>
+<div><label><input type="checkbox" id="storage" style="width:auto"> مخزن خاص</label></div></div>
 <div class="qualitybox"><div class="factor"><span>اكتمال البيانات</span>
 <b id="qualityScore">—</b></div><div class="bar"><i id="qualityBar" style="width:0%"></i></div>
 <div class="mut" id="qualityHint">كل ما تملا اختياري، النطاق يضيق.</div></div>
