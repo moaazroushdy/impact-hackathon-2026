@@ -31,7 +31,28 @@ async function init() {
       s.cities.map(c => `<tr><td>${c.city}</td><td>${c.n}</td>` +
         `<td>${fmt(c.median_list_ppm)}</td><td>${fmt(c.median_cash_ppm)}</td>` +
         `<td>${c.installment_share_pct}%</td></tr>`).join("");
-    loadDrivers(); loadValidation(); liveQuality();
+    loadDrivers(); loadValidation();
+    const demo=new URLSearchParams(location.search).get("demo");
+    const presets={
+      "luxury-north-coast":{city:"North Coast",ptype:"Villa",area:650,bed:6,bath:6,
+        finish:"Super Lux",locationType:"Compound",view:"Beachfront",seaRow:1,
+        corner:true,distinctive:true,privatePool:true,privateGarden:true,
+        gardenArea:300,landArea:1000,orientation:"Bahari",balconyCount:3,
+        maidRoom:true,driverRoom:true,amenities:"Premium",parking:3,
+        years:8,down:10,deliveryPay:10,maintDeposit:8},
+      "luxury-new-capital":{city:"New Capital",ptype:"Villa",area:500,bed:5,bath:5,
+        finish:"Fully Finished",locationType:"Compound",view:"Park",corner:true,
+        privatePool:true,gardenArea:200,landArea:750,orientation:"Bahari",
+        balconyCount:2,amenities:"Premium",parking:2,years:10,down:5,
+        deliveryPay:10,maintDeposit:8},
+      "corner-apartment":{city:"New Cairo",ptype:"Apartment",area:180,bed:3,bath:2,
+        locationType:"Compound",view:"Garden",corner:true,orientation:"Bahari",
+        floor:3,totalFloors:6,elevator:"Yes",balconyCount:2,balconyArea:12,
+        parking:1,years:6,down:15,deliveryPay:10,maintDeposit:8}};
+    if(presets[demo]){const pr=presets[demo];
+      Object.entries(pr).forEach(([id,v])=>{const el=$(id);if(!el)return;
+        if(el.type==="checkbox")el.checked=!!v;else el.value=v;});}
+    liveQuality();
     await predict();
     if (new URLSearchParams(location.search).get("demo") === "optimize") {
       await optimize();
@@ -93,6 +114,35 @@ async function predict() {
       seller: $("seller").value, installment_years: +$("years").value,
       down_payment_pct: $("down").value ? +$("down").value : null,
       delivery: $("delivery").value,
+      location_type: $("locationType").value, view: $("view").value,
+      floor: $("floor").value ? +$("floor").value : null,
+      garden_area: +$("gardenArea").value,
+      land_area: $("landArea").value ? +$("landArea").value : null,
+      corner: $("corner").checked, distinctive: $("distinctive").checked,
+      private_pool: $("privatePool").checked,
+      private_garden: $("privateGarden").checked,
+      roof_terrace: $("roofTerrace").checked, basement: $("basement").checked,
+      maid_room: $("maidRoom").checked, driver_room: $("driverRoom").checked,
+      main_road: $("mainRoad").checked,
+      orientation: $("orientation").value,
+      balcony_count: +$("balconyCount").value,
+      balcony_area: +$("balconyArea").value,
+      total_floors: $("totalFloors").value ? +$("totalFloors").value : null,
+      elevator: $("elevator").value,
+      building_age_years: $("buildingAge").value ? +$("buildingAge").value : null,
+      maintenance: $("maintenance").value, legal_status: $("legalStatus").value,
+      amenities: $("amenities").value,
+      proximity_services: $("proxServices").value,
+      proximity_transport: $("proxTransport").value,
+      noise_level: $("noiseLevel").value,
+      street_width_m: $("streetWidth").value ? +$("streetWidth").value : null,
+      parking_spaces: +$("parking").value,
+      sea_row: $("seaRow").value ? +$("seaRow").value : null,
+      distance_sea_m: $("distanceSea").value ? +$("distanceSea").value : null,
+      land_share: $("landShare").value, storage: $("storage").checked,
+      delivery_payment_pct: +$("deliveryPay").value,
+      maintenance_deposit_pct: +$("maintDeposit").value,
+      installment_interest_pct: +$("instInterest").value,
       lat: $("latlon").value ? +$("latlon").value.split(",")[0] : null,
       lon: $("latlon").value ? +$("latlon").value.split(",")[1] : null};
     const r = await api("/predict", {method: "POST",
@@ -131,6 +181,37 @@ async function predict() {
       ${r.shap_top_factors.map(f => `<div class="factor"><span>${featureAr(f.feature)}</span>
         <span class="${f.shap_log >= 0 ? "up" : "down"}">${f.shap_log >= 0 ? "▲ يرفع" : "▼ يخفض"}</span></div>
         <div class="bar"><i style="width:${100 * Math.abs(f.shap_log) / maxShap}%"></i></div>`).join("")}
+      <h3>🏷️ الشريحة والعلاوات</h3>
+      <p class="step">الشريحة: <b>${r.segment_ar}</b> • سعر متر أساسي
+      ${fmt(r.premium.base_ppm)} ج.م × معامل تميّز ${r.premium.multiplier}
+      ${r.premium.extras_egp?`+ إضافي ${fmt(r.premium.extras_egp)} ج.م`:""}</p>
+      ${r.premium.adjustments.length?r.premium.adjustments.map(a=>
+        `<div class="factor"><span>${a.label_ar}</span>
+        <span class="${a.pct>=0?"up":"down"}">${a.pct>0?"+":""}${a.pct}%</span></div>`).join("")
+        :'<p class="mut">لا علاوات مميزة مُدخلة (ناصية/فيو/بحري/دور…).</p>'}
+      <p class="mut">${r.premium.note_ar}</p>
+      ${r.warnings_ar.map(w=>`<p class="step missing">⚠️ ${w}</p>`).join("")}
+      <h3>💳 كاش ولا تقسيط؟ الفرق بالأرقام</h3>
+      ${r.payment.mode==="cash"
+        ? `<p class="step">كاش: <b>${fmt(r.payment.cash_equivalent_egp)} ج.م</b>.
+           املى سنوات التقسيط والمقدم فوق عشان تشوف السعر الاسمي بالتقسيط وفرقه عن الكاش.</p>`
+        : `<div class="scroll"><table>
+           <tr><th>البند</th><th>اسمي</th><th>قيمة حاضرة</th></tr>
+           <tr><td>المقدم ${r.payment.down_payment.pct}%</td>
+           <td>${fmt(r.payment.down_payment.egp)}</td><td>${fmt(r.payment.down_payment.pv_egp)}</td></tr>
+           <tr><td>دفعة الاستلام ${r.payment.delivery_payment.pct}% (شهر ${r.payment.delivery_payment.at_month})</td>
+           <td>${fmt(r.payment.delivery_payment.egp)}</td><td>${fmt(r.payment.delivery_payment.pv_egp)}</td></tr>
+           <tr><td>أقساط ${r.payment.installments.years} سنة × ${fmt(r.payment.installments.monthly_egp)}/شهر
+           ${r.payment.installments.annual_interest_pct?`(فائدة ${r.payment.installments.annual_interest_pct}% = ${fmt(r.payment.installments.interest_total_egp)})`:""}</td>
+           <td>${fmt(r.payment.installments.total_egp)}</td><td>${fmt(r.payment.installments.pv_egp)}</td></tr>
+           <tr><td>وديعة صيانة ${r.payment.maintenance_deposit.pct}% (فوق السعر)</td>
+           <td>${fmt(r.payment.maintenance_deposit.egp)}</td><td>${fmt(r.payment.maintenance_deposit.pv_egp)}</td></tr>
+           <tr><td><b>إجمالي اسمي بالتقسيط</b></td><td><b>${fmt(r.payment.nominal_total_egp)}</b></td>
+           <td><b>${fmt(r.payment.cash_equivalent_egp)} كاش مكافئ</b></td></tr></table></div>
+           <p class="step">فرق التقسيط عن الكاش: <b>${fmt(r.payment.financing_premium_egp)} ج.م
+           (${r.payment.financing_premium_pct}%)</b> — دي تكلفة التمويل/الانتظار.
+           إجمالي ما ستدفعه مع وديعة الصيانة: ${fmt(r.payment.total_outlay_with_maintenance_egp)} ج.م اسمياً.</p>
+           <p class="mut">${r.payment.note_ar}</p>`}
       <h3>العقارات الحقيقية اللي قارنّا بيها</h3>
       <div class="scroll"><table><tr><th>المصدر</th><th>المكان</th><th>م²</th>
       <th>قائمة/م²</th><th>تقسيط</th><th>نقدي/م²</th><th>تاريخ</th></tr>
