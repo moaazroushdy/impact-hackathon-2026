@@ -29,7 +29,8 @@ const pill = (cls, text) => `<span class="pill ${cls}">${ICON[PILL_ICON[cls]]}${
 const seg = (name, opts, cur) => `<div class="seg" role="group" data-seg="${name}">${opts.map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${o[0] === cur}">${o[1]}</button>`).join('')}</div>`;
 const EV = t => E.TYPES[t].real ? 'real' : 'sim';
 const TYPE_OPTS = Object.keys(E.TYPES).map(k => [k, `<i class="evd ${EV(k)}" aria-hidden="true"></i>${E.TYPES[k].ar}`]);
-const evTag = (ev, extra) => `<span class="ev ${ev}">${ev === 'real' ? 'بيانات فعلية' : 'بيانات تجريبية'}${extra ? ' · ' + extra : ''}</span>`;
+const isLand = v => v.evidence === 'official';   // الأراضي: أسعار طرح رسمية منشورة
+const evTag = (ev, extra) => `<span class="ev ${ev === 'official' ? 'real' : ev}">${ev === 'real' || ev === 'official' ? 'بيانات فعلية' : 'بيانات تجريبية'}${extra ? ' · ' + extra : ''}</span>`;
 const EV_KEY = '<span class="evkey"><span><i class="evd real" aria-hidden="true"></i>بيانات فعلية</span><span><i class="evd sim" aria-hidden="true"></i>بيانات تجريبية</span></span>';
 const RS = E.real.stats, DS = E.DATA.meta;
 const Z5 = (E.real.zones.find(z => z.name === 'The 5th Settlement') || {}).id || null;
@@ -42,9 +43,9 @@ const DEF = {
   commercial: { units: 90, f: { usage: 1, floor: 3, finish: 1, front: 0, age: 6 } },
   industrial: { units: 3000, f: { usage: 0, built: 1600, age: 8, power: 1 } },
   hotel: { units: 150, f: { usage: 1, age: 12, nile: 0, adr: '', occ: '' } },
-  land: { units: 800, f: { usage: 0, corner: 1, street: 0, util: 1 } }
+  land: { units: 1000, f: { usage: 1 } }
 };
-const S = {
+const S = { calc: { open: false, sub: '' },
   form: FORM0(), review: null,   // review: رقم قرار عليه اعتراض نصحّح بياناته
   result: null, formErrors: null, decision: null,
   req: { id: null, docs: {}, inspect: null },   // الطلب المفتوح: مستنداته ومعاينته
@@ -61,14 +62,16 @@ if (saved && Array.isArray(saved.materials)) saved.materials.forEach(m => { if (
 if (saved && typeof saved.known === 'string') S.test.text = saved.known.slice(0, 200000);
 if (saved && Array.isArray(saved.decisions)) saved.decisions.slice().reverse().forEach(d => { if (E.D[d.districtId] && E.TYPES[d.type]) E.addDecision(Object.assign({}, d, { user: true })); });
 if (saved && Array.isArray(saved.requests)) saved.requests.slice().reverse().forEach(q => { if (q && /^T\d+$/.test(q.id) && E.D[q.districtId] && E.TYPES[q.type] && Array.isArray(q.log)) E.saveRequest(Object.assign({}, q, { user: true })); });
+if (saved && Array.isArray(saved.removed)) saved.removed.forEach(r => { if (r && /^T\d+$/.test(r.id)) E.removeRequest(r.id, r.by, r); });
+E.adoptDecisions();
 if (saved && Array.isArray(saved.refs)) saved.refs.slice(0, 3000).filter(r => r && typeof r.key === 'string').sort((a, b) => a.key.includes('@') - b.key.includes('@')).forEach(r => {   // الحالي أولًا ثم الأسعار السابقة
    
     if (!r || typeof r.key !== 'string') return; if (r.key === 'far') r.key = 'far:rnc'; const now = E.refAt(r.key); if (!now) return;   // «far» مفتاح قديم لمصر كلها
-    // حفظ قديم بلا اسم من أدخل الرقم: يرجع «يحتاج مراجعة» ولا يُعتمد تلقائيًا
+    // حفظ قديم بلا اسم من أدخل الرقم: يرجع «ينتظر الاعتماد» ولا يُعتمد تلقائيًا
     if (r.user !== false) { if (!E.setRef(r.key, Object.assign({}, r, { enteredBy: r.enteredBy || 'غير مسجّل', confirm: true })).ok) return; } else if (now.value !== r.value || now.date !== r.date) return;
     if (r.approvedBy) E.approveRef(r.key, { by: r.approvedBy, at: r.approvedAt, trust: true });
   }); } catch (e) { /* التخزين المحلي غير متاح: نكمل بدونه */ }
-const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify({ decisions: E.state.decisions.filter(d => d.user), requests: E.state.requests.filter(q => q.user), contracts: E.state.contracts, monthly: E.state.monthly, materials: E.state.materials, known: S.test.text, refs: E.refRows(true).filter(r => r.user || r.status === 'approved').map(r => ({ key: r.key, value: r.value, source: r.source, url: r.url, date: r.date, basis: r.basis, hint: r.cityId ? r.hint : undefined, proof: r.proof, enteredBy: r.enteredBy, user: r.user, approvedBy: r.by, approvedAt: r.approvedAt })) })); } catch (e) { /* لا شيء */ } };
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify({ decisions: E.state.decisions.filter(d => d.user), requests: E.state.requests.filter(q => q.user), removed: E.state.removed, contracts: E.state.contracts, monthly: E.state.monthly, materials: E.state.materials, known: S.test.text, refs: E.refRows(true).filter(r => r.user || r.status === 'approved').map(r => ({ key: r.key, value: r.value, source: r.source, url: r.url, date: r.date, basis: r.basis, hint: r.cityId ? r.hint : undefined, proof: r.proof, enteredBy: r.enteredBy, user: r.user, approvedBy: r.by, approvedAt: r.approvedAt })) })); } catch (e) { /* لا شيء */ } };
 
 /* ---------- نموذج Claude داخل الصفحة (اختياري): استخراج الإعلانات وتحليل صور المعاينة ---------- */
 const AI = { sample: null, images: false };
@@ -94,9 +97,11 @@ const idx = arr => arr.map((v, i) => [i, v]);
 const SAMPLE_DOC = () => ({ year: '2006', cond: 'average' });
 const VIEWS = ['شارع رئيسي', 'شارع جانبي', 'حديقة أو مساحة خضراء', 'النيل', 'البحر', 'داخلية'];
 function formHTML() {
-  const F = S.form, f = F.f, t = F.type, real = E.TYPES[t].real, all = real ? E.cities : E.districts, govs = Array.from(new Set(all.map(d => d.gov)));
+  const F = S.form, f = F.f, t = F.type, real = E.TYPES[t].real, land = t === 'land', all = land ? E.landCities : real ? E.cities : E.districts, govs = Array.from(new Set(all.map(d => d.gov)));
   const d = E.D[F.districtId], gov = d.gov, ds = all.filter(x => x.gov === gov), doc = F.doc || (F.doc = {});
-  const loc = sel('f-gov', 'المحافظة', govs.map(g => [g, g]), gov) + (real
+  const loc = sel('f-gov', 'المحافظة', govs.map(g => [g, g]), gov) + (land
+    ? sel('f-district', 'المدينة', ds.map(c => [c.id, `${c.ar} (${c.n === 1 ? 'سعر واحد' : c.n === 2 ? 'سعران' : c.n < 11 ? c.n + ' أسعار' : c.n + ' سعرًا'})`]), F.districtId)
+    : real
     ? sel('f-district', 'المدينة', ds.map(c => [c.id, `${c.ar} (${c.n} إعلانًا)`]), F.districtId) + sel('f-sector', 'المجمّع أو الحي', [['', 'غير محدد']].concat(d.zones.map(z => [z.id, `${z.ar} (${z.byCity[d.id]})`]), E.extraPlaces(d.id).map(x => ['p:' + x, `${x} (سعر منشور فقط)`])), F.pocketId || '')
     : sel('f-district', 'المنطقة', ds.map(x => [x.id, x.ar]), F.districtId) + sel('f-sector', 'القطاع داخل المنطقة', [['', 'غير محدد (مركز المنطقة)']].concat(d.pockets.map(p => [p.id, p.ar])), F._xy ? '' : (F.pocketId || '')))
     + `<div class="field" data-f="f-street"><label for="f-street">الشارع</label><input id="f-street" type="text" value="${esc(F.street)}" maxlength="120" placeholder="مثال: شارع التسعين الشمالي"></div>`;
@@ -117,23 +122,22 @@ function formHTML() {
     spec = sel('f-usage', 'التصنيف الفندقي', idx(E.USAGE[t]), f.usage) + inp('f-units', 'عدد الغرف', F.units, 'min="10" inputmode="numeric"');
     more = inp('f-age', 'عمر المنشأة (سنة)', f.age, 'min="0" inputmode="numeric"') + chk('f-nile', 'إطلالة نيلية', f.nile) + inp('f-adr', 'متوسط سعر الغرفة/ليلة', f.adr, 'min="0" placeholder="من العقارات المشابهة"') + inp('f-occ', 'نسبة الإشغال %', f.occ, 'min="5" max="100" placeholder="من العقارات المشابهة"'); now = ['عمر ' + (f.age || 0) + ' سنة', +f.nile ? 'إطلالة نيلية' : 'بلا إطلالة نيلية', f.adr ? 'سعر الغرفة ' + n0(f.adr) : 'سعر الغرفة والإشغال من العقارات المشابهة'];
   } else {
-    spec = sel('f-usage', 'الاستخدام المخطط', idx(E.USAGE[t]), f.usage) + inp('f-units', 'المساحة (م²)', F.units, 'min="50" inputmode="numeric"');
-    more = chk('f-corner', 'قطعة ناصية', f.corner) + chk('f-mainst', 'على شارع رئيسي', f.street) + chk('f-util', 'موصّلة بالمرافق', f.util); now = [+f.corner ? 'ناصية' : 'ليست ناصية', +f.street ? 'شارع رئيسي' : 'شارع جانبي', +f.util ? 'بمرافق' : 'بلا مرافق'];
+    spec = sel('f-usage', 'استخدام الأرض', [0, 6, 1, 3, 2, 4, 5].map(i => [i, E.USAGE[t][i]]), f.usage) + inp('f-units', 'المساحة (م²)', F.units, 'min="50" inputmode="numeric"');
   }
   const photo = AI.images && (t === 'residential' || t === 'commercial') ? `<div class="field wide"><span class="flabel">صورة من الداخل لاقتراح مستوى التشطيب</span><div class="actions"><input id="f-photo" type="file" accept="image/*" class="vh"><label for="f-photo" class="btn sm">اختر صورة</label><button type="button" class="btn sm" id="photo-run">حلّل الصورة</button><span class="small muted" id="photo-name">لم تُختر صورة</span></div><span class="small muted" id="photo-status">الاقتراح يراجعه المعاين قبل الاعتماد.</span></div>` : '';
   // خصائص يطلبها ملف التقييم ولا تذكرها بيانات المصدر: تُسجَّل في التقرير ولا تغيّر الرقم
-  const extra = (t === 'hotel' ? '' : sel('f-dview', 'الإطلالة', [['', 'غير محددة']].concat(VIEWS.map(x => [x, x])), doc.view || ''));
+  const extra = (t === 'hotel' || land ? '' : sel('f-dview', 'الإطلالة', [['', 'غير محددة']].concat(VIEWS.map(x => [x, x])), doc.view || ''));
   const rentIn = t === 'residential' ? rentFields(F, doc) : '';
   // سنة البناء وحالته: تدخلان في القيمة المرجعية فقط، لأن الإعلانات لا تذكرهما
   const built = t !== 'residential' ? '' : +f.completion === 2 ? '<p class="note wide">العقار تحت الإنشاء، فلا يُخصم منه عمر.</p>' : inp('f-dyear', 'سنة البناء', doc.year, `min="1800" max="${new Date().getFullYear()}" inputmode="numeric" placeholder="مثال: 2006"`) + sel('f-dcond', 'حالة المبنى', [['', 'غير محددة']].concat(Object.keys(E.COND).map(k => [k, E.COND[k]])), doc.cond || '');
   const landIn = t === 'residential' ? E.refPlaces(F.districtId, true) : [], landSel = landIn.length ? sel('f-dland', 'مكان الأرض', [['', 'حسب الحي أو المدينة']].concat(landIn.map(x => [x, x])), doc.land || '') : '';
   const sec = (title, sub) => `<h3 class="fsec">${title}${sub ? ` <small>${sub}</small>` : ''}</h3>`;
   return `<form class="form f4c" id="vform" novalidate>
-    <div class="field wide"><span class="flabel">نوع العقار</span>${seg('ftype', TYPE_OPTS, t).replace('class="seg"', 'class="seg types"')}<div class="evline">${evTag(real ? 'real' : 'sim')}<span>${real ? `${n0(RS.clean)} إعلان بيع في ${RS.cities} مدينة` : 'أرقام تعرض طريقة الحساب، وليست أسعار سوق'}</span></div></div>
+    <div class="field wide"><span class="flabel">نوع العقار</span>${seg('ftype', TYPE_OPTS, t).replace('class="seg"', 'class="seg types"')}<div class="evline">${evTag(real ? 'real' : 'sim')}<span>${land ? `${n0(E.stats.byType.land.sale)} سعرًا من طروحات وقرارات رسمية في ${E.landCities.length} مدينة` : real ? `${n0(RS.clean)} إعلان بيع في ${RS.cities} مدينة` : 'أرقام تعرض طريقة الحساب، وليست أسعار سوق'}</span></div></div>
     ${sec('الموقع')}${loc}
     ${sec('المواصفات الأساسية')}${spec}
     ${built ? sec(landSel ? 'عمر المبنى ومكان الأرض' : 'عمر المبنى وحالته', 'لحساب القيمة المرجعية') + built + landSel : ''}
-    <details class="more" id="f-more"${S.more ? ' open' : ''}><summary><b>مواصفات إضافية (اختيارية)</b><span class="now">${now.map(esc).join(' · ')}</span></summary><div class="form f4c">${sec('تحسّن دقة التقدير')}${more}${photo}${rentIn ? sec('تؤثر في القيمة الإيجارية', 'لا تغيّر سعر البيع، لأن إعلانات البيع لا تذكرها') + rentIn : ''}${extra ? sec('تُسجَّل في التقرير', t === 'residential' ? 'لا تغيّر القيمة السوقية، لأن إعلانات المصدر لا تذكرها' : 'لا تغيّر الرقم') + extra : ''}</div></details>
+    ${land ? '' : `<details class="more" id="f-more"${S.more ? ' open' : ''}><summary><b>مواصفات إضافية (اختيارية)</b><span class="now">${now.map(esc).join(' · ')}</span></summary><div class="form f4c">${sec('تحسّن دقة التقدير')}${more}${photo}${rentIn ? sec('تؤثر في القيمة الإيجارية', 'لا تغيّر سعر البيع، لأن إعلانات البيع لا تذكرها') + rentIn : ''}${extra ? sec('تُسجَّل في التقرير', t === 'residential' ? 'لا تغيّر القيمة السوقية، لأن إعلانات المصدر لا تذكرها' : 'لا تغيّر الرقم') + extra : ''}</div></details>`}
     ${S.formErrors ? `<div class="errors" role="alert">${S.formErrors.map(esc).join('<br>')}</div>` : ''}
     <div class="actions submit"><button class="btn primary" type="submit">احسب التقدير</button><button class="btn" type="button" id="f-reset">املأ بمثال جاهز</button></div>
   </form>`;
@@ -161,19 +165,19 @@ function compute(logIt) {
   const F = S.form, v = E.valuate(inputOf(F));
   S.formErrors = v.code === 'invalid' ? v.errors : null;
   if (F.type === 'residential' && +F.f.completion !== 2 && E.badYear((F.doc || {}).year)) { S.formErrors = (S.formErrors || []).concat(`سنة البناء يجب أن تكون بين 1800 و${new Date().getFullYear()}.`); return; }
-  if (v.code !== 'invalid') { const o = F.doc || {}; S.result = v; S.decision = null; S.dirty = false; S.dmode = 'keep'; const res = F.type === 'residential', built = res && +F.f.completion !== 2; S.refSnap = null; S.resultDoc = { gov: (E.D[F.districtId] || {}).gov, view: o.view, floor: !res ? '' : o.floor === '0' ? 'أرضي' : o.floor, year: built ? o.year : '', cond: built ? o.cond : '', land: res ? o.land : '' }; S.input = JSON.parse(JSON.stringify(inputOf(F))); if (logIt && v.ok) E.log('تقدير جديد', v.summary + ` — ${money(v.market.value)} (موثوقية ${v.confidence.letter} · ${v.confidence.gradeAr}، ${v.evidence === 'real' ? 'بيانات فعلية' : 'بيانات تجريبية'})`, USER); if (logIt && !v.ok) E.log('تعذّر إصدار تقدير', `${v.typeAr} — ${v.district}: بيانات غير كافية`, USER); }
+  if (v.code !== 'invalid') { const o = F.doc || {}; S.result = v; S.decision = null; S.dirty = false; S.dmode = 'keep'; const res = F.type === 'residential', built = res && +F.f.completion !== 2; S.refSnap = null; S.resultDoc = { gov: (E.D[F.districtId] || {}).gov, view: o.view, floor: !res ? '' : o.floor === '0' ? 'أرضي' : o.floor, year: built ? o.year : '', cond: built ? o.cond : '', land: res ? o.land : '' }; S.input = JSON.parse(JSON.stringify(inputOf(F))); if (logIt && v.ok) E.log('تقدير جديد', v.summary + ` — ${money(v.market.value)} (موثوقية ${v.confidence.gradeAr}، ${v.evidence !== 'sim' ? 'بيانات فعلية' : 'بيانات تجريبية'})`, USER); if (logIt && !v.ok) E.log('تعذّر إصدار تقدير', `${v.typeAr} — ${v.district}: بيانات غير كافية`, USER); }
 }
 function rangeBar(low, val, high, ticks, caption) {
   const all = [low, high].concat(ticks), lo = Math.min.apply(null, all) * .97, hi = Math.max.apply(null, all) * 1.03, P = x => ((x - lo) / (hi - lo) * 100).toFixed(2);
   return `<div class="range" aria-hidden="true"><div class="track">${ticks.map(t => `<i class="tick" style="left:${P(t)}%"></i>`).join('')}<div class="band" style="left:${P(low)}%;width:${(P(high) - P(low)).toFixed(2)}%"></div><div class="mark" style="left:${P(val)}%"></div></div><div class="ends" style="padding-left:${P(low)}%;padding-right:${(100 - P(high)).toFixed(2)}%"><span>${short(low)}</span><span>${short(high)}</span></div><div class="cap">${caption}</div></div>`;
 }
 function compsTable(list, unit, rent) {
-  return `<div class="scroll"><table class="tbl nw cards"><thead><tr><th>المصدر</th><th>الموقع</th><th>الوصف</th><th class="n">${unit === 'غرفة' ? 'الغرف' : 'المساحة'}</th><th>تاريخ الإعلان</th><th class="n">المسافة</th><th class="n">${rent ? 'الإيجار المعلن/شهر' : 'السعر المعلن'}</th><th class="n">سعر الوحدة</th><th class="n">بعد التسوية</th><th class="n">التشابه</th></tr></thead><tbody>${list.map(c => `<tr><td data-l="المصدر">${esc(c.source)}</td><td data-l="الموقع">${esc(c.district)}<br><span class="muted small">${esc(c.sector)}</span></td><td data-l="الوصف">${esc(c.desc)}</td><td data-l="${unit === 'غرفة' ? 'الغرف' : 'المساحة'}" class="n">${n0(c.units)}</td><td data-l="تاريخ الإعلان">${fdate(c.date)}</td><td data-l="المسافة" class="n">${c.km.toFixed(1)} كم</td><td data-l="${rent ? 'الإيجار المعلن/شهر' : 'السعر المعلن'}" class="n">${short(c.ask)}${c.pay ? `<br><span class="muted small">تقسيط ${c.pay.years} سنوات</span>` : ''}</td><td data-l="سعر الوحدة" class="n">${n0(c.ppu)}</td><td data-l="بعد التسوية" class="n"><b>${n0(c.adjPpu)}</b></td><td data-l="التشابه" class="n">${c.sim}%<span class="simbar"><i style="width:${c.sim}%"></i></span></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="scroll"><table class="tbl cards comps"><thead><tr><th>العقار</th><th class="n">${rent ? 'الإيجار المعلن/شهر' : 'السعر المعلن'}</th><th class="n">سعر الوحدة</th><th class="n">بعد تعديل الفروق</th><th class="n">التشابه</th></tr></thead><tbody>${list.map(c => `<tr><td data-l="العقار"><span>${compName(c, unit)}</span></td><td data-l="${rent ? 'الإيجار المعلن/شهر' : 'السعر المعلن'}" class="n"><span>${short(c.ask)}${c.pay ? `<br><span class="muted small">تقسيط ${c.pay.years} سنوات</span>` : ''}</span></td><td data-l="سعر الوحدة" class="n">${n0(c.ppu)}</td><td data-l="بعد تعديل الفروق" class="n"><b>${n0(c.adjPpu)}</b></td><td data-l="التشابه" class="n">${c.sim}%</td></tr>`).join('')}</tbody></table></div>`;
 }
 const IVS_URL = 'https://viewpoint.pwc.com/dt/gx/en/ivsc/international_valuat/assets/IVS-effective-31-Jan-2022.pdf';
-const plat = c => `<bdi>${esc(c.source)}</bdi> <span class="muted small"><bdi>#${esc(c.ref)}</bdi><br>رُصد ${fdate(c.date)}</span>`;
+const compName = (c, unit) => `${esc(c.desc)}، ${n0(c.units)} ${esc(unit)}<br><span class="muted small">${esc(c.district)}${c.sector ? `، <bdi>${esc(c.sector)}</bdi>` : ''}<br><bdi>${esc(c.source)}</bdi>${c.ref ? ` <bdi>#${esc(c.ref)}</bdi>` : ''}</span>`;
 function compsTableReal(list) {
-  return `<div class="scroll"><table class="tbl nw cards" id="comps"><thead><tr><th>الإعلان</th><th>الموقع</th><th>الوصف</th><th class="n">المساحة</th><th class="n">السعر المعلن</th><th class="n">السعر كاش</th><th class="n">سعر متر الوحدة كاش</th><th class="n">بعد تعديل الفروق</th><th class="n">التشابه</th></tr></thead><tbody>${list.map(c => `<tr><td data-l="الإعلان">${plat(c)}</td><td data-l="الموقع">${esc(c.district)}<br><span class="muted small"><bdi>${esc(c.sector)}</bdi></span></td><td data-l="الوصف">${esc(c.desc)}</td><td data-l="المساحة" class="n">${n0(c.units)}</td><td data-l="السعر المعلن" class="n"><span>${short(c.ask)}<br><span class="muted small">${c.pay ? payText(c.pay) : 'كاش'}</span></span></td><td data-l="السعر كاش" class="n">${short(c.cash)}</td><td data-l="سعر المتر كاش" class="n">${n0(c.ppu)}</td><td data-l="بعد تعديل الفروق" class="n"><b>${n0(c.adjPpu)}</b></td><td data-l="التشابه" class="n">${c.sim}%<span class="simbar"><i style="width:${c.sim}%"></i></span></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="scroll"><table class="tbl cards comps" id="comps"><thead><tr><th>العقار</th><th class="n">السعر المعلن</th><th class="n">سعر المتر كاش</th><th class="n">بعد تعديل الفروق</th><th class="n">التشابه</th></tr></thead><tbody>${list.map(c => `<tr><td data-l="العقار"><span>${compName(c, 'م²')}</span></td><td data-l="السعر المعلن" class="n"><span>${short(c.ask)}<br><span class="muted small">${c.pay ? `${payText(c.pay)}<br>يساوي كاش <span class="cash">${short(c.cash)}</span>` : 'كاش'}</span></span></td><td data-l="سعر المتر كاش" class="n">${n0(c.ppu)}</td><td data-l="بعد تعديل الفروق" class="n"><b>${n0(c.adjPpu)}</b></td><td data-l="التشابه" class="n">${c.sim}%</td></tr>`).join('')}</tbody></table></div>`;
 }
 const payText = p => `تقسيط ${trim(p.years)} سنوات، مقدم ${Math.round(p.down * 100)}%`;
 const rateLine = v => { const n = v.comparables.filter(c => c.pay).length, r = v.cashRate; return n ? `${n === 1 ? 'منها إعلان واحد بالتقسيط، حُوِّل' : n === 2 ? 'منها إعلانان بالتقسيط، حُوِّلا' : `منها ${n} بالتقسيط، حُوِّلت`} إلى ما يساويه السعر كاش اليوم بمعدل ${trim(r.value)}% سنويًا (<a href="${esc(r.url || '#sources/refs')}"${r.url ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(r.name)}</a>).` : 'كلها معروضة كاش.'; };
@@ -184,17 +188,17 @@ function anchorsHTML(v) {
 }
 /* كيف حُسب الرقم: خطوات قابلة للمراجعة باليد */
 function stepsHTML(v) {
-  const mk = v.market, m = mk.methods, cal = mk.calibration, u = esc(v.unit), li = (t, n, unit) => `<li><span>${t}</span><b>${n}${unit ? ` <small>${unit}</small>` : ''}</b></li>`, per = 'جنيه/' + u, real = v.evidence === 'real'; let L = '';
-  if (real) L = li(`${m[0].ar} <small class="muted">(${m[0].note})</small>`, n0(m[0].ppu), per) + li(`وسيط ${v.comparables.length} إعلانات مشابهة بسعر الكاش بعد تعديل الفروق`, n0(m[1].ppu), per) + li('متوسط الرقمين', n0(mk.rawValue / v.units), per);
-  else L = m.map(x => li(`${esc(x.ar)} <small class="muted">(وزن ${Math.round(x.weight * 100)}%)</small>`, n0(x.ppu), per)).join('') + li('المتوسط الموزون للطرق', n0(mk.rawValue / v.units), per);
-  if (cal.n) L += li(`معايرة من ${cal.n} قرارات لجان`, pct(cal.factor - 1));
+  const mk = v.market, m = mk.methods, u = esc(v.unit), li = (t, n, unit) => `<li><span>${t}</span><b>${n}${unit ? ` <small>${unit}</small>` : ''}</b></li>`, per = 'جنيه/' + u, real = v.evidence === 'real'; let L = '';
+  if (real) L = li(`${m[0].ar} <small class="muted">(${m[0].note})</small>`, n0(m[0].ppu), per) + li(`وسيط ${v.comparables.length} إعلانات مشابهة بسعر الكاش بعد تعديل الفروق`, n0(m[1].ppu), per) + li('متوسط الرقمين', n0(mk.ppu), per);
+  else L = m.map(x => li(`${esc(x.ar)} <small class="muted">(وزن ${Math.round(x.weight * 100)}%)</small>`, n0(x.ppu), per)).join('') + li('المتوسط الموزون للطرق', n0(mk.ppu), per);
+  if (isLand(v)) L = m.map(x => li(`${esc(x.ar)} <small class="muted">(${esc(x.note)})</small>`, n0(x.ppu), per)).join('') + (m.length > 1 ? li('متوسط الرقمين', n0(mk.ppu), per) : '');
   return `<ol class="steps">${L}<li class="sum"><span>× ${n0(v.units)} ${u}</span><b>${money(mk.value)}</b></li></ol>`;
 }
 // القيمة من رقمين ظاهرين: توقّع النموذج والعقارات المشابهة
 function mixHTML(v) {
   const [ai, cs] = v.market.methods, per = 'جنيه/' + esc(v.unit), box = (cls, t, n, s) => `<div class="${cls}"><span>${t}</span><b>${n0(sig3(n))} <small>${per}</small></b><small>${s}</small></div>`;
   return `<p>القيمة السوقية هي متوسط رقمين: رقم يتوقعه نموذج الذكاء الاصطناعي، ورقم من عقارات مشابهة معروضة للبيع.</p>
-    <div class="mix" id="mix">${box('ai', ai.ar, ai.ppu, `تعلّم من ${n0(ai.trained)} إعلان كيف يتغير السعر مع المكان والمساحة والمواصفات`)}${box('', 'العقارات المشابهة', cs.ppu, `وسيط ${v.comparables.length} إعلانات بسعر الكاش، بعد تعديل فروقها عن عقارك`)}${box('sum', 'متوسط الرقمين', v.market.rawValue / v.units, `× ${n0(v.units)} ${esc(v.unit)}${v.market.calibration.n ? '، ثم معايرة اللجان' : ''} = القيمة السوقية`)}</div>`;
+    <div class="mix" id="mix">${box('ai', ai.ar, ai.ppu, `تعلّم من ${n0(ai.trained)} إعلان كيف يتغير السعر مع المكان والمساحة والمواصفات`)}${box('', 'العقارات المشابهة', cs.ppu, `وسيط ${v.comparables.length} إعلانات بسعر الكاش، بعد تعديل فروقها عن عقارك`)}${box('sum', 'متوسط الرقمين', v.market.ppu, `× ${n0(v.units)} ${esc(v.unit)} = القيمة السوقية`)}</div>`;
 }
 // السعر المنشور لنفس المكان والنوع، للمقارنة
 const ptSrc = p => `${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><bdi>${esc(p.src.includes('Kaggle') ? 'Kaggle' : p.src)}</bdi></a>` : `<bdi>${esc(p.src)}</bdi>`}، ${fmonth(p.month)}`;
@@ -215,9 +219,9 @@ function tipsHTML(v) {
   return T.length ? `<p class="small" style="margin-top:12px"><b>لتقدير أدق:</b></p><div class="tips">${T.map(x => `<button type="button" class="btn sm" data-focus="${x[0]}">${x[1]}</button>`).join('')}</div>` : '';
 }
 /* ---------- فلو التقييم: خمس خطوات بترتيب عمل المقيّم واللجنة ---------- */
-const STEPS = [['بيانات العقار', 'أدخل موقع العقار ومواصفاته'], ['التقدير', 'راجع القيمة وأسبابها'], ['المقارنة', 'قارن بعقارات مشابهة'], ['قرار اللجنة', 'اعتمد القيمة أو عدّلها'], ['التقرير', 'اطبع وتابع على الخريطة']];
+const STEPS = [['بيانات العقار', 'أدخل موقع العقار ومواصفاته'], ['التقدير', 'راجع القيمة وأسبابها'], ['المقارنة', 'قارن بعقارات مشابهة'], ['قرار اللجنة', 'اعتمد القيمة أو عدّلها'], ['التقرير', 'اطبعه أو احفظه']];
 const reach = () => (!S.result || S.dirty) ? 1 : !S.result.ok ? 2 : S.review ? 3 : S.decision ? 5 : 4;   // آخر خطوة متاحة الآن
-const newValuation = () => { S.form = FORM0(); S.review = null; S.req = { id: null, docs: {}, inspect: null }; S.result = S.decision = S.refSnap = S.formErrors = null; S.dirty = false; S.dmode = 'keep'; S.pm = ''; };
+const newValuation = () => { S.form = FORM0(); S.review = null; S.req = { id: null, docs: {}, inspect: null }; S.result = S.decision = S.refSnap = S.formErrors = null; S.dirty = false; S.dmode = 'keep'; S.pm = ''; S.calc = { open: false, sub: '' }; };
 const go = n => { const h = '#valuation' + (n > 1 ? '/' + n : ''); if (location.hash === h) render(); else location.hash = h; };
 /* تصحيح بيانات قرار عليه اعتراض: شريط ثابت فوق الخطوات يرجع بالتقدير الجديد إلى ملف الاعتراض */
 const F_AR = { bed: 'عدد الغرف', bath: 'عدد الحمّامات', completion: 'حالة التسليم', comp: 'داخل كمبوند', floor: 'الدور', finish: 'التشطيب', usage: 'نوع الوحدة', age: 'العمر', front: 'الواجهة', built: 'مساحة المباني', power: 'الكهرباء', nile: 'إطلالة نيلية', adr: 'سعر الليلة', occ: 'الإشغال', corner: 'ناصية', street: 'شارع رئيسي', util: 'المرافق' };
@@ -229,16 +233,16 @@ function formChanges(a, b) {
   if (['place', 'fur', 'elev'].concat(RENT_CHK.map(x => x[0])).some(k => s((a.rent || {})[k]) !== s((b.rent || {})[k]))) L.push('مواصفات الإيجار');
   return L;
 }
-const reviewBar = () => !S.review ? '' : `<div class="rbar" id="review-bar"><span><b>تصحيح بيانات القرار <bdi>${esc(S.review)}</bdi> بعد اعتراض.</b> ${S.result && S.result.ok && !S.dirty ? `التقدير بهذه البيانات ${money(S.result.market.value)}.` : 'عدّل ما تغيّر في البيانات، ثم احسب.'}</span><span class="actions">${S.result && S.result.ok && !S.dirty ? '<button type="button" class="btn sm primary" id="rv-save">استخدم هذا التقدير في الاعتراض</button>' : ''}<button type="button" class="btn sm" id="rv-cancel">إلغاء والرجوع للاعتراض</button></span></div>`;
+const reviewBar = () => !S.review ? '' : `<div class="rbar" id="review-bar"><span><b>تصحيح بيانات ${E.reqName(S.review)} بعد اعتراض.</b> ${S.result && S.result.ok && !S.dirty ? `التقدير بهذه البيانات ${money(S.result.market.value)}.` : 'عدّل ما تغيّر في البيانات، ثم احسب.'}</span><span class="actions">${S.result && S.result.ok && !S.dirty ? '<button type="button" class="btn sm primary" id="rv-save">استخدم هذا التقدير في الاعتراض</button>' : ''}<button type="button" class="btn sm" id="rv-cancel">إلغاء والرجوع للاعتراض</button></span></div>`;
 function stepperHTML(cur) {
   const r = reach();
   return `<nav aria-label="خطوات التقييم"><ol class="stepper">${STEPS.map((s, i) => { const n = i + 1, done = n < cur && n <= r; return `<li class="${n === cur ? 'on' : done ? 'done' : ''}"><button type="button" data-step="${n}"${n === cur ? ' aria-current="step"' : ''}${n > r ? ' disabled' : ''}><span class="num">${done ? '✓' : n}</span><span class="t"><b>${s[0]}</b><small>${s[1]}</small></span></button></li>`; }).join('')}</ol></nav>`;
 }
 const stepNav = (prev, next) => `<div class="stepnav">${next ? `<button type="button" class="btn primary" data-step="${next[0]}">${next[1]}</button>` : ''}${prev ? `<button type="button" class="btn" data-step="${prev[0]}">${prev[1]}</button>` : ''}</div>`;
-const confPill = v => pill(v.confidence.grade, 'الموثوقية: ' + v.confidence.gradeAr);
+const confPill = v => pill(v.evidence === 'sim' && v.confidence.grade === 'high' ? 'medium' : v.confidence.grade, 'الموثوقية: ' + v.confidence.gradeAr);
 const subjectLine = v => `${esc(v.summary)}${v.sector ? ' · <bdi>' + esc(v.sector) + '</bdi>' : ''}${v.street ? ' · ' + esc(v.street) : ''}`;
-const stripHTML = v => `<div class="strip"><span class="what">${subjectLine(v)}</span><span><span class="muted">التقدير</span> <b>${money(v.market.value)}</b></span>${confPill(v)}</div>`;
-const evNote = v => v.evidence === 'real' ? 'أسعار عرض' : 'ليست أسعار سوق';
+const stripHTML = v => `<div class="strip"><span class="what">${subjectLine(v)}</span><span><span class="muted">التقدير</span> <b>${money(v.market.value)}</b>${v.market.fixed ? '' : ` <span class="muted">(من ${short(v.market.low)} إلى ${short(v.market.high)})</span>`}</span>${v.evidence === 'sim' ? evTag('sim', evNote(v)) : confPill(v)}</div>`;
+const evNote = v => isLand(v) ? 'أسعار طرح رسمية' : v.evidence === 'real' ? 'أسعار عرض' : 'ليست أسعار سوق';
 
 /* ---- القيمة المرجعية: من التكلفة والأرقام المعتمدة، لا من الإعلانات */
 const refOf = v => v.ok && v.evidence === 'real' ? E.reference(v, S.resultDoc) : null;
@@ -263,28 +267,69 @@ function refSteps(r, v) {
 const rentRange = r => r.low == null ? '' : `${short(r.low / 12)} – ${short(r.high / 12)}`;
 const rentSrc = r => (r.sources || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a> (${fdate(x.date)})`).join('، ');
 const rentLine = r => r.model ? `${esc(r.baseLabel)}${r.steps.length ? '، ثم ' + r.steps.map(x => esc(x.label)).join('، ') : ''}` : r.contracts ? `من ${n0(r.contracts)} عقد إيجار مسجّل` : r.published ? `وسيط ${r.n} ${r.n > 10 ? 'إيجارًا معروضًا' : 'إيجارات معروضة'}: ${esc(r.group)}` : r.avgOnly ? `متوسط شقة في ${esc(r.where)}، دون مراعاة المساحة` : '';
+/* الإيجار دائمًا للعقار المكتوب في النموذج وحده، فنسمّيه بنوعه وحجمه بدل كلمة «الوحدة» */
+const RENT_THING = {
+  residential: ['هذه الشقة', 'هذا الدوبلكس أو البنتهاوس', 'هذا التاون أو التوين هاوس', 'هذه الفيلا', 'هذا الشاليه'],
+  commercial: ['هذا المحل', 'هذا المكتب', 'هذا المقر الإداري'], industrial: ['المصنع بأرضه ومبانيه', 'المخزن بأرضه ومبانيه']
+};
+const rentThing = v => v.type === 'hotel' ? 'الفندق كله' : v.type === 'land' ? 'قطعة الأرض' : v.type === 'residential' && v.subject.f.usage === 0 && v.subject.f.bed === 0 ? 'هذا الاستوديو' : RENT_THING[v.type][v.subject.f.usage] || 'هذا العقار';
+const rentSize = v => v.type === 'hotel' ? `${n0(v.units)} ${v.units % 100 >= 3 && v.units % 100 <= 10 ? 'غرف' : 'غرفة'}` : `${v.type === 'industrial' ? 'الأرض ' : ''}${n0(v.units)} م²`;
+const rentName = v => `إيجار ${rentThing(v)}${v.rent.avgOnly ? '' : ` (${rentSize(v)})`}`;   // متوسط المكان لا يعرف المساحة، فلا نكتبها بجانبه
+const inBuilding = v => ['residential', 'commercial'].includes(v.type) && v.subject.f.usage < 2;   // جزء من عمارة غالبًا: هنا يحدث اللبس
+// إيجار المتر أو الغرفة بأقل كسور تجعل ضربه في الحجم يعطي الرقم المعروض نفسه
+const rentPer = v => { const r = v.rent; let x = 0; for (let d = 0; d < 4; d++) { x = +r.ppuMonthly.toFixed(d); if (sig3(x * v.units) === sig3(r.monthly)) break; } return x.toLocaleString('en-US'); };
+function rentMath(v) {
+  const r = v.rent, h = v.type === 'hotel', plot = v.type === 'industrial';
+  return `<ol class="steps narrow" id="rent-calc"><li><span>${h ? 'إيجار الغرفة الواحدة في الشهر' : plot ? 'إيجار متر الأرض بما عليه من مبانٍ في الشهر' : 'إيجار المتر الواحد في الشهر'}${r.ppuYear ? ` <small class="muted">(${n0(r.ppuYear)} في السنة ÷ 12)</small>` : ''}</span><b>${rentPer(v)} <small>جنيه</small></b></li><li><span>${h ? 'عدد الغرف' : plot ? 'مساحة الأرض' : 'المساحة'}</span><b>× ${h ? rentSize(v) : n0(v.units) + ' م²'}</b></li><li class="sum"><span>إيجار ${rentThing(v)} في الشهر <small class="muted">(مقرّب)</small></span><b>${short(r.monthly)} <small>جنيه</small></b></li></ol>`;
+}
+// من أين جاء إيجار المتر أو الغرفة، بكلام بسيط ومن قيم النتيجة نفسها
+function rentWhy(v) {
+  const r = v.rent, rule = k => ((v.assumptions || []).find(a => a.label.includes(k)) || {}).value;
+  if (r.contracts) return `${esc(r.method.split(': ')[0])}. الوسيط هو الرقم الذي في المنتصف.`;
+  if (r.published && r.group) return `إيجار المتر هو الرقم الذي في المنتصف بين ${n0(r.n)} وحدة غير مفروشة معروضة للإيجار (${esc(r.group)}) في ${esc(r.where)}.`;
+  if (v.evidence !== 'sim') return esc(r.method);
+  if (v.type === 'hotel') { const m = v.market.methods.find(x => x.key === 'income'), [inc, from] = m ? m.note.split(' (') : [], share = rule('نسبة الإيجار من إيرادات الغرف'); return inc && share ? `إيجار الغرفة تقريبًا: ${esc(inc)} × 365 ليلة × ${esc(share)} ÷ 12 شهرًا. نسبة ${esc(share)} هي نصيب الإيجار من دخل الغرف، وهي افتراض.${from ? ' سعر الليلة والإشغال من فنادق مشابهة.' : ''}` : esc(r.method); }
+  const n = (/\((\d+)\)/.exec(r.method) || [])[1], cut = rule('خصم التفاوض على الإيجار');
+  return `إيجار ${v.type === 'industrial' ? 'متر الأرض' : 'المتر'} هو متوسط رقمين: إيجار ${n ? n0(+n) + ' ' : ''}عقارات مشابهة بعد تعديل الفروق، وتوقّع النظام من كل الإيجارات المسجّلة عنده.${cut ? ` ثم نخصم ${esc(cut)} للتفاوض.` : ''}`;
+}
 function rentCalc(v) {
   const r = v.rent;
   if (!r.ok) return `<section id="calc-rent"><h3 class="h3">القيمة الإيجارية</h3><p class="small">${esc(r.reason)}</p></section>`;
-  return `<section id="calc-rent"><h3 class="h3">القيمة الإيجارية</h3><p class="small">هذا إيجار الوحدة كلها في الشهر، وليس إيجار المتر ولا المبنى. ${r.model ? '' : esc(r.method)}</p>
-    ${r.model ? `<ol class="steps" id="rent-calc"><li><span>${esc(r.baseLabel)} <small class="muted">(من ${n0(r.n)} إعلان)</small></span><b>${n0(sig3(r.base))}</b></li>${r.steps.map(x => `<li><span>${esc(x.label)} <small class="muted">(من ${n0(x.n)} إعلان)</small></span><b>${pct(x.pct)}</b></li>`).join('')}<li class="sum"><span>الإيجار في الشهر</span><b>${n0(sig3(r.monthly))} <small>جنيه</small></b></li></ol>${r.notes.length ? `<ul class="rnotes">${r.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small muted">جُرّب على ${n0(r.test.n)} إعلان إيجار لم يرها: نصفها فرقه أقل من ${Math.round(r.test.med * 100)}%. عمر المبنى لا يدخل هنا، لأن إعلانات الإيجار لا تذكره. <a href="#price-map" data-rentmap>ما الذي يغيّر الإيجار؟</a></p>` : ''}
-    ${!r.model && r.ppuMonthly && v.evidence === 'real' ? `<p class="small" id="rent-calc"><bdi dir="ltr">${n0(r.ppuMonthly)} × ${n0(v.units)} = <b>${n0(sig3(r.monthly))}</b></bdi> جنيه في الشهر تقريبًا</p>` : ''}
+  return `<section id="calc-rent"><h3 class="h3">${rentName(v)} في الشهر</h3>${inBuilding(v) || v.evidence === 'sim' ? `<p class="small">${inBuilding(v) ? 'ليس إيجار العمارة. ' : ''}${v.evidence !== 'sim' ? '' : '<b>أرقام تجريبية</b> لشرح طريقة الحساب، وليست إيجارات من السوق.'}</p>` : ''}
+    ${r.model ? `<ol class="steps" id="rent-calc"><li><span>${esc(r.baseLabel)} <small class="muted">(من ${n0(r.n)} إعلان)</small></span><b>${n0(sig3(r.base))}</b></li>${r.steps.map(x => `<li><span>${esc(x.label)} <small class="muted">(من ${n0(x.n)} إعلان)</small></span><b>${pct(x.pct)}</b></li>`).join('')}<li class="sum"><span>إيجار ${rentThing(v)} في الشهر</span><b>${n0(sig3(r.monthly))} <small>جنيه</small></b></li></ol>${r.notes.length ? `<ul class="rnotes">${r.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p class="small muted">جُرّب على ${n0(r.test.n)} إعلان إيجار لم يرها: نصفها فرقه أقل من ${Math.round(r.test.med * 100)}%. عمر المبنى لا يدخل هنا، لأن إعلانات الإيجار لا تذكره. <a href="#price-map" data-rentmap>ما الذي يغيّر الإيجار؟</a></p>` : ''}
+    ${r.model ? '' : `${r.ppuMonthly ? rentMath(v) : ''}<p class="small">${rentWhy(v)}</p>${r.note ? `<p class="small">${esc(r.note)}</p>` : ''}`}
     ${(r.examples || []).length ? `<div class="scroll"><table class="tbl cards" id="rent-ex"><thead><tr><th>أقرب الوحدات مساحةً</th><th class="n">المساحة</th><th class="n">الإيجار في الشهر</th></tr></thead><tbody>${r.examples.map(x => `<tr><td data-l="الوحدة"><span><bdi>${esc(x.place)}</bdi>، ${esc(E.D[x.cityId].ar)}</span></td><td data-l="المساحة" class="n">${n0(x.units)} م²</td><td data-l="الإيجار في الشهر" class="n"><b>${n0(x.monthly)}</b></td></tr>`).join('')}</tbody></table></div>` : ''}
-    <p class="small muted">${rentRange(r) ? `النطاق الشهري: ${rentRange(r)} جنيه. ` : ''}${rentSrc(r) ? 'المصدر: ' + rentSrc(r) + '. ' : ''}${r.published ? 'إيجارات معروضة وليست عقودًا موقّعة.' : ''}</p></section>`;
+    <p class="small muted">${rentRange(r) ? `النطاق المتوقع: من ${rentRange(r).replace(' – ', ' إلى ')} جنيه في الشهر. ` : ''}${rentSrc(r) ? 'المصدر: ' + rentSrc(r) + '. ' : ''}${r.published ? 'إيجارات معروضة وليست عقودًا موقّعة.' : ''}</p></section>`;
 }
+const subFold = (id, t, hint, body) => `<details class="dsec" id="${id}" name="calc-sub"${S.calc.sub === id ? ' open' : ''}><summary><b>${t}</b><small>${hint}</small></summary><div class="dsec-in">${body}</div></details>`;
 function calcHTML(v, ref) {
-  const real = v.evidence === 'real', mk = v.market, cal = mk.calibration, ticks = v.comparables.map(c => c.adjPpu * v.units * cal.factor), maxF = Math.max.apply(null, v.factors.map(f => Math.abs(f.pct))) || 1;
-  return `<details class="panel fold" id="calc"><summary><h2>تفاصيل الحساب</h2></summary><div class="stack calc">
-    <section><h3 class="h3">القيمة السوقية</h3>${stepsHTML(v)}${rangeBar(mk.low, mk.value, mk.high, ticks, 'النطاق المرجّح (80%). الشرطات الصغيرة: العقارات المشابهة.')}</section>
-    ${ref ? `<section id="calc-ref"><h3 class="h3">القيمة المرجعية</h3>${refSteps(ref, v)}${usedTable(ref)}${ref.viewSkipped ? '<p class="small muted">الإطلالة لم تغيّر القيمة، لأن نسبتها بلا مصدر.</p>' : ''}</section>` : ''}
-    ${rentCalc(v)}
-    <div class="grid2 even"><section><h3 class="h3">درجة الموثوقية ${v.confidence.letter} (${v.confidence.score} من 100)</h3><ul class="reasons">${v.confidence.reasons.map(x => `<li class="${x.ok ? '' : 'no'}">${esc(x.text)}</li>`).join('')}</ul></section>
-      <section><h3 class="h3">كل العوامل المؤثرة <small class="muted">مقارنةً بالعقار المعتاد في ${esc(v.district.ar)}</small></h3><div class="fbars">${v.factors.map(f => { const w = Math.max(2, Math.abs(f.pct) / maxF * 50).toFixed(1); return `<div class="fbar ${f.pct < 0 ? 'neg' : ''}"><span>${esc(f.label)}</span><span class="trk"><i style="width:${w}%"></i></span><span class="v">${pct(f.pct)}</span></div>`; }).join('')}</div></section></div>
-    <div class="grid2 even">
-      <section><h3 class="h3">مصادر البيانات وتاريخ تحديثها</h3><p class="small muted">${real ? `مجموعة البيانات <bdi>${esc(DS.dataset)}</bdi> على ${esc(DS.host)} · رخصة ${esc(DS.license)} · فترة الرصد ${fdate(RS.dateMin)} – ${fdate(RS.dateMax)}` : 'سجلات تجريبية · تاريخ اللقطة: ' + fdate(v.asOf)}</p>
-        <table class="tbl"><thead><tr><th>${real ? 'المنصة' : 'المصدر (تجريبي)'}</th><th class="n">حالات مستخدمة</th><th>${real ? 'أحدث رصد' : 'أحدث إعلان'}</th></tr></thead><tbody>${v.sources.map(s => `<tr><td><bdi>${esc(s.name)}</bdi></td><td class="n">${s.count}</td><td>${fdate(s.latest)}</td></tr>`).join('')}</tbody></table></section>
+  const real = v.evidence === 'real', mk = v.market, ticks = v.comparables.map(c => c.adjPpu * v.units), maxF = Math.max.apply(null, v.factors.map(f => Math.abs(f.pct))) || 1;
+  return `<details class="panel fold" id="calc"${S.calc.open ? ' open' : ''}><summary><h2>راجع الحساب بالتفصيل</h2></summary><div class="subs">
+    ${subFold('sub-market', 'القيمة السوقية', 'من أين جاء الرقم', `${isLand(v) ? `<p>${v.mode === 'decree' ? 'السعر محدد بقرار مجلس الوزراء، فلا يوجد تقدير هنا: سعر المتر × المساحة.' : v.mode === 'published' ? 'السعر المنشور رسميًا للمدينة × المساحة، بلا أي تعديل.' : 'القيمة متوسط رقمين: رقم يتوقعه نموذج الذكاء الاصطناعي، ورقم من قطع مشابهة في الطرح الرسمي.'}</p>` : real ? mixHTML(v) : `<p>القيمة محسوبة من ${v.comparables.length} سجلات تجريبية مشابهة، بعد تعديل الفروق.</p>`}${stepsHTML(v)}${mk.fixed ? '' : rangeBar(mk.low, mk.value, mk.high, ticks, v.mode === 'published' ? 'أقل وأعلى سعر منشور للمدينة.' : 'النطاق المرجّح (80%). الشرطات الصغيرة: العقارات المشابهة.')}${checkHTML(v)}`)}
+    ${subFold('sub-rent', 'القيمة الإيجارية', v.rent.ok ? `كيف حُسب إيجار ${rentThing(v)} في الشهر` : 'غير متاحة، وهنا السبب', rentCalc(v))}
+    ${ref ? subFold('calc-ref', 'القيمة المرجعية (من التكلفة)', ref.ok ? 'الأرض والبناء بعد خصم العمر' : 'غير متاحة، وهنا الأرقام الناقصة', `${refBox(ref)}${refSteps(ref, v)}${usedTable(ref)}${ref.viewSkipped ? '<p class="small muted">الإطلالة لم تغيّر القيمة، لأن نسبتها بلا مصدر.</p>' : ''}`) : ''}
+    ${subFold('sub-why', 'العوامل والموثوقية', 'كل ما أثّر في الرقم', `<div class="grid2 even"><section><h3 class="h3">الموثوقية ${v.confidence.gradeAr} (${v.confidence.score} من 100)</h3><ul class="reasons">${v.confidence.reasons.map(x => `<li class="${x.ok ? '' : 'no'}">${esc(x.text)}</li>`).join('')}</ul></section>
+      <section${v.factors.length ? '' : ' hidden'}><h3 class="h3">كل العوامل المؤثرة <small class="muted">${isLand(v) ? 'مقارنةً بمتوسط القطع المعلنة' : `مقارنةً بالعقار المعتاد في ${esc(v.district.ar)}`}</small></h3><div class="fbars">${v.factors.map(f => { const w = Math.max(2, Math.abs(f.pct) / maxF * 50).toFixed(1); return `<div class="fbar ${f.pct < 0 ? 'neg' : ''}"><span>${esc(f.label)}</span><span class="trk"><i style="width:${w}%"></i></span><span class="v">${pct(f.pct)}</span></div>`; }).join('')}</div></section></div>`)}
+    ${real ? subFold('sub-old', 'السعر القديم والحديث', 'قيمة العقار نفسه بأسعار شهر سابق', oldNewHTML(v)) : ''}
+    ${subFold('sub-src', 'المصادر وقواعد الحساب', 'من أين البيانات ومتى تحدّثت', `<div class="grid2 even">
+      <section><h3 class="h3">مصادر البيانات وتاريخ تحديثها</h3><p class="small muted">${isLand(v) ? 'أسعار معلنة من هيئة المجتمعات العمرانية ومجلس الوزراء، نقلًا عن الصحف المذكورة.' : real ? `مجموعة البيانات <bdi>${esc(DS.dataset)}</bdi> على ${esc(DS.host)} · رخصة ${esc(DS.license)} · فترة الرصد ${fdate(RS.dateMin)} – ${fdate(RS.dateMax)}` : 'سجلات تجريبية · تاريخ اللقطة: ' + fdate(v.asOf)}</p>
+        <table class="tbl"><thead><tr><th>${isLand(v) ? 'الإعلان' : real ? 'المنصة' : 'المصدر (تجريبي)'}</th><th class="n">حالات مستخدمة</th><th>${isLand(v) ? 'تاريخ النشر' : real ? 'أحدث رصد' : 'أحدث إعلان'}</th></tr></thead><tbody>${v.sources.map(s => `<tr><td>${s.url ? landSrc(s) : `<bdi>${esc(s.name)}</bdi>`}</td><td class="n">${s.count}</td><td>${fdate(s.latest)}</td></tr>`).join('')}</tbody></table></section>
       <section><h3 class="h3">قواعد الحساب</h3><dl class="kv">${v.assumptions.map(a => `<dt>${esc(a.label)}</dt><dd>${esc(a.value)}</dd>`).join('')}</dl></section>
-    </div>${anchorsHTML(v).replace('class="panel"', 'class="plain"')}</div></details>`;
+    </div>${anchorsHTML(v).replace('class="panel"', 'class="plain"')}`)}</div></details>`;
+}
+document.addEventListener('toggle', e => { const d = e.target; if (!d.isConnected) return; if (d.id === 'calc') S.calc.open = d.open; else if (d.classList && d.classList.contains("dsec")) { if (d.open) S.calc.sub = d.id; else if (S.calc.sub === d.id) S.calc.sub = ''; } }, true);
+/* أهم ثلاثة عوامل بكلام قصير. أثر المدينة وأثر الحي يُضربان في أثر واحد للموقع */
+function topFactors(v) {
+  const isLoc = f => /مقارنةً بمتوسط|خارج المناطق الفرعية|موقع العقار داخل/.test(f.label), loc = v.factors.filter(isLoc), L = v.factors.filter(f => !isLoc(f));
+  if (loc.length) L.push({ label: 'الموقع: ' + (v.sector ? v.sector + '، ' : '') + v.district.ar, pct: loc.reduce((a, f) => a * (1 + f.pct), 1) - 1 });
+  return L.filter(f => Math.abs(f.pct) >= .005).sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct)).slice(0, 3);
+}
+// جملة واحدة للموثوقية: الخروج عن السعر المعتاد أولًا لأنه يحتاج مراجعة
+function whyTrust(v) {
+  const c = v.check, bad = v.confidence.reasons.filter(x => !x.ok), who = c && `${E.UNIT_CLS[c.cls][0]} ${esc(c.place || v.district.ar)}`;
+  if (c && c.state !== 'inside') return `سعر المتر ${c.state === 'above' ? 'أعلى' : 'أقل'} من المعتاد لـ${who}. ${c.state === 'above' ? 'راجع التشطيب والكمبوند.' : 'راجع بيانات العقار.'}`;
+  const good = v.confidence.reasons.filter(x => x.ok), fine = v.confidence.grade === 'high';
+  return esc(((fine ? good[0] : bad[0]) || v.confidence.reasons[0]).text);
 }
 const ymOf = d => String(d).slice(0, 7);
 function oldAt(v, m) {
@@ -301,32 +346,29 @@ function oldRows(v, o) {
 const oldTable = (v, o) => `<table class="tbl cards ptab" id="old-table"><thead><tr><th scope="col">القيمة</th><th scope="col">السعر الحديث</th><th scope="col">السعر القديم: ${fmonth(o.m)}</th></tr></thead><tbody>${oldRows(v, o)}</tbody></table>`;
 function oldNewHTML(v) {
   if (v.evidence !== 'real') return ''; const M = oldMonths(v), on = M.includes(S.pm) ? S.pm : (S.pm = ''), cls = E.clsOfUnit(v.subject.f), ser = E.priceSeries(v.district.id, cls).filter(x => x.change != null && (!x.place || x.place === v.sector)).sort((a, b) => !!b.place - !!a.place)[0];
-  return `<div class="panel" id="old-new"><div class="phead"><h2>السعر القديم والسعر الحديث</h2><span class="sub">التقدير أعلاه بأحدث سعر دائمًا. اختر «السعر القديم» لترى قيمة العقار نفسه بأسعار شهر سابق.</span></div>
+  return `<div id="old-new"><div class="phead"><span class="sub">التقدير أعلاه بأحدث سعر دائمًا. اختر «السعر القديم» لترى قيمة العقار نفسه بأسعار شهر سابق.</span></div>
     <div class="mf-row">${seg('pmode', [['new', 'السعر الحديث'], ['old', 'السعر القديم']], on ? 'old' : 'new')}${on ? `<div class="field inl"><label for="pm-month">أسعار شهر</label><select id="pm-month">${M.map(m => `<option value="${m}"${m === on ? ' selected' : ''}>${fmonth(m)}</option>`).join('')}</select></div>` : ''}</div>
     ${!M.length ? '<p class="muted">لا يوجد سعر سابق محفوظ لهذا المكان. عند إدخال سعر جديد يُحفظ السابق بشهره تلقائيًا.</p>' : on ? oldTable(v, oldAt(v, on)) + '<p class="note">سعر الأرض والبناء هو آخر سعر معروف حتى هذا الشهر. لا نحسب نسبة زيادة بين العمودين عندما يختلف المصدر، لأن اختلاف الإعلانات أو القطع يظهر كأنه تغيّر في السعر. يظهر هذا الجدول في التقرير ما دام «السعر القديم» مختارًا.</p>' : `<p class="small">أحدث سعر متاح: إعلانات البيع ${fdate(v.asOf)}. <a href="#sources" data-updates>مواعيد تحديث باقي الأسعار</a>.</p>`}
     ${ser ? `<p class="diff" id="same-src">${ICON.ok}<span><b>التغيّر في المصدر نفسه:</b> متر ${E.UNIT_CLS[cls][0]} ${esc(ser.place || v.district.ar)} من ${fmonth(ser.points[0].month)} إلى ${fmonth(ser.points[ser.points.length - 1].month)}: ${pct(ser.change)} (${esc(ser.src)}).</span></p>` : ''}</div>`;
 }
 function estimateHTML(v) {
   if (!v.ok) return `<div class="empty"><h2>لا يمكن إصدار تقدير موثوق لهذا العقار</h2><p>${pill('low', 'بيانات غير كافية')} &nbsp; ${esc(v.typeAr)} في ${esc(v.district)}</p><ul>${v.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>${publishedBox(v)}<p style="margin-top:12px"><b>ما يمكن فعله</b></p><ul>${v.suggestions.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>${stepNav([1, 'عدّل بيانات العقار'])}`;
-  const real = v.evidence === 'real', mk = v.market, r = v.rent, cal = mk.calibration, ref = refOf(v);
-  const top = v.factors.slice(0, 3), bad = v.confidence.reasons.filter(x => !x.ok), good = v.confidence.reasons.filter(x => x.ok), why2 = bad.slice(0, good.length ? 1 : 2).concat(good.slice(0, 1));
+  const real = v.evidence === 'real', mk = v.market, r = v.rent, ref = refOf(v), tips = tipsHTML(v);
   return `
   <div class="cert"><div class="cert-in">
     <div class="cert-top"><span class="what">${subjectLine(v)}</span><span class="cert-tags">${evTag(v.evidence, evNote(v))}${confPill(v)}</span></div>
     ${v.fieldVisit ? `<div class="callout">${ICON.warn}<div><b>يُوصى بمعاينة ميدانية قبل الاعتماد.</b> البيانات لا تكفي للاعتماد على الرقم وحده.</div></div>` : ''}
-    <div class="values${ref ? ' v3' : ''}">
-      <div class="vbox"><div class="lbl">القيمة السوقية (بيع)</div><div class="big">${short(mk.value)} <small>جنيه</small></div><div class="per">النطاق المرجّح: ${short(mk.low)} – ${short(mk.high)}</div><div class="per">${n0(sig3(mk.ppu))} جنيه لكل ${esc(v.unit)}${cal.n ? ` · بعد معايرة اللجان ${pct(cal.factor - 1)} من ${cal.n === 1 ? 'قرار واحد' : cal.n === 2 ? 'قرارين' : cal.n + (cal.n < 11 ? ' قرارات' : ' قرارًا')}` : ''}</div></div>
-      ${ref ? refBox(ref) : ''}
-      <div class="vbox rent"><div class="lbl">القيمة الإيجارية (الوحدة كلها)</div>${r.ok ? `<div class="big">${short(r.monthly)} <small>جنيه في الشهر</small></div>${rentRange(r) ? `<div class="per">النطاق: ${rentRange(r)}</div>` : ''}${rentLine(r) ? `<div class="per">${rentLine(r)}</div>` : ''}` : `<p class="note">${esc(r.reason)}</p>`}</div>
+    <div class="values v2" id="vals">
+      <div class="vbox"><div class="lbl">${isLand(v) && v.mode !== 'model' ? 'السعر الرسمي (بيع)' : 'القيمة السوقية (بيع)'}</div><div class="big">${short(mk.value)} <small>جنيه</small></div><div class="per">${mk.fixed ? `${n0(mk.ppu)} جنيه للمتر، ${v.mode === 'decree' ? 'سعر محدد بقرار رسمي' : 'سعر رسمي منشور'}` : `من ${short(mk.low)} إلى ${short(mk.high)}`}</div></div>
+      <div class="vbox rent"><div class="lbl">القيمة الإيجارية: ${rentName(v)}</div>${r.ok ? `<div class="big">${short(r.monthly)} <small>جنيه في الشهر</small></div>${rentRange(r) ? `<div class="per">من ${rentRange(r).replace(' – ', ' إلى ')}</div>` : ''}` : `<p class="note">${esc(r.reason)}</p>`}</div>
     </div>
-    ${ref && ref.ok ? `<p class="diff">${ref.outside ? ICON.warn : ICON.ok}<span>القيمة المرجعية ${gapText(ref)}، وهي ${ref.outside ? 'خارج' : 'داخل'} النطاق المرجّح للسوق.</span></p>` : ''}
-  </div></div>
-  <div class="panel"><div class="phead"><h2>لماذا هذا الرقم؟</h2></div>
-    ${checkHTML(v)}${real ? mixHTML(v) : `<p>القيمة محسوبة من ${v.comparables.length} سجلات تجريبية مشابهة، بعد تعديل الفروق.</p>`}
-    <div class="grid2 even whys"><section><h3 class="h3">ما أثّر في السعر <small class="muted">حسب ما تعلّمه النموذج</small></h3><ul class="plainlist" id="top-factors">${top.map(f => `<li><span class="dir">${f.pct < 0 ? '↓ يخفض' : '↑ يرفع'}</span>${esc(f.label)}</li>`).join('')}</ul></section>
-      <section><h3 class="h3">لماذا الموثوقية ${v.confidence.gradeAr}؟</h3><ul class="reasons">${why2.map(x => `<li class="${x.ok ? '' : 'no'}">${esc(x.text)}</li>`).join('')}</ul>${tipsHTML(v)}</section></div>
-    <p class="srcline">المصدر: ${real ? `${v.comparables.length} إعلانات بيع فعلية من ${v.sources.map(s => `<bdi>${esc(s.name)}</bdi>`).join('، ')}` : 'سجلات تجريبية'} · آخر تحديث للبيانات: ${fdate(v.asOf)}</p></div>
-  ${oldNewHTML(v)}
+    ${ref && ref.ok ? `<p class="diff">${ref.outside ? ICON.warn : ICON.ok}<span>القيمة المرجعية (من التكلفة) <b>${money(ref.value)}</b>: ${gapText(ref)}، و${ref.outside ? 'خارج' : 'داخل'} نطاق السوق.</span></p>` : ''}
+    <dl class="facts">
+      <div><dt>ما أثّر في السعر</dt><dd>${v.factors.length ? '' : `<span>المدينة والاستخدام فقط: السعر واحد لكل قطع ${esc(v.district.ar)} في هذا الاستخدام.</span>`}<ul id="top-factors">${topFactors(v).map(f => `<li class="${f.pct < 0 ? 'down' : 'up'}"><b>${f.pct < 0 ? '↓ يخفض' : '↑ يرفع'}</b> ${esc(f.label)}</li>`).join('')}</ul></dd></div>
+      <div><dt>لماذا الموثوقية ${v.confidence.gradeAr}؟</dt><dd id="why-trust">${whyTrust(v)}${tips}</dd></div>
+      <div><dt>المصدر والتاريخ</dt><dd class="srcline">${isLand(v) ? `<span>البيع: ${v.sources.map(landSrc).join('، ')}، أحدث سعر ${fdate(v.asOf)}</span>${r.ok ? `<span>الإيجار: ${rentSrc(r)}</span>` : ''}` : real ? `<span>البيع: ${v.comparables.length} إعلانات من ${v.sources.map(s => `<bdi>${esc(s.name)}</bdi>`).join('، ')}، آخر تحديث ${fdate(v.asOf)}</span>${r.ok && rentSrc(r) ? `<span>الإيجار: ${rentSrc(r)}</span>` : ''}` : `<span>سجلات تجريبية · آخر تحديث للبيانات: ${fdate(v.asOf)}</span>`}</dd></div>
+    </dl>
+  ${real && S.resultDoc && (S.resultDoc.year || S.resultDoc.cond) ? '<p class="note" id="age-note">عمر المبنى وحالته لم يدخلا في القيمة السوقية، لأن إعلانات البيع لا تذكرهما. راجعهما في المعاينة.</p>' : ''}</div></div>
   ${calcHTML(v, ref)}
   ${stepNav([1, 'عدّل البيانات'], [3, 'التالي: قارن بعقارات مشابهة'])}`;
 }
@@ -335,17 +377,33 @@ function estimateHTML(v) {
 const spread = L => { const a = L.map(c => c.adjPpu); return { n: a.length, avg: a.reduce((s, x) => s + x, 0) / a.length, min: Math.min.apply(null, a), max: Math.max.apply(null, a) }; };
 function spreadTiles(L, v, mine, per) {
   const s = spread(L), t = (l, x, sub) => `<div class="tile"><div class="lbl">${l}</div><div class="val">${n0(sig3(x))}</div><div class="sub">${sub}</div></div>`;
-  return `<div class="tiles cmp">${t('متوسط العقارات المشابهة', s.avg, per)}${t('أقل سعر', s.min, `الفرق عن المتوسط ${pct(s.min / s.avg - 1, 0)}`)}${t('أعلى سعر', s.max, `الفرق عن المتوسط ${pct(s.max / s.avg - 1, 0)}`)}${t('تقدير عقارك', mine, `الفرق عن المتوسط ${pct(mine / s.avg - 1, 0)}`)}</div>`;
+  return `<div class="tiles t3 cmp">${t('متوسط العقارات المشابهة', s.avg, per)}<div class="tile"><div class="lbl">من أقل سعر إلى أعلى سعر</div><div class="val">${n0(sig3(s.min))} – ${n0(sig3(s.max))}</div><div class="sub">${per}</div></div>${t('تقدير عقارك', mine, `الفرق عن المتوسط ${pct(mine / s.avg - 1, 0)}`)}</div>`;
+}
+/* الأراضي: جدول القطع المعلنة، وأمثلة حق الانتفاع المنشورة */
+const landSrc = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a> (${esc(s.via)})`;
+function landCompare(v) {
+  const decree = v.mode === 'decree', mod = v.mode === 'model', t = decree ? 'سعر الأرض الصناعية في القرار نفسه' : mod ? 'قطع مشابهة في الطرح الرسمي' : `الأسعار الرسمية المنشورة في ${esc(v.district.ar)}`;
+  const note = decree ? 'أسعار المدن الأخرى للمقارنة فقط، ولا تدخل في الحساب.' : mod ? (v.widened ? `لا توجد قطع من هذا الاستخدام في ${esc(v.district.ar)}، فهذه قطع من مدن أخرى بعد تعديل فرق المدينة.` : 'الأقرب في المساحة أولًا.') : '';
+  return `<div class="panel"><div class="phead"><h2>${t}</h2>${evTag(v.evidence, evNote(v))}${note ? `<span class="sub">${note}</span>` : ''}</div>
+    ${mod && v.comparables.length > 1 ? spreadTiles(v.comparables, v, v.market.ppu, 'جنيه لكل م²') : ''}
+    <div class="scroll"><table class="tbl cards" id="comps"><thead><tr><th>القطعة</th><th>المدينة</th>${decree ? '' : '<th class="n">المساحة</th>'}<th class="n">سعر المتر المعلن</th>${mod ? '<th class="n">بعد تعديل الفروق</th>' : ''}<th>المصدر</th></tr></thead><tbody>${v.comparables.map(c => `<tr><td data-l="القطعة">${esc(c.desc)}</td><td data-l="المدينة">${esc(c.district)}</td>${decree ? '' : `<td data-l="المساحة" class="n">${c.units ? n0(c.units) + ' م²' : 'غير مذكورة'}</td>`}<td data-l="سعر المتر المعلن" class="n"><b>${n0(c.ppu)}</b></td>${mod ? `<td data-l="بعد تعديل الفروق" class="n">${n0(c.adjPpu)}</td>` : ''}<td data-l="المصدر"><span><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.source)}</a><br><span class="muted small">${fdate(c.date)}</span></span></td></tr>`).join('')}</tbody></table></div></div>
+  ${!v.rent.ok && v.rent.published ? `<details class="panel fold" id="land-usu"><summary><h2>أمثلة منشورة لإيجار أراضي الدولة (حق الانتفاع)</h2></summary><p class="small">للاطلاع فقط. الفرق بينها كبير، فلا تكفي لحساب إيجار أرضك.</p><div class="scroll"><table class="tbl cards"><thead><tr><th>النشاط</th><th>المدينة</th><th class="n">المساحة</th><th class="n">إيجار المتر في الشهر</th><th>المصدر</th></tr></thead><tbody>${v.rent.published.map(u => `<tr><td data-l="النشاط">${esc(u.t)}</td><td data-l="المدينة">${esc(u.ar)}</td><td data-l="المساحة" class="n">${n0(u.units)} م²</td><td data-l="إيجار المتر في الشهر" class="n"><b>${(u.ppuYear / 12).toFixed(1)}</b> جنيه</td><td data-l="المصدر"><span><a href="${esc(u.src.url)}" target="_blank" rel="noopener noreferrer">${esc(u.src.via)}</a>، ${fdate(u.src.date)}</span></td></tr>`).join('')}</tbody></table></div></details>` : ''}`;
+}
+/* قرارات سابقة في المنطقة: للعلم، ولا تدخل في أي حساب */
+const vsEst = (a, b) => Math.abs(a / b - 1) < 5e-4 ? 'مثل التقدير' : `${a > b ? 'أعلى' : 'أقل'} من التقدير بـ ${(Math.abs(a / b - 1) * 100).toFixed(1)}%`;
+function pastHTML(v) {
+  const L = E.pastDecisions(v.type, v.district.id, S.decision && S.decision.id).slice(0, 10); if (!L.length) return '';
+  return `<details class="panel fold" id="past"><summary><h2>قرارات سابقة للجنة في ${esc(v.district.ar)} (${L.length})</h2></summary><p class="small muted" style="margin-bottom:10px">للعلم فقط، ولا تغيّر تقدير هذا العقار.</p><div class="scroll"><table class="tbl cards"><thead><tr><th>العقار</th><th class="n">تقدير النظام</th><th class="n">قيمة اللجنة</th><th>التاريخ</th></tr></thead><tbody>${L.map(d => `<tr><td data-l="العقار">${esc(d.summary)}</td><td data-l="تقدير النظام" class="n">${short(d.estimate)}</td><td data-l="قيمة اللجنة" class="n"><span><b>${short(d.approved)}</b><br><span class="muted small">${vsEst(d.approved, d.estimate)}</span></span></td><td data-l="التاريخ">${fdate(d.at)}</td></tr>`).join('')}</tbody></table></div></details>`;
 }
 function compareHTML(v) {
   const real = v.evidence === 'real', u = esc(v.unit);
   return `${stripHTML(v)}
-  <div class="panel"><div class="phead"><h2>عقارات مشابهة معروضة للبيع</h2>${evTag(v.evidence, evNote(v))}<span class="sub">الأسعار لكل ${u} بعد تعديل فروق الخصائص والموقع${real ? '' : ' وخصم التفاوض'}. ${real ? `نطاق البحث: ${esc(v.tierAr)}.` : v.widened ? 'تم توسيع البحث إلى مناطق مجاورة ومتجانسة لقلة البيانات داخل المنطقة.' : ''}</span></div>
+  ${isLand(v) ? landCompare(v) : `<div class="panel"><div class="phead"><h2>عقارات مشابهة معروضة للبيع</h2>${evTag(v.evidence, evNote(v))}<span class="sub">${real ? `نطاق البحث: ${esc(v.tierAr)}. آخر رصد ${fdate(v.asOf)}.` : v.widened ? 'البيانات قليلة داخل المنطقة، فأضفنا مناطق مجاورة.' : ''}</span></div>
     ${spreadTiles(v.comparables, v, v.market.ppu, 'جنيه لكل ' + u)}
-    ${real ? `<p class="note" style="margin:0 0 12px">عمود «بعد تعديل الفروق» يحسبه نموذج الذكاء الاصطناعي: يقدّر أثر كل فرق بين الإعلان وعقارك ويعدّل السعر به. نأخذ <b>وسيط</b> هذه الأسعار (القيمة التي في المنتصف)، ثم متوسطه مع توقّع النموذج لعقارك.</p>` : ''}
     ${real ? compsTableReal(v.comparables) : compsTable(v.comparables, v.unit, false)}
-    ${real ? '<p class="note" id="rate-line">' + rateLine(v) + ' كل صف إعلان حقيقي برقمه في منصته.</p>' : ''}</div>
-  ${v.rentComparables.length ? `<div class="panel"><div class="phead"><h2>عقارات مشابهة معروضة للإيجار</h2><span class="sub">الأسعار لكل ${u} شهريًا بعد تعديل الفروق.</span></div>${v.rent.ok ? spreadTiles(v.rentComparables, v, v.rent.ppuMonthly, `جنيه لكل ${u} شهريًا`) : ''}${compsTable(v.rentComparables, v.unit, true)}</div>` : real ? '' : '<p class="note">لا توجد إعلانات إيجار كافية لهذا النوع.</p>'}
+    <details class="more" id="adj-how"><summary><b>كيف حُسب «بعد تعديل الفروق»؟</b></summary><div class="morein">${real ? `<p class="small">نموذج الذكاء الاصطناعي يقدّر أثر كل فرق بين الإعلان وعقارك، ويعدّل السعر به. نأخذ وسيط هذه الأسعار (القيمة التي في المنتصف)، ثم متوسطه مع توقّع النموذج لعقارك.</p><p class="small" id="rate-line">${rateLine(v)}</p>` : '<p class="small">نعدّل سعر كل عقار بفروق خصائصه وموقعه عن عقارك، ونخصم منه التفاوض.</p>'}</div></details></div>`}
+  ${v.rentComparables.length ? `<details class="panel fold" id="rent-comps"><summary><h2>عقارات مشابهة معروضة للإيجار (${n0(v.rentComparables.length)})</h2></summary><p class="small muted" style="margin-bottom:12px">الأرقام هنا إيجار ${v.type === 'industrial' ? 'متر الأرض' : 'المتر الواحد'} في الشهر بعد تعديل الفروق، وليست ${rentName(v)}.</p>${v.rent.ok ? spreadTiles(v.rentComparables, v, v.rent.ppuMonthly, `جنيه لكل ${u} شهريًا`) : ''}${compsTable(v.rentComparables, v.unit, true)}</details>` : real || isLand(v) ? '' : '<p class="note">لا توجد إعلانات إيجار كافية لهذا النوع.</p>'}
+  ${pastHTML(v)}
   ${stepNav([2, 'السابق: التقدير'], S.review ? null : [4, 'التالي: قرار اللجنة'])}`;
 }
 
@@ -354,10 +412,10 @@ const docsDone = () => { const L = E.docsFor(S.form.type); return [L.filter(d =>
 const STARS = [['', 'غير مقيّم'], [1, 'نجمة'], [2, 'نجمتان'], [3, '3 نجوم'], [4, '4 نجوم']];
 function docsHTML() {
   const L = E.docsFor(S.form.type), n = docsDone(), I = S.req.inspect || { r: {} };
-  return `<div class="panel" id="docs"><div class="phead"><h2>1. المستندات المطلوبة</h2><span class="sub">ضع علامة على كل مستند استلمته. لا ترفع الملفات ولا تكتب أسماء.</span><div class="end"><span class="chip" id="docs-n">${n[0]} من ${n[1]}</span></div></div>
+  return `<div class="panel" id="docs"><div class="phead"><h2>المستندات المطلوبة</h2><span class="chip" id="docs-n">${n[0]} من ${n[1]}</span><span class="sub">ضع علامة على ما استلمته. النقص لا يمنع القرار.</span></div>
     <div class="doclist">${L.map(d => `<label><input type="checkbox" data-doc="${d.key}"${S.req.docs[d.key] ? ' checked' : ''}><span>${esc(d.ar)}</span></label>`).join('')}</div>
-    <p class="note">القائمة من <a href="${E.DOCS.url}" target="_blank" rel="noopener noreferrer">دائرة الأراضي والأملاك في دبي</a>، وتعدّلها الجهة المصرية. النقص لا يمنع القرار، ويظهر في قائمة الطلبات والتقرير.</p></div>
-  <details class="panel fold" id="inspect"${S.req.inspect ? ' open' : ''}><summary><h2>2. معاينة المبنى وتصنيفه (اختياري)</h2></summary><p class="small muted" style="margin-bottom:10px">من 1 إلى 4 نجوم لكل معيار، بعد زيارة المبنى. المعايير من <a href="${E.INSPECT.url}" target="_blank" rel="noopener noreferrer">تصنيف المباني في دبي</a>. تظهر في التقرير ولا تغيّر السعر، لأن أوزانها غير منشورة.</p>
+    <p class="note">القائمة من <a href="${E.DOCS.url}" target="_blank" rel="noopener noreferrer">دائرة الأراضي والأملاك في دبي</a>، وتعدّلها الجهة المصرية.</p></div>
+  <details class="panel fold" id="inspect"${S.req.inspect ? ' open' : ''}><summary><h2>معاينة المبنى وتصنيفه (اختياري)</h2></summary><p class="small muted" style="margin-bottom:10px">تظهر في التقرير ولا تغيّر السعر. المعايير من <a href="${E.INSPECT.url}" target="_blank" rel="noopener noreferrer">تصنيف المباني في دبي</a>.</p>
     <div class="form f4c">${E.INSPECT.items.map(x => sel('i-' + x[0], x[1], STARS, I.r[x[0]] || '')).join('')}<div class="field"><label for="i-by">اسم المعاين</label><input id="i-by" type="text" maxlength="60" autocomplete="off" value="${esc(I.by)}"></div><div class="field"><label for="i-date">تاريخ المعاينة</label><input id="i-date" type="date" value="${esc(I.date)}"></div></div></details>`;
 }
 function readInspect() { const r = {}; E.INSPECT.items.forEach(x => { const v = +$('#i-' + x[0]).value; if (v) r[x[0]] = v; }); const by = $('#i-by').value.trim(), date = $('#i-date').value; S.req.inspect = Object.keys(r).length || by || date ? { r, by, date } : null; }
@@ -371,57 +429,61 @@ const reqRows = () => { const n = docsDone(), I = S.req.inspect, miss = E.docsFo
 /* ---- خطوة 4: قرار اللجنة */
 const REASONS = ['معاينة ميدانية أظهرت حالة مختلفة', 'خصائص غير مسجلة في البيانات', 'عقارات مشابهة إضافية لدى اللجنة', 'سبب آخر (يُكتب في الملاحظات)'];
 const KEEP = 'اعتماد التقدير دون تعديل';
-const decidedHTML = (v, d) => `<p>${pill('ok', 'تم التسجيل')} &nbsp; القيمة المعتمدة <b>${money(d.approved)}</b> (${pct(d.approved / d.estimate - 1)} عن التقدير). السبب: ${esc(d.reason)}.${d.notes ? ' ' + esc(d.notes) : ''}</p>`;
+const decidedHTML = (v, d) => `<p>${pill('ok', 'تم التسجيل')} &nbsp; ${E.outcomeAr(d)}. قيمة اللجنة <b>${money(d.approved)}</b>، ${vsEst(d.approved, d.estimate)}. أخذ القرار: ${esc(d.by)}. السبب: ${esc(d.reason)}.${d.notes ? ' ' + esc(d.notes) : ''}</p>`;
 function decisionHTML(v) {
   const d = S.decision, edit = S.dmode === 'edit', ref = refFrozen(v), far = ref && ref.ok && ref.outside;
   return `${stripHTML(v)}${d ? '' : docsHTML()}
-  <div class="panel" id="decision-panel"><div class="phead"><h2>${d ? '' : '3. '}ما قرار اللجنة؟</h2><span class="sub">التقدير استرشادي، والقيمة المعتمدة قرار بشري. يُحفظ القرار في «الطلبات والقرارات»، وتقترب منه التقديرات التالية للنوع نفسه في المنطقة نفسها.</span></div>
-    ${d ? decidedHTML(v, d) : `${v.fieldVisit ? `<div class="callout">${ICON.warn}<div>البيانات لا تكفي للاعتماد على الرقم وحده: يُوصى بمعاينة ميدانية قبل الاعتماد.</div></div>` : ''}${far ? `<div class="callout" id="gap-alert" style="margin-bottom:12px">${ICON.warn}<div><b>الفرق كبير بين القيمتين.</b> المرجعية ${money(ref.value)}، ${gapText(ref)}، وخارج النطاق المرجّح (${short(v.market.low)} – ${short(v.market.high)}). اكتب سبب القرار.</div></div>` : ''}${ref && !far ? `<p class="small muted" id="gap-note" style="margin-bottom:10px">${ref.ok ? `القيمة المرجعية ${money(ref.value)}: ${gapText(ref)}، وداخل النطاق المرجّح.` : 'القيمة المرجعية غير متاحة لنقص أرقامها، فالتقدير معتمد على أسعار السوق فقط.'}</p>` : ''}<div class="choice" role="radiogroup" aria-label="قرار اللجنة">
+  <div class="panel" id="decision-panel"><div class="phead"><h2>${d ? 'قرار اللجنة' : 'ما قرار اللجنة؟'}</h2>${d ? '' : '<span class="sub">التقدير استرشادي، والقرار للجنة.</span>'}</div>
+    ${d ? decidedHTML(v, d) : `${v.fieldVisit ? `<div class="callout">${ICON.warn}<div>البيانات لا تكفي للاعتماد على الرقم وحده: يُوصى بمعاينة ميدانية قبل الاعتماد.</div></div>` : ''}${far ? `<div class="callout" id="gap-alert" style="margin-bottom:12px">${ICON.warn}<div><b>الفرق كبير بين القيمتين.</b> المرجعية ${money(ref.value)}، ${gapText(ref)}، وخارج النطاق المرجّح (${short(v.market.low)} – ${short(v.market.high)}). اكتب سبب القرار.</div></div>` : ''}${ref && !far ? `<p class="small muted" id="gap-note" style="margin-bottom:10px">${ref.ok ? `القيمة المرجعية ${money(ref.value)}: ${gapText(ref)}، وداخل النطاق المرجّح.` : 'القيمة المرجعية غير متاحة لنقص أرقامها. التقدير من أسعار السوق فقط.'}</p>` : ''}<div class="choice" role="radiogroup" aria-label="قرار اللجنة">
       <label class="${edit ? '' : 'on'}"><input type="radio" name="dmode" value="keep"${edit ? '' : ' checked'}><span><b>اعتماد التقدير كما هو</b><small>${money(v.market.value)}</small></span></label>
       <label class="${edit ? 'on' : ''}"><input type="radio" name="dmode" value="edit"${edit ? ' checked' : ''}><span><b>تعديل القيمة</b><small>بقيمة جديدة وسبب مكتوب</small></span></label></div>
-    <div class="form" style="margin-top:14px">${edit ? `<div class="field"><label for="d-approved">القيمة المعتمدة (جنيه)</label><input id="d-approved" type="number" min="1" step="1000" value="${Math.round(sig3(v.market.value))}"></div>${sel('d-reason', 'سبب التعديل', REASONS.map(x => [x, x]), REASONS[0])}` : ''}
+    <div class="form" style="margin-top:14px">${edit ? `<div class="field"><label for="d-approved">القيمة المعتمدة (جنيه)</label><input id="d-approved" type="number" min="1" step="1000" value="${Math.round(sig3(v.market.value))}"></div>${sel('d-reason', 'سبب التعديل', [['', 'اختر السبب']].concat(REASONS.map(x => [x, x])), '')}<p class="small muted" id="d-diff" style="align-self:end"></p>` : ''}
       <div class="field wide"><label for="d-notes">${far ? 'سبب القرار مع وجود الفرق (مطلوب)' : `ملاحظات${edit ? '' : ' (اختياري)'}`}</label><input id="d-notes" type="text" maxlength="200"></div></div>
+    <div class="form" style="margin-top:14px"><div class="field"><label for="d-by">اسم عضو اللجنة الذي أخذ القرار</label><input id="d-by" type="text" maxlength="60" autocomplete="off" value="${esc(S.dby || '')}"></div></div>
     <div class="errors" id="d-err" role="alert" hidden style="margin-top:12px"></div>`}</div>
   ${d ? stepNav([3, 'السابق: المقارنة'], [5, 'التالي: التقرير']) : `<div class="stepnav"><button type="button" class="btn primary" id="d-save">سجّل القرار وأصدر التقرير</button><button type="button" class="btn" data-step="3">السابق: المقارنة</button></div>`}`;
 }
 
 /* ---- خطوة 5: التقرير والخريطة */
-const docRows = v => { const d = S.resultDoc || {}; return [['المحافظة', d.gov], [v.evidence === 'real' ? 'المدينة' : 'المنطقة', v.district.ar], ['الحي أو القطاع', v.sector], ['الشارع', v.street], ['الإطلالة', d.view], ['الدور', d.floor], ['سنة البناء', d.year], ['حالة المبنى', E.COND[d.cond]], ['مكان الأرض', d.land]].filter(x => x[1]); };
+const docRows = v => { const d = S.resultDoc || {}; return [['المحافظة', d.gov], [v.evidence === 'sim' ? 'المنطقة' : 'المدينة', v.district.ar], ['الحي أو القطاع', v.sector], ['الشارع', v.street], ['الإطلالة', d.view], ['الدور', d.floor], ['سنة البناء', d.year], ['حالة المبنى', E.COND[d.cond]], ['مكان الأرض', d.land]].filter(x => x[1]); };
+const PLACE_ROWS = ['المحافظة', 'المنطقة', 'المدينة', 'الحي أو القطاع', 'الشارع'];   // سطر واحد «المكان» في التقرير
+// التقرير: ما تحتاجه اللجنة ظاهر، والحساب والمصادر مطوية. عند الطباعة تُفتح كلها
 function reportHTML(v) {
   const ref = refFrozen(v), d = S.decision, mk = v.market, r = v.rent, s = spread(v.comparables), real = v.evidence === 'real', kv = L => `<dl class="kv">${L.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
   return `<article class="panel report" id="report">
-    <header><div><h2>تقرير تقييم عقاري استرشادي</h2><p class="small muted">رقم القرار <bdi>${esc(d.id)}</bdi> · ${fdate(d.at)} · ${esc(d.by)}</p></div>${evTag(v.evidence, evNote(v))}</header>
-    <div class="approved"><span>القيمة المعتمدة</span><b>${money(d.approved)}</b><small>${d.first ? `عُدّلت بعد اعتراض، وكانت ${money(d.first.approved)}. ${esc(d.objection.result.reason)}` : esc(d.reason) + (d.notes ? ' · ' + esc(d.notes) : '')}${d.objection && d.objection.status === 'open' ? ' · عليها اعتراض قيد المراجعة' : ''}</small></div>
+    <header><div><h2>تقرير تقييم عقاري استرشادي</h2><p class="small muted">${E.reqName(d.id)} · ${fdate(d.at)} · أخذ القرار: ${esc(d.by)}</p></div>${evTag(v.evidence, evNote(v))}</header>
+    <div class="approved"><span>القيمة المعتمدة</span><b>${money(d.approved)}</b><small>${d.first ? `عُدّلت بعد اعتراض، وكانت ${money(d.first.approved)}. ${esc(d.objection.result.reason)}` : esc(d.reason) + (d.notes ? ' · ' + esc(d.notes) : '')}${d.objection && d.objection.status === 'open' ? ' · عليها اعتراض قيد المراجعة' : ''}${Math.abs(d.approved / d.estimate - 1) < .0005 ? '' : ` · ${pct(d.approved / d.estimate - 1)} عن التقدير`}</small></div>
     <div class="grid2 even">
-      <section><h3 class="h3">العقار</h3>${kv([['النوع', esc(v.typeAr)], ['الوصف', esc(v.summary.split(' — ')[0])], ['المساحة أو الحجم', `${n0(v.units)} ${esc(v.unit)}`]].concat(docRows(v).map(x => [x[0], `<bdi>${esc(x[1])}</bdi>`])))}</section>
-      <section><h3 class="h3">التقدير</h3>${kv([['القيمة السوقية', money(mk.value)], ['النطاق المرجّح (80%)', `${short(mk.low)} – ${short(mk.high)}`], ['طريقة الحساب', mk.methods.map(m => `${esc(m.ar)} ${n0(sig3(m.ppu))}`).join(' + ') + ` جنيه/${esc(v.unit)}، بأوزان ${mk.methods.map(m => Math.round(m.weight * 100) + '%').join(' و')}`], ['سعر الوحدة', `${n0(sig3(mk.ppu))} جنيه/${esc(v.unit)}`], ['إيجار الوحدة كلها في الشهر', r.ok ? `${money(r.monthly)}${rentLine(r) ? ` (${rentLine(r)})` : ''}` : 'غير متاح: لا إيجارات منشورة كافية'], ...(r.ok ? [['إيجار السنة (الشهري × 12)', money(r.annual)]] : []), ['الموثوقية', `${v.confidence.letter} · ${v.confidence.gradeAr} (${v.confidence.score}/100)`], ['فرق القيمة المعتمدة', Math.abs(d.approved / d.estimate - 1) < .0005 ? 'لا يوجد' : pct(d.approved / d.estimate - 1)]])}</section>
-      <section><h3 class="h3">أهم العوامل المؤثرة</h3>${kv(v.factors.slice(0, 5).map(f => [esc(f.label), pct(f.pct)]))}</section>
-      <section><h3 class="h3">العقارات المشابهة (${s.n})</h3>${kv([['متوسط سعر الوحدة', n0(sig3(s.avg)) + ' جنيه'], ['أقل وأعلى سعر', `${n0(sig3(s.min))} – ${n0(sig3(s.max))}`], ['المصادر', v.sources.map(x => `<bdi>${esc(x.name)}</bdi>`).join('، ')], ['آخر تحديث للبيانات', fdate(v.asOf)]].concat(real && v.comparables.some(c => c.pay) ? [['تحويل التقسيط إلى كاش', `بمعدل ${trim(v.cashRate.value)}% سنويًا (${esc(v.cashRate.name)}، ${fdate(v.cashRate.date)})`]] : []))}${real ? `<p class="small muted" style="margin-top:6px">أرقام الإعلانات: ${v.sources.map(x => `<bdi>${esc(x.name)}</bdi> ` + v.comparables.filter(c => c.source === x.name).map(c => `<bdi>#${esc(c.ref)}</bdi>`).join('، ')).join(' · ')}</p>` : ''}</section>
+      <section><h3 class="h3">العقار</h3>${kv([['النوع', `${esc(v.typeAr)}: ${esc(v.summary.split(' — ')[0])}`], ['المساحة أو الحجم', `${n0(v.units)} ${esc(v.unit)}`], ['المكان', docRows(v).filter(x => PLACE_ROWS.includes(x[0])).map(x => `<bdi>${esc(x[1])}</bdi>`).join('، ')]].concat(docRows(v).filter(x => !PLACE_ROWS.includes(x[0])).map(x => [x[0], `<bdi>${esc(x[1])}</bdi>`])))}</section>
+      <section><h3 class="h3">التقدير</h3>${kv([[isLand(v) && v.mode !== 'model' ? 'السعر الرسمي' : 'القيمة السوقية', money(mk.value)], mk.fixed ? ['نوع السعر', 'سعر رسمي محدد'] : ['النطاق المرجّح (80%)', `${short(mk.low)} – ${short(mk.high)}`], [`${rentName(v)} في الشهر`, r.ok ? money(r.monthly) : 'غير متاح: لا إيجارات منشورة كافية'], ...(ref ? [['القيمة المرجعية (من التكلفة)', ref.ok ? `${money(ref.value)}${ref.status === 'approved' ? '' : ' (أولية)'}` : 'غير متاحة لنقص أرقامها']] : []), ['الموثوقية', `${v.confidence.gradeAr}. ${whyTrust(v)}`]])}</section>
+      ${v.factors.length ? `<section><h3 class="h3">أهم العوامل المؤثرة</h3>${kv(topFactors(v).map(f => [esc(f.label), pct(f.pct)]))}</section>` : ''}
+      <section><h3 class="h3">المصدر</h3>${kv([[isLand(v) && v.mode !== 'model' ? 'مصدر السعر' : `${s.n} عقارات مشابهة من`, v.sources.map(x => `<bdi>${esc(x.name)}</bdi>`).join('، ')], ['آخر تحديث للبيانات', fdate(v.asOf)]])}</section>
     </div>
-    <section class="refsec" id="rep-docs"><h3 class="h3">المستندات والمعاينة</h3>${kv(reqRows().concat(v.check ? [['سعر المتر المنشور للمقارنة', `${n0(v.check.med)} جنيه، والمعتاد ${n0(v.check.lo)} – ${n0(v.check.hi)} (${ptSrc(v.check)})`]] : []))}</section>
+    <section class="refsec" id="rep-docs"><h3 class="h3">المستندات والمعاينة</h3>${kv(reqRows())}</section>
+    <details class="more" id="rep-more"><summary><b>تفاصيل الحساب والمصادر</b></summary><div class="morein">
+    ${kv([['طريقة الحساب', mk.methods.map(m => `${esc(m.ar)} ${n0(sig3(m.ppu))}`).join(' + ') + ` جنيه/${esc(v.unit)}، بأوزان ${mk.methods.map(m => Math.round(m.weight * 100) + '%').join(' و')}`], ['سعر الوحدة', `${n0(sig3(mk.ppu))} جنيه/${esc(v.unit)}`], ...(isLand(v) && v.mode !== 'model' ? [] : [['العقارات المشابهة', `متوسط سعر الوحدة ${n0(sig3(s.avg))} جنيه، من ${n0(sig3(s.min))} إلى ${n0(sig3(s.max))}`]]), ...(real && v.comparables.some(c => c.pay) ? [['تحويل التقسيط إلى كاش', `بمعدل ${trim(v.cashRate.value)}% سنويًا (${esc(v.cashRate.name)}، ${fdate(v.cashRate.date)})`]] : []), ...(real ? [['أرقام الإعلانات', v.sources.map(x => `<bdi>${esc(x.name)}</bdi> ` + v.comparables.filter(c => c.source === x.name).map(c => `<bdi>#${esc(c.ref)}</bdi>`).join('، ')).join(' · ')]] : []), ...(r.ok ? [['حساب الإيجار', rentLine(r) || (r.ppuMonthly ? `${rentPer(v)} جنيه ${v.type === 'hotel' ? 'للغرفة' : v.type === 'industrial' ? 'لمتر الأرض' : 'للمتر'} × ${rentSize(v).replace('الأرض ', '')}` : '')], ['إيجار السنة (الشهري × 12)', money(r.annual)]] : []), ['درجة الموثوقية', `${v.confidence.gradeAr} (${v.confidence.score} من 100)`], ...(v.check ? [['سعر المتر المنشور للمقارنة', `${n0(v.check.med)} جنيه، والمعتاد ${n0(v.check.lo)} – ${n0(v.check.hi)} (${ptSrc(v.check)})`]] : [])].filter(x => x[1]))}
     ${ref ? `<section class="refsec"><h3 class="h3">القيمة المرجعية (من التكلفة)</h3>${kv([['القيمة', ref.ok ? money(ref.value) + (ref.status === 'approved' ? '' : ' (أولية)') : 'غير متاحة لنقص أرقامها']].concat(ref.ok ? [['الفرق', gapText(ref)]] : []).concat(ref.dep ? [['العمر', ageText(ref.dep)]] : []))}${usedTable(ref)}</section>` : ''}
     ${S.pm && real ? `<section class="refsec" id="rep-old"><h3 class="h3">للمقارنة: القيمة بأسعار ${fmonth(S.pm)}</h3>${oldTable(v, oldAt(v, S.pm)).replace('id="old-table"', '')}</section>` : ''}
+    </div></details>
     <div class="signs"><span>المعاين</span><span>عضو اللجنة</span><span>رئيس اللجنة</span></div>
-    <p class="note">${real ? 'التقدير مبني على أسعار عرض لا صفقات منفذة.' : 'الأرقام تجريبية لعرض طريقة الحساب وليست أسعار سوق.'} أداة مساعدة وليست بديلًا عن التقييم البشري المعتمد.${(S.resultDoc || {}).view || (S.resultDoc || {}).floor ? ' الإطلالة والدور للتوثيق ولم تدخل في حساب القيمة السوقية، لأن إعلانات المصدر لا تذكرها. الدور يدخل في القيمة الإيجارية فقط.' : ''}</p>
+    <p class="note">${isLand(v) ? 'التقدير مبني على أسعار طرح رسمية معلنة، لا على عقود بيع بين أفراد.' : real ? 'التقدير مبني على أسعار عرض لا صفقات منفذة.' : 'الأرقام تجريبية لعرض طريقة الحساب وليست أسعار سوق.'} أداة مساعدة وليست بديلًا عن التقييم البشري المعتمد.${(S.resultDoc || {}).view || (S.resultDoc || {}).floor ? ' الإطلالة والدور للتوثيق، ولم يدخلا في القيمة السوقية. الدور يدخل في القيمة الإيجارية فقط.' : ''}</p>
   </article>`;
 }
 function finishHTML(v) {
-  const c = E.calib(v.type, v.district.id);
   return `${reportHTML(v)}
   <div class="field noprint" id="report-fallback" hidden><label for="report-text">تعذّر النسخ التلقائي. حدّد النص وانسخه يدويًا.</label><textarea id="report-text" readonly rows="8"></textarea></div>
-  <div class="panel noprint"><div class="phead"><h2>أثر القرار على ${esc(v.district.ar)}</h2><span class="sub">عدد قرارات اللجان لهذا النوع هنا: ${c.n}. التعديل المطبَّق الآن ${pct(c.factor - 1)}، ويدخل في التقديرات التالية ويظهر في خريطة الأسعار.</span></div>
-    <div class="actions"><button type="button" class="btn" id="to-map">اعرض المنطقة على خريطة الأسعار</button><button type="button" class="btn" id="to-log">افتح الطلبات والقرارات</button></div></div>
+  <p class="small after noprint"><button type="button" class="linkbtn" id="to-map">شاهد المنطقة على خريطة الأسعار</button> <button type="button" class="linkbtn" id="to-log">افتح متابعة الطلبات</button></p>
   <div class="stepnav"><button type="button" class="btn primary" id="print">اطبع التقرير أو احفظه PDF</button><button type="button" class="btn" id="copy-report">انسخ ملخص التقرير</button><button type="button" class="btn" id="new-val">قيّم عقارًا جديدًا</button></div>`;
 }
 function reportText(v) {
   const real = v.evidence === 'real', d = S.decision;
-  const L = [`مُقيِّم — ملخص تقدير استرشادي (${real ? 'مبني على إعلانات بيع فعلية: أسعار عرض لا صفقات منفذة' : 'أرقام تجريبية لعرض طريقة الحساب: ليست أسعار سوق'})`, `العقار: ${v.summary}`].concat(docRows(v).map(x => `${x[0]}: ${x[1]}`));
-  if (d) L.push(`القيمة المعتمدة: ${money(d.approved)} (قرار ${d.id}، ${fdate(d.at)}). السبب: ${d.reason}${d.notes ? ' — ' + d.notes : ''}`);
-  L.push(`القيمة السوقية الاسترشادية: ${money(v.market.value)} (النطاق ${money(v.market.low)} – ${money(v.market.high)})`);
+  const L = [`مُقيِّم — ملخص تقدير استرشادي (${isLand(v) ? 'مبني على أسعار طرح رسمية معلنة، لا عقود بيع بين أفراد' : real ? 'مبني على إعلانات بيع فعلية: أسعار عرض لا صفقات منفذة' : 'أرقام تجريبية لعرض طريقة الحساب: ليست أسعار سوق'})`, `العقار: ${v.summary}`].concat(docRows(v).map(x => `${x[0]}: ${x[1]}`));
+  if (d) L.push(`القيمة المعتمدة: ${money(d.approved)} (${E.reqName(d.id)}، ${fdate(d.at)}، ${d.by}). السبب: ${d.reason}${d.notes ? ' — ' + d.notes : ''}`);
+  L.push(`${isLand(v) && v.mode !== 'model' ? 'السعر الرسمي المنشور' : 'القيمة السوقية الاسترشادية'}: ${money(v.market.value)} (النطاق ${money(v.market.low)} – ${money(v.market.high)})`);
   const ref = refFrozen(v);
   if (ref) L.push(ref.ok ? `القيمة المرجعية من التكلفة: ${money(ref.value)}${ref.status === 'approved' ? '' : ' (أولية)'}. المصادر: ${ref.used.map(x => `${x.need} ${refVal(x)} (${x.source}، ${x.seen ? 'اطُّلع عليه ' : ''}${fdate(x.date)})`).join('؛ ')}` : `القيمة المرجعية: غير متاحة. ناقص: ${ref.ask.map(a => a.text).concat(ref.need.map(x => x.need)).join('، ')}`);
-  if (v.rent.ok) L.push(`القيمة الإيجارية الاسترشادية: ${money(v.rent.monthly)} للوحدة كلها في الشهر${v.rent.low == null ? '' : ` (النطاق ${money(v.rent.low / 12)} – ${money(v.rent.high / 12)})`}`);
-  L.push(`الموثوقية: ${v.confidence.letter} · ${v.confidence.gradeAr} (${v.confidence.score}/100)${v.fieldVisit ? ' — يُوصى بمعاينة ميدانية' : ''}`, 'أهم العوامل: ' + v.factors.slice(0, 4).map(f => `${f.label} ${(f.pct >= 0 ? '+' : '−') + Math.abs(f.pct * 100).toFixed(1)}%`).join('، '), 'طرق التقييم: ' + v.market.methods.filter(m => m.weight).map(m => `${m.ar} ${money(m.value)} (${Math.round(m.weight * 100)}%)`).join('، '), real ? 'العقارات المشابهة (المنصة #رقم الإعلان): ' + v.comparables.map(c => c.source + ' #' + c.ref).join('، ') : `العقارات المشابهة: ${v.comparables.length} | المصادر: ${v.sources.map(s => s.name).join('، ')}`, real ? `مصدر البيانات: ${DS.dataset} (${DS.host})، رخصة ${DS.license}` : 'مصدر البيانات: سجلات تجريبية', `تاريخ لقطة البيانات: ${fdate(v.asOf)}`, 'هذا التقدير أداة مساعدة وليس بديلًا عن التقييم البشري المعتمد.');
+  if (v.rent.ok) L.push(`القيمة الإيجارية الاسترشادية، ${rentName(v)} في الشهر: ${money(v.rent.monthly)}${v.rent.low == null ? '' : ` (النطاق ${money(v.rent.low / 12)} – ${money(v.rent.high / 12)})`}`);
+  L.push(`الموثوقية: ${v.confidence.gradeAr} (${v.confidence.score} من 100)${v.fieldVisit ? ' — يُوصى بمعاينة ميدانية' : ''}`, 'أهم العوامل: ' + v.factors.slice(0, 4).map(f => `${f.label} ${(f.pct >= 0 ? '+' : '−') + Math.abs(f.pct * 100).toFixed(1)}%`).join('، '), 'طرق التقييم: ' + v.market.methods.filter(m => m.weight).map(m => `${m.ar} ${money(m.value)} (${Math.round(m.weight * 100)}%)`).join('، '), real ? 'العقارات المشابهة (المنصة #رقم الإعلان): ' + v.comparables.map(c => c.source + ' #' + c.ref).join('، ') : `العقارات المشابهة: ${v.comparables.length} | المصادر: ${v.sources.map(s => s.name).join('، ')}`, isLand(v) ? 'مصدر البيانات: ' + v.sources.map(s => `${s.name}، ${s.via}، ${s.url}`).join('؛ ') : real ? `مصدر البيانات: ${DS.dataset} (${DS.host})، رخصة ${DS.license}` : 'مصدر البيانات: سجلات تجريبية', `تاريخ لقطة البيانات: ${fdate(v.asOf)}`, 'هذا التقدير أداة مساعدة وليس بديلًا عن التقييم البشري المعتمد.');
   return L.join('\n');
 }
 function vValuation(root, arg) {
@@ -434,7 +496,7 @@ function vValuation(root, arg) {
   root.addEventListener('click', ev => {
     const id = ev.target.id; if (id !== 'rv-save' && id !== 'rv-cancel') return;
     const key = S.review, d = E.state.decisions.find(x => x.id === key);
-    if (id === 'rv-save' && d && d.objection && d.objection.status === 'open') { d.objection.re = { estimate: v.market.value, summary: v.summary, changes: formChanges(d.form, S.form), form: JSON.parse(JSON.stringify(S.form)) }; d.objection.fresh = true; E.log('إعادة حساب بعد اعتراض', `القرار ${key}: ${money(v.market.value)}`, USER); saveLocal(); }
+    if (id === 'rv-save' && d && d.objection && d.objection.status === 'open') { d.objection.re = { estimate: v.market.value, summary: v.summary, changes: formChanges(d.form, S.form), form: JSON.parse(JSON.stringify(S.form)) }; d.objection.fresh = true; E.log('إعادة حساب بعد اعتراض', `${E.reqName(key)}: ${money(v.market.value)}`, USER); saveLocal(); }
     newValuation(); location.hash = 'decisions/' + key;
   });
   if (step === 1) { wireForm(); wireAd(); return; }
@@ -446,20 +508,23 @@ function vValuation(root, arg) {
   });
   root.addEventListener('change', ev => { if (ev.target.id === 'pm-month') { S.pm = ev.target.value; render(); const r = $('#pm-month'); if (r) r.focus(); } });
   root.addEventListener('click', ev => { const b = ev.target.closest('[data-seg="pmode"] button'); if (!b) return; const M = oldMonths(v); S.pm = b.dataset.v === 'old' ? M.find(m => (PREV && m === ymOf(PREV.real.stats.dateMax)) || E.oldMarket(v).some(p => p.month === m)) || M[0] || '' : ''; render(); const r = $(`[data-seg="pmode"] [data-v="${b.dataset.v}"]`); if (r) r.focus(); });
-  root.addEventListener('change', ev => { if (ev.target.name === 'dmode') { S.dmode = ev.target.value; render(); const r = $(`[name="dmode"][value="${S.dmode}"]`); if (r) r.focus(); } });
+  root.addEventListener('input', ev => { if (ev.target.id !== 'd-approved') return; const x = +ev.target.value; $('#d-diff').textContent = x > 0 ? `${n0(x)} جنيه، ${vsEst(x, v.market.value)}` : ''; $('#d-save').textContent = 'سجّل القرار وأصدر التقرير'; });
+  root.addEventListener('change', ev => { if (ev.target.name === 'dmode') { S.dby = $('#d-by').value; S.dmode = ev.target.value; render(); const r = $(`[name="dmode"][value="${S.dmode}"]`); if (r) r.focus(); } });
   root.addEventListener('click', ev => {
     const fc = ev.target.closest('[data-focus]'), id = ev.target.id;
     if (fc) { S.focus = fc.dataset.focus; go(1); return; }
     if (ev.target.closest('[data-rentmap]')) { Object.assign(S.map, { type: 'residential', kind: 'rent', gov: v.district.gov || E.D[v.district.id].gov, city: v.district.id, place: '', rplace: v.rent.where !== E.D[v.district.id].ar ? v.rent.where : '' }); return; }
     const nd = ev.target.closest('[data-need]'); if (nd) { S.refOpen = nd.dataset.need; location.hash = 'sources/refs'; return; }
     if (id === 'd-save') {
-      const ref = refOf(v), far = ref && ref.ok && ref.outside, edit = S.dmode === 'edit', approved = edit ? +$('#d-approved').value : v.market.value, reason = edit ? $('#d-reason').value : KEEP, notes = $('#d-notes').value.trim(), err = $('#d-err');
-      const bad = !(approved > 0) ? 'أدخل القيمة المعتمدة كرقم أكبر من صفر.' : edit && approved === Math.round(sig3(v.market.value)) ? 'القيمة المكتوبة هي التقدير نفسه. غيّرها، أو اختر «اعتماد التقدير كما هو».' : edit && reason === REASONS[3] && !notes ? 'اكتب سبب التعديل في خانة الملاحظات.' : far && !notes ? 'اكتب سبب القرار، لأن القيمة المرجعية خارج النطاق المرجّح.' : '';
-      if (bad) { err.textContent = bad; err.hidden = false; $(bad.startsWith('اكتب') ? '#d-notes' : '#d-approved').focus(); return; }
-      S.refSnap = ref; const q = saveReq();
-      S.decision = E.addDecision({ by: USER, reference: ref && ref.ok ? Math.round(ref.value) : null, type: v.type, districtId: v.district.id, summary: v.summary, rawEstimate: v.market.rawValue, estimate: v.market.value, approved, reason: edit && reason === REASONS[3] ? notes : reason, notes: edit && reason === REASONS[3] ? '' : notes, form: JSON.parse(JSON.stringify(S.form)), user: true });
-      E.linkDecision(q.id, S.decision); saveLocal(); toast('سُجّل القرار في «الطلبات والقرارات».'); go(5);
-    } else if (id === 'req-save') { const q = saveReq(); saveLocal(); toast(`حُفظ الطلب ${q.id}. أكمله من هنا في أي وقت.`); newValuation(); location.hash = 'decisions'; }
+      const ref = refOf(v), far = ref && ref.ok && ref.outside, edit = S.dmode === 'edit', approved = edit ? +$('#d-approved').value : v.market.value, reason = edit ? $('#d-reason').value : KEEP, notes = $('#d-notes').value.trim(), who = $('#d-by').value.trim().replace(/\s+/g, ' '), err = $('#d-err');
+      const far10 = edit && approved > 0 && (approved < v.market.low * .9999 || approved > v.market.high * 1.0001);
+      const bad = !(approved > 0) ? 'أدخل القيمة المعتمدة كرقم أكبر من صفر.' : edit && approved === Math.round(sig3(v.market.value)) ? 'القيمة المكتوبة هي التقدير نفسه. غيّرها، أو اختر «اعتماد التقدير كما هو».' : edit && !reason ? 'اختر سبب التعديل.' : edit && reason === REASONS[3] && !notes ? 'اكتب سبب التعديل في خانة الملاحظات.' : far && !notes ? 'اكتب سبب القرار، لأن القيمة المرجعية خارج النطاق المرجّح.' : who.length < 2 ? 'أدخل اسم عضو اللجنة الذي أخذ القرار.' : '';
+      if (bad) { err.textContent = bad; err.hidden = false; $(bad.startsWith('أدخل اسم') ? '#d-by' : bad.startsWith('اختر سبب') ? '#d-reason' : bad.startsWith('اكتب') ? '#d-notes' : '#d-approved').focus(); return; }
+      if (far10 && S.dsure !== approved) { S.dsure = approved; err.textContent = `${n0(approved)} جنيه ${vsEst(approved, v.market.value).replace('التقدير', 'تقدير النظام')}، وخارج نطاقه (من ${short(v.market.low)} إلى ${short(v.market.high)}). راجع عدد الأصفار. لو القيمة صحيحة، اضغط الزر مرة أخرى.`; err.hidden = false; $('#d-save').textContent = 'القيمة صحيحة، سجّل القرار'; $('#d-approved').focus(); return; }
+      S.dsure = null; S.refSnap = ref; const q = saveReq();
+      S.dby = ''; S.decision = E.addDecision({ by: who, recordedBy: USER, reference: ref && ref.ok ? Math.round(ref.value) : null, type: v.type, districtId: v.district.id, summary: v.summary, estimate: v.market.value, approved, reason: edit && reason === REASONS[3] ? notes : reason, notes: edit && reason === REASONS[3] ? '' : notes, form: JSON.parse(JSON.stringify(S.form)), user: true });
+      E.linkDecision(q.id, S.decision); saveLocal(); toast(`سُجّل القرار في «متابعة الطلبات»، ${E.reqName(q.id)}.`); go(5);
+    } else if (id === 'req-save') { const q = saveReq(); saveLocal(); toast(`حُفظ ${E.reqName(q.id)}. أكمله من هنا في أي وقت.`); newValuation(); location.hash = 'decisions'; }
     else if (id === 'print') window.print();
     else if (id === 'to-map') { vMap.focus(v); location.hash = 'price-map'; }
     else if (id === 'to-log') location.hash = 'decisions';
@@ -478,7 +543,7 @@ function wireForm() {
   if (S.focus) { const el = $('#' + S.focus); S.focus = null; if (el) { const d = el.closest('details'); if (d) d.open = true; el.scrollIntoView({ block: 'center' }); el.focus(); } }
   fh.addEventListener('click', async ev => {
     const b = ev.target.closest('[data-seg="ftype"] button');
-    if (b) { readForm(); const t = b.dataset.v, cur = E.D[S.form.districtId]; S.form = Object.assign(S.form, { type: t, units: DEF[t].units, f: Object.assign({}, DEF[t].f) }, E.TYPES[t].real ? (cur.real ? {} : { gov: 'القاهرة', districtId: 'rnc', pocketId: Z5 }) : (cur.real ? { gov: 'القاهرة', districtId: 'nc', pocketId: 'nc-0' } : {})); delete S.form._xy; delete S.form._exclude; S.formErrors = null; reForm(); dirty(); return; }
+    if (b) { readForm(); const t = b.dataset.v, cur = E.D[S.form.districtId]; S.form = Object.assign(S.form, { type: t, units: DEF[t].units, f: Object.assign({}, DEF[t].f) }, t === 'land' ? (E.landCities.some(c => c.id === cur.id) ? { pocketId: null } : { gov: 'القاهرة', districtId: 'rnc', pocketId: null }) : E.TYPES[t].real ? (cur.real ? {} : { gov: 'القاهرة', districtId: 'rnc', pocketId: Z5 }) : (cur.real || cur.landOnly ? { gov: 'القاهرة', districtId: 'nc', pocketId: 'nc-0' } : {})); delete S.form._xy; delete S.form._exclude; S.formErrors = null; reForm(); dirty(); return; }
     if (ev.target.id === 'f-reset') { S.form = FORM0(); S.form.doc = SAMPLE_DOC(); S.formErrors = null; reForm(); dirty(); return; }
     if (ev.target.id === 'photo-run') {
       const st = $('#photo-status'), file = $('#f-photo').files[0];
@@ -503,10 +568,10 @@ function wireForm() {
     if (id === 'f-completion' || id === 'f-usage' && S.form.type === 'residential' || id === 'f-sector') { readForm(); dirty(); reForm(); const el = $('#' + id); if (el) el.focus(); return; }
     if (id !== 'f-gov' && id !== 'f-district') return;
     readForm(); dirty();
-    if (id === 'f-gov') S.form.districtId = (E.TYPES[S.form.type].real ? E.cities : E.districts).find(d => d.gov === S.form.gov).id;
+    if (id === 'f-gov') S.form.districtId = (S.form.type === 'land' ? E.landCities : E.TYPES[S.form.type].real ? E.cities : E.districts).find(d => d.gov === S.form.gov).id;
     S.form.pocketId = null; if (S.form.doc) S.form.doc.land = ''; delete S.form._xy; reForm(); const el = $('#' + id); if (el) el.focus();
   });
-  fh.addEventListener('submit', ev => { ev.preventDefault(); readForm(); compute(true); if (S.formErrors) { reForm(); const er = $('.errors', fh); if (er) er.scrollIntoView({ block: 'nearest' }); return; } go(2); });
+  fh.addEventListener('submit', ev => { ev.preventDefault(); readForm(); compute(true); if (S.formErrors) { reForm(); const er = $('.errors', fh); let first = null; S.formErrors.forEach(t => { const e = $(/سنة البناء/.test(t) ? '#f-dyear' : /مساحة|المساحة|الغرف/.test(t) ? '#f-units' : '#none', fh); if (!e) return; e.setAttribute('aria-invalid', 'true'); e.insertAdjacentHTML('afterend', `<small class="ferr">${esc(t)}</small>`); first = first || e; }); if (first) { first.focus({ preventScroll: true }); if (er) er.hidden = true; } (first || er).scrollIntoView({ block: 'center' }); return; } go(2); });
   aiHints();
 }
 
@@ -561,8 +626,8 @@ function vAccuracy(root) {
   root.innerHTML = `
   <div class="panel" id="acc-main"><div class="phead"><h2>هل أعتمد على رقم النظام؟</h2></div>
     <p class="answer"><b>كبداية نعم، كقيمة نهائية لا.</b> راجع العقارات المشابهة، واللجنة هي التي تقرر.</p><div id="acc-top"><p class="muted">جارٍ الحساب…</p></div></div>
-  <div class="panel" id="acc-ex"><div class="phead"><h2>ثلاثة أمثلة من الاختبار</h2><span class="sub">عقار من منتصف كل مجموعة، ولم نخترها باليد.</span></div><div id="acc-ex-in"></div></div>
-  <div class="panel" id="acc-when"><div class="phead"><h2>متى يكون الرقم أقرب؟</h2><span class="sub">الفرق المعتاد في كل مليون جنيه. الشريط الأقصر أفضل.</span></div><div id="acc-when-in"></div></div>
+  <div class="panel" id="acc-when"><div class="phead"><h2>متى يكون الرقم أقرب؟</h2><span class="sub">الفرق المعتاد في كل مليون جنيه. الأقصر أفضل.</span></div><div id="acc-when-in"></div></div>
+  <details class="panel fold" id="acc-ex"><summary><h2>ثلاثة أمثلة من الاختبار</h2></summary><p class="small muted" style="margin-bottom:10px">عقار من منتصف كل مجموعة، ولم نخترها باليد.</p><div id="acc-ex-in"></div></details>
   <details class="panel fold" id="acc-test"${T.out || T.text ? ' open' : ''}><summary><h2>اختبر بنفسك على عقارات تعرف قيمتها</h2></summary><p class="small muted" style="margin-bottom:10px">الصق جدولًا من Excel: صف لكل عقار، والصف الأول عناوين الأعمدة.</p>
     <div class="field"><label for="kv-text">جدول العقارات</label><textarea id="kv-text" rows="5" dir="auto" placeholder="${esc(TEMPLATE.replace(/\t/g, ' | '))}">${esc(T.text)}</textarea></div>
     <div class="actions" style="margin-top:10px"><button type="button" class="btn primary" id="kv-run">قارن</button><input id="kv-file" type="file" accept=".csv,.tsv,.txt,text/csv" class="vh"><label for="kv-file" class="btn">ارفع ملف CSV</label><button type="button" class="btn" id="kv-tpl">انسخ عناوين الأعمدة</button><button type="button" class="btn" id="kv-sample">جرّب بعينة جاهزة</button></div>
@@ -590,11 +655,11 @@ function vAccuracy(root) {
     const ev = E.evaluate(), tb = $('#acc-table'); if (!tb || !root.isConnected) return; const rl = ev.real;
     const its = E.scoreKnown(E.real.holdoutSample(1e4).map(x => Object.assign({ noCheck: true, anyPlace: true }, x))).items.filter(x => x.ok);
     $('#acc-top').innerHTML = `<p>أخفينا عن النظام أسعار <b>${adsN(its.length)}</b> لوحدات سكنية، ثم طلبنا منه تقديرها وقارنّا:</p>${splitBar(its, 'إعلانًا')}
-      ${X ? `<p class="note">وعلى ${n0(X.all.n)} إعلان من موقع آخر، الفرق المعتاد ${perM(X.all.mdape)} في كل مليون جنيه، مقابل ${perM(rl.mdape)} على إعلاناتنا.</p>` : ''}<p class="note">المقارنة بأسعار معلنة يطلبها البائع، وليست أسعار بيع تمت. أسعار البيع المسجّلة هي أهم ما ينقصنا لتقليل الفرق.</p>`;
+      <p class="note">المقارنة بأسعار معلنة يطلبها البائع، وليست أسعار بيع تمت.${X ? ` وعلى ${n0(X.all.n)} إعلان من موقع آخر، الفرق المعتاد ${perM(X.all.mdape)} في كل مليون، مقابل ${perM(rl.mdape)} على إعلاناتنا.` : ''}</p>`;
     const pick = SIZES.map(z => { const L = its.filter(x => z[2](Math.abs(x.err))).sort((x, y) => Math.abs(x.err) - Math.abs(y.err)); return [z, L[L.length >> 1]]; }).filter(x => x[1]);
     $('#acc-ex-in').innerHTML = `<table class="tbl cards" id="ex-table"><thead><tr><th>العقار</th><th class="n">السعر في الإعلان</th><th class="n">تقدير النظام</th><th>الفرق</th></tr></thead><tbody>${pick.map(([z, x]) => `<tr><td data-l="العقار"><span>${esc(x.summary.replace(/\s*—\s*/g, '، '))}${x.sector && !x.summary.endsWith(x.sector) ? '، <bdi>' + esc(x.sector) + '</bdi>' : ''}<br><small class="muted"><bdi>${esc(x.source)}</bdi></small></span></td><td class="n" data-l="السعر في الإعلان">${short(x.value)}</td><td class="n" data-l="تقدير النظام">${short(x.est)}</td><td data-l="الفرق"><span><b>${gapMoney(x)}</b><br><small class="muted">فرق ${z[0]}</small></span></td></tr>`).join('')}</tbody></table>`;
     const TT = { 1: 'عندنا إعلانات مشابهة في الحي نفسه', 2: 'الإعلانات المشابهة من المدينة كلها', 3: 'إعلانات المدينة قليلة، فأخذنا من مدن قريبة السعر' }, tiers = rl.byTier.filter(t => t.n), mx = Math.max.apply(null, tiers.map(t => t.mdape));
-    $('#acc-when-in').innerHTML = `<div class="hbars wide">${tiers.map(t => `<div class="hbar"><span>${TT[t.tier]} <small class="muted">(${adsN(t.n)})</small></span><span class="trk"><i style="width:${(t.mdape / mx * 100).toFixed(1)}%"></i></span><b>${perM(t.mdape)}</b></div>`).join('')}</div><p class="note">لا تحتاج أن تحسب هذا بنفسك: كلمة «الموثوقية» بجوار كل تقدير تقول لك هل هو من الحالة الأولى أم لا. وكلما حددت الحي كان الرقم أقرب.</p>`;
+    $('#acc-when-in').innerHTML = `<div class="hbars wide">${tiers.map(t => `<div class="hbar"><span>${TT[t.tier]} <small class="muted">(${adsN(t.n)})</small></span><span class="trk"><i style="width:${(t.mdape / mx * 100).toFixed(1)}%"></i></span><b>${perM(t.mdape)}</b></div>`).join('')}</div><p class="note">كلما حددت الحي كان الرقم أقرب. وكلمة «الموثوقية» بجوار كل تقدير تدلّك على حالته.</p>`;
     $('#q-host').innerHTML = qualityHTML();
     const cell = x => x ? `<td class="n">${p1(x.mdape)}</td><td class="n">${Math.round(x.within20 * 100)} من 100</td><td class="n">${x.n}</td>` : '<td class="n">—</td><td class="n">—</td><td class="n">—</td>';
     tb.innerHTML = `<div class="scroll"><table class="tbl"><thead><tr><th>النوع</th><th>القيمة</th><th class="n">الفرق المعتاد</th><th class="n">فرقها أقل من 20%</th><th class="n">العدد</th></tr></thead><tbody>${Object.keys(ev.byType).map(t => E.TYPES[t].real
@@ -619,7 +684,7 @@ function fromLlm(j) {
   const real = out.type && E.TYPES[out.type].real, d = E.D[j.districtId];
   if (out.type) { const u = Number.isInteger(j.usageIndex) && E.USAGE[out.type][j.usageIndex] ? j.usageIndex : 0; out.f.usage = u; hit('نوع العقار', E.TYPES[out.type].ar + ' — ' + E.USAGE[out.type][u]); }
   if (num(j.area) > 0) { out.units = num(j.area); hit('المساحة', out.units + ' م²'); }
-  if (d && !!d.real === !!real) { out.districtId = d.id; hit(real ? 'المدينة' : 'المنطقة', d.ar); }
+  if (d && (out.type === 'land' ? E.landCities.some(c => c.id === d.id) : !!d.real === !!real)) { out.districtId = d.id; hit(real ? 'المدينة' : 'المنطقة', d.ar); }
   if (real) {
     if (num(j.bedrooms) != null && j.bedrooms >= 0 && j.bedrooms <= 12) { out.f.bed = Math.round(j.bedrooms); hit('الغرف', out.f.bed); }
     if (num(j.bathrooms) != null && j.bathrooms >= 0 && j.bathrooms <= 12) { out.f.bath = Math.round(j.bathrooms); hit('الحمّامات', out.f.bath); }
@@ -661,7 +726,7 @@ function wireAd() {
 
 /* ==================== مصادر الأرقام ==================== */
 /* ---- تبويب الأرقام المرجعية */
-const RST = { approved: ['ok', 'معتمد'], review: ['warning', 'يحتاج مراجعة'], missing: ['critical', 'ناقص'] };
+const RST = { approved: ['ok', 'معتمد'], review: ['warning', 'ينتظر الاعتماد'], missing: ['critical', 'ناقص'] };
 const refPill = s => pill(RST[s][0], RST[s][1]);
 const refDate = r => r.date ? (r.seen ? '<span class="muted small">اطُّلع عليه</span> ' : '') + fdate(r.date) : '—';
 const n0s = x => x >= 1000 ? n0(x) : trim(x);
@@ -686,8 +751,8 @@ const API = [
   { m: 'POST', p: '/api/v1/reference-tables/land', d: 'استقبال أسعار الأراضي من الجهة مباشرة، وتنتظر اعتماد اللجنة', b: { entity: 'اسم الجهة', rows: [{ governorate: 'القاهرة', city: 'القاهرة الجديدة', place: 'الحي الرابع', pricePerMeter: 25800, basis: 'طرح حكومي', date: '2026-06-22', source: 'كراسة شروط بيت الوطن، المرحلة 11', url: 'https://www.elbalad.news/7013264' }] }, noTry: true },
   { m: 'POST', p: '/api/v1/listings/parse', d: 'استخراج خصائص إعلان من نص عربي حر', b: { text: SAMPLE_AD } },
   { m: 'POST', p: '/api/v1/accuracy-tests', d: 'قياس الدقة على جدول عقارات معلومة القيمة (نص CSV أو منسوخ من Excel)', b: { table: 'نوع العقار,المدينة,الحي,المساحة,الغرف,القيمة,أساس القيمة\nشقة,القاهرة الجديدة,التجمع الخامس,150,3,8000000,سعر عرض' } },
-  { m: 'GET', p: '/api/v1/decisions', d: 'القيم المعتمدة من اللجان' },
-  { m: 'POST', p: '/api/v1/decisions', d: 'تسجيل قيمة معتمدة لعقار (تُستخدم في المعايرة)', b: { property: { type: 'land', districtId: 'oc', units: 500, f: { usage: 0, util: 1 } }, approved: 7400000, reason: 'معاينة ميدانية', by: 'لجنة التقييم' }, noTry: true },
+  { m: 'GET', p: '/api/v1/decisions', d: 'قرارات اللجان' },
+  { m: 'POST', p: '/api/v1/decisions', d: 'تسجيل قيمة معتمدة لعقار (للحفظ فقط، ولا تغيّر تقدير عقار آخر)', b: { property: { type: 'land', districtId: 'roc', units: 2000, f: { usage: 1 } }, approved: 7400000, reason: 'معاينة ميدانية', by: 'لجنة التقييم' }, noTry: true },
   { m: 'GET', p: '/api/v1/objections', d: 'الاعتراضات على القيم المعتمدة وحالة كل اعتراض وميعاده' },
   { m: 'POST', p: '/api/v1/objections', d: 'تسجيل اعتراض على قرار', b: { decisionId: 'D1', reason: 'error', details: 'المساحة في العقد 140 م²', notifiedAt: '2026-12-01', receivedAt: '2026-12-10', by: 'اسم الموظف' }, noTry: true },
   { m: 'POST', p: '/api/v1/objections/resolve', d: 'تسجيل القرار النهائي في اعتراض', b: { decisionId: 'D1', outcome: 'amended', value: 7200000, reason: 'ثبت خطأ المساحة', by: 'رئيس لجنة المراجعة' }, noTry: true },
@@ -696,54 +761,56 @@ const API = [
 function vApi(root) {
   const A = S.api, ep = API[A.i], qs = ep.q ? '?' + Object.keys(ep.q).map(k => k + '=' + ep.q[k]).join('&') : '';
   const curl = `curl ${ep.m === 'POST' ? '-X POST ' : ''}"http://localhost:4173${ep.p}${qs}"` + (ep.b ? ` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(ep.b)}'` : '');
+  const MAIN = ['POST valuations', 'GET price-map', 'POST rent-estimates', 'POST decisions', 'POST objections', 'POST reference-tables/land'].map(k => API.findIndex(e => `${e.m} ${e.p.replace('/api/v1/', '')}` === k)).filter(i => i >= 0);
+  const list = L => `<div class="scroll"><table class="tbl"><tbody>${L.map(i => { const e = API[i]; return `<tr class="click${i === A.i ? ' sel' : ''}" data-i="${i}" tabindex="0"><td><span class="verb ${e.m.toLowerCase()}">${e.m}</span></td><td><code class="path">${e.p}</code></td><td class="muted">${e.d}</td></tr>`; }).join('')}</tbody></table></div>`;
   root.innerHTML = `
   <div class="grid2">
-    <div class="panel"><div class="phead"><h2>المسارات المتاحة</h2><span class="sub">واجهات REST بصيغة JSON للتكامل مع أنظمة الجهات. اختر مسارًا لعرض مثاله.</span></div><div class="scroll"><table class="tbl"><tbody>${API.map((e, i) => `<tr class="click${i === A.i ? ' sel' : ''}" data-i="${i}" tabindex="0"><td><span class="verb ${e.m.toLowerCase()}">${e.m}</span></td><td><code class="path">${e.p}</code></td><td class="muted">${e.d}</td></tr>`).join('')}</tbody></table></div>
-      <p class="note">عند تشغيل الخادم المرفق (<code class="path">npm start</code>) تعمل هذه المسارات فعليًا على <code class="path">http://localhost:4173</code>، ويمكن حمايتها بمفتاح عبر الترويسة <code class="path">X-API-Key</code>. زر «جرّب» هنا ينفّذ المحرك نفسه داخل الصفحة ويعرض الرد كما يعيده الخادم.</p></div>
+    <div class="panel" id="api-list"><div class="phead"><h2>أهم المسارات</h2><span class="sub">اختر مسارًا لعرض مثاله. الصيغة JSON.</span></div>${list(MAIN)}
+      <details class="more" id="api-all"${MAIN.includes(A.i) ? '' : ' open'}><summary><b>باقي المسارات (${API.length - MAIN.length})</b></summary><div class="morein">${list(API.map((e, i) => i).filter(i => !MAIN.includes(i)))}</div></details>
+      <details class="more" id="api-run"><summary><b>التشغيل والحماية</b></summary><div class="morein small">تعمل المسارات على <code class="path">http://localhost:4173</code> بعد تشغيل الخادم (<code class="path">npm start</code>)، ويمكن حمايتها بمفتاح في الترويسة <code class="path">X-API-Key</code>. زر «جرّب» يحسب الرد داخل الصفحة، كما يعيده الخادم.</div></details></div>
     <div class="panel"><div class="phead"><h2><span class="verb ${ep.m.toLowerCase()}">${ep.m}</span> <code class="path">${ep.p}${qs}</code></h2><span class="sub">${ep.d}</span><div class="end"><button class="btn sm primary" type="button" id="api-try"${ep.noTry ? ' disabled' : ''}>جرّب</button></div></div>
       <pre class="code">${esc(curl)}</pre>
       ${ep.noTry ? `<p class="note">${/land|materials/.test(ep.p) ? 'هذا المسار يضيف أرقامًا، فلا يُجرَّب من هنا.' : 'تسجيل القرارات يُجرَّب من خطوة «قرار اللجنة» في شاشة «تقييم عقار» حتى لا تُضاف قرارات وهمية إلى السجل.'}</p>` : ''}
       <div id="api-out" style="margin-top:12px">${A.out ? `<p class="small muted">الرد (HTTP ${A.out.status})${A.out.cut ? ' — معروض أول 6,000 حرف' : ''}</p><pre class="code">${esc(A.out.text)}</pre>` : ''}</div></div>
   </div>`;
   const pick = ev => { const tr = ev.target.closest('tr[data-i]'); if (tr && (ev.type === 'click' || ev.key === 'Enter')) { A.i = +tr.dataset.i; A.out = null; vApi(root); } };
-  $('tbody', root).addEventListener('click', pick); $('tbody', root).addEventListener('keydown', pick);
+  $('#api-list', root).addEventListener('click', pick); $('#api-list', root).addEventListener('keydown', pick);
   $('#api-try', root).addEventListener('click', () => { const r = E.handle(ep.m, ep.p, ep.q, ep.b), full = JSON.stringify(r.json, null, 2); A.out = { status: r.status, text: full.slice(0, 6000), cut: full.length > 6000 }; vApi(root); });
 }
 
 /* ==================== الرئيسية: من أين تبدأ، وماذا في كل شاشة ==================== */
-const HOME_STEPS = ['تُدخل الموقع والمساحة والمواصفات.', 'ترى القيمة السوقية والمرجعية والإيجارية، وسبب كل رقم.', 'تقارن العقار بعقارات مشابهة معروضة للبيع.', 'تعتمد القيمة كما هي، أو تعدّلها وتكتب السبب.', 'تطبع التقرير، ويُحفظ القرار في «الطلبات والقرارات».'];
 function vHome(root) {
   const v = S.result, open = v && v.ok && !S.dirty && !S.decision;
-  const row = k => { const p = PAGES[k]; return `<li><a href="#${k}">${navIcon(p.icon)}<span><b>${p.title}</b><span>${p.what}</span><small>تفتحها عندما ${p.when}</small></span></a></li>`; };
+  const row = k => { const p = PAGES[k]; return `<li><a href="#${k}">${navIcon(p.icon)}<span><b>${p.title}</b><small>${p.nav}</small></span></a></li>`; };
   root.innerHTML = `
-  <div class="panel" id="home-start"><div class="phead"><h2>ابدأ من هنا: قيّم عقارًا في خمس خطوات</h2></div>
-    <ol class="hsteps">${STEPS.map((s, i) => `<li><span class="num">${i + 1}</span><b>${s[0]}</b><span>${HOME_STEPS[i]}</span></li>`).join('')}</ol>
+  <div class="panel" id="home-start"><div class="phead"><h2>قيّم عقارًا في خمس خطوات</h2></div>
+    <ol class="hsteps">${STEPS.map((s, i) => `<li><span class="num">${i + 1}</span><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>
     <div class="actions" style="margin-top:16px">${open ? `<button type="button" class="btn primary" id="home-go" data-n="${reach()}">أكمل التقييم المفتوح</button><button type="button" class="btn" id="home-new">ابدأ تقييمًا جديدًا</button><span class="small muted">${subjectLine(v)}</span>` : '<button type="button" class="btn primary" id="home-new">ابدأ تقييم عقار</button>'}</div></div>
-  <div class="panel" id="home-ai"><div class="phead"><h2>أين يعمل الذكاء الاصطناعي؟</h2><span class="sub">نموذج تعلّم آلي تدرّب على ${n0(RS.clean)} إعلان بيع سكني.</span></div>
-    <div class="grid2 even"><section><h3 class="h3">النموذج يقترح</h3><ul class="plainlist dots"><li><b>يتوقع السعر:</b> رقم لعقارك يدخل في القيمة السوقية.</li><li><b>يعدّل الفروق:</b> يحسب أثر فرق المساحة والمكان والتشطيب بين عقارك والعقارات المشابهة.</li><li><b>يحدد النطاق:</b> أقل وأعلى قيمة مرجّحة، من أخطائه في الاختبار.</li></ul></section>
-      <section><h3 class="h3">الإنسان يقرر</h3><ul class="plainlist dots"><li><b>المقيّم</b> يدخل بيانات العقار ويراجع الإعلانات.</li><li><b>اللجنة</b> تعتمد القيمة أو تعدّلها وتكتب السبب.</li><li><b>قرار اللجنة</b> يعدّل تقديرات المنطقة التالية.</li></ul></section></div></div>
-  <div class="grid2 even">${NAV_GROUPS.map(g => `<div class="panel"><div class="phead"><h2>${g.ar}</h2><span class="sub">${g.sub}</span></div><ul class="hlinks">${g.pages.filter(k => k !== 'valuation').map(row).join('')}</ul></div>`).join('')}</div>
+  <div class="panel" id="home-pages"><div class="phead"><h2>باقي الصفحات</h2></div><ul class="hlinks two">${NAV_GROUPS.map(g => g.pages.filter(k => k !== 'valuation').map(row).join('')).join('')}</ul></div>
   <div class="panel" id="home-data"><div class="phead"><h2>قبل أن تعتمد على الأرقام</h2></div>
-    <ul class="plainlist dots"><li><b>السكني:</b> ${n0(RS.clean)} إعلان بيع فعلي في ${RS.cities} مدينة، آخر رصد لها ${fdate(RS.dateMax)}. هذه أسعار عرض، لا أسعار بيع منفذة.</li>
-      <li><b>التجاري والصناعي والفندقي والأراضي:</b> أرقام تجريبية تعرض طريقة الحساب فقط، وليست أسعار سوق.</li>
-      <li><b>التقدير استرشادي:</b> القيمة النهائية تعتمدها اللجنة.</li></ul></div>`;
-  root.addEventListener('click', ev => { if (ev.target.id === 'home-go') go(+ev.target.dataset.n); else if (ev.target.id === 'home-new') { if (S.result) newValuation(); go(1); } });
+    <ul class="plainlist dots"><li><b>السكني:</b> ${n0(RS.clean)} إعلان بيع فعلي، آخر رصد ${fdate(RS.dateMax)}. أسعار عرض، لا أسعار بيع تمت.</li>
+      <li><b>الأراضي:</b> ${n0(E.stats.byType.land.sale)} سعرًا رسميًا منشورًا في 2026. ليست عقود بيع بين أفراد.</li>
+      <li><b>التجاري والصناعي والفندقي:</b> أرقام تجريبية، ليست أسعار سوق.</li></ul></div>
+  <details class="panel fold" id="home-ai"><summary><h2>أين يعمل الذكاء الاصطناعي، وأين يقرر الإنسان؟</h2></summary><p class="small muted" style="margin-bottom:10px">نموذج تعلّم آلي تدرّب على ${n0(RS.clean)} إعلان بيع سكني.</p>
+    <div class="grid2 even"><section><h3 class="h3">النموذج يقترح</h3><ul class="plainlist dots"><li><b>يتوقع السعر:</b> رقم لعقارك يدخل في القيمة السوقية.</li><li><b>يعدّل الفروق:</b> يحسب أثر فرق المساحة والمكان والتشطيب بين عقارك والعقارات المشابهة.</li><li><b>يحدد النطاق:</b> أقل وأعلى قيمة مرجّحة، من أخطائه في الاختبار.</li></ul></section>
+      <section><h3 class="h3">الإنسان يقرر</h3><ul class="plainlist dots"><li><b>المقيّم</b> يدخل بيانات العقار ويراجع الإعلانات.</li><li><b>اللجنة</b> تعتمد القيمة أو تعدّلها وتكتب السبب.</li><li><b>قرار اللجنة</b> يخص هذا العقار وحده، ولا يغيّر تقدير غيره.</li></ul></section></div></details>`;
+  root.addEventListener('click', ev => { if (ev.target.id === 'home-go') go(+ev.target.dataset.n); else if (ev.target.id === 'home-new') { newValuation(); go(1); } });
 }
 
 /* ---------- الشاشات: الاسم والوصف مكتوبان هنا مرة واحدة، وتأخذهما القائمة والرئيسية ورأس الشاشة ---------- */
 /* كل شاشة كبيرة في ملف مستقل، وتأخذ ما تحتاجه من هنا */
-const CTX = { E, S, RS, DS, USER, IVS_URL, ptSrc, $, $$, esc, n0, n0s, sig3, trim, short, money, pct, fdate, ftime, fmonth, ICON, pill, seg, evTag, EV, EV_KEY, TYPE_OPTS, KIND_OPTS, srcLink, refPill, refDate, refVal, refSrc, refOf, compute, inputOf, AI, askJson, aiHints, PREV, ADS_LS, uploaded: up, go, saveLocal, toast, showTip, hideTip, render, newValuation, FORM0, DEF };
+const CTX = { E, S, RS, DS, USER, IVS_URL, ptSrc, $, $$, esc, n0, n0s, sig3, trim, short, money, pct, fdate, ftime, fmonth, ICON, pill, seg, evTag, EV, EV_KEY, TYPE_OPTS, KIND_OPTS, srcLink, refPill, refDate, refVal, refSrc, refOf, compute, inputOf, AI, askJson, aiHints, PREV, ADS_LS, uploaded: up, go, saveLocal, toast, showTip, hideTip, render, newValuation, FORM0, DEF, rentName, vsEst };
 const vSources = window.MuqayyimPages.sources(CTX), vMap = window.MuqayyimPages.map(CTX), vDecisions = window.MuqayyimPages.decisions(CTX);
 const PAGES = {
-  home: { title: 'الرئيسية', nav: 'من أين تبدأ', desc: 'ماذا تفعل أولًا، وماذا تجد في كل شاشة.', icon: 'M4 11 12 4l8 7M6 10v10h12V10', fn: vHome },
+  home: { title: 'الرئيسية', nav: 'من أين تبدأ', desc: 'التقدير استرشادي، والقيمة النهائية تعتمدها اللجنة.', icon: 'M4 11 12 4l8 7M6 10v10h12V10', fn: vHome },
   valuation: { title: 'تقييم عقار', nav: 'أدخل عقارًا واعرف قيمته', desc: 'خمس خطوات بالترتيب. كل خطوة تُفتح بعد إكمال التي قبلها.', icon: 'M4 20V9l8-5 8 5v11M9 20v-6h6v6', fn: vValuation },
-  decisions: { title: 'الطلبات والقرارات', nav: 'قائمة الشغل والاعتراضات', desc: 'كل طلب وأين وصل: المستندات، ثم قرار اللجنة، ثم الاعتراض إن وُجد.', what: 'قائمة الشغل: ما ينتظرك الآن، وحالة كل طلب، وملف الاعتراض والأدلة.', when: 'تبدأ يومك، أو تريد إكمال طلب محفوظ، أو وصلك اعتراض.', icon: 'M7 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 12l2 2 4-4', fn: vDecisions },
-  'price-map': { title: 'خريطة الأسعار', nav: 'الأسعار بالمحافظة والمدينة والحي', desc: 'اختر المحافظة، ثم المدينة، ثم الحي، لترى سعر المتر.', what: 'سعر المتر في كل محافظة ومدينة وحي، على خريطة وفي قائمة.', when: 'تريد معرفة مستوى الأسعار في منطقة قبل التقييم.', icon: 'M9 4 3.5 6.5v13L9 17l6 3 5.5-2.5v-13L15 7zM9 4v13M15 7v13', fn: vMap },
-  sources: { title: 'إدخال الأرقام واعتمادها', nav: 'سعر الأرض وتكلفة البناء وغيرها', desc: 'أرقام يحتاجها الحساب ولا توجد في إعلانات البيع. يُدخلها الموظف من مصدر خارجي، ثم تعتمدها اللجنة.', what: 'أرقام مثل سعر الأرض وتكلفة البناء: الناقص منها، وما ينتظر الاعتماد.', when: 'عندك رقم من مصدر رسمي تريد إضافته، أو رقم ينتظر اعتماد اللجنة.', icon: 'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3', fn: vSources },
-  accuracy: { title: 'دقة التقدير', nav: 'هل أعتمد على الرقم؟', desc: 'جرّبنا النظام على عقارات نعرف سعرها. هنا النتيجة بالجنيه.', what: 'كم كان الفرق بين تقدير النظام والسعر المعروف، ومكان تجرّبه على عقاراتك.', when: 'تريد معرفة مدى الاعتماد على التقدير.', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 12v.1', fn: vAccuracy },
-  api: { title: 'الربط مع الأنظمة', nav: 'للفريق التقني فقط', desc: 'للفريق التقني: ربط مُقيِّم بأنظمة الجهة الأخرى.', what: 'عناوين الربط البرمجي (API) ومثال على كل عنوان.', when: 'يربط الفريق التقني نظامًا آخر بمُقيِّم.', icon: 'm8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16', fn: vApi }
+  decisions: { title: 'متابعة الطلبات', nav: 'أين وصل كل عقار قيّمته', desc: 'كل عقار قيّمته وحفظته: أين وصل، وما الخطوة التالية.', what: 'كل عقار حفظته: ما ينقصه، وقرار اللجنة فيه، وملفه للطباعة.', when: 'تبدأ يومك، أو تريد إكمال طلب محفوظ، أو وصلك اعتراض.', icon: 'M7 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 12l2 2 4-4', fn: vDecisions },
+  'price-map': { title: 'خريطة الأسعار', nav: 'الأسعار بالمحافظة والمدينة والحي', desc: 'اختر المحافظة، ثم المدينة، ثم الحي، لترى سعر المتر.', icon: 'M9 4 3.5 6.5v13L9 17l6 3 5.5-2.5v-13L15 7zM9 4v13M15 7v13', fn: vMap },
+  sources: { title: 'إدخال الأرقام واعتمادها', nav: 'سعر الأرض وتكلفة البناء وغيرها', desc: 'مسؤول النظام يضيف كل رقم من مصدره، وعضو من اللجنة يعتمده. المقيّم لا يحتاج هذه الصفحة عادةً.', icon: 'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3', fn: vSources },
+  accuracy: { title: 'دقة التقدير', nav: 'هل أعتمد على الرقم؟', desc: 'جرّبنا النظام على عقارات نعرف سعرها المعلن. هنا النتيجة.', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 12v.1', fn: vAccuracy },
+  api: { title: 'الربط مع الأنظمة', nav: 'للفريق التقني فقط', desc: 'للفريق التقني: ربط مُقيِّم بأنظمة الجهة الأخرى.', icon: 'm8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16', fn: vApi }
 };
-const NAV_GROUPS = [{ ar: 'للمقيّم واللجنة', sub: 'العمل اليومي على العقارات.', pages: ['valuation', 'decisions', 'price-map'] }, { ar: 'لمسؤول النظام', sub: 'مراجعة الأرقام والدقة والربط.', pages: ['sources', 'accuracy', 'api'] }];
+const NAV_GROUPS = [{ ar: 'للمقيّم واللجنة', pages: ['valuation', 'decisions', 'price-map'] }, { ar: 'لمسؤول النظام', pages: ['sources', 'accuracy', 'api'] }];
 const navIcon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const navHTML = () => { const a = k => `<a href="#${k}">${navIcon(PAGES[k].icon)}<span><b>${PAGES[k].title}</b><small>${PAGES[k].nav}</small></span></a>`; return a('home') + NAV_GROUPS.map(g => `<span class="ngrp">${g.ar}</span>${g.pages.map(a).join('')}`).join(''); };
 const OLD = { overview: 'sources', 'market-data': 'sources', reference: 'sources/refs', alerts: 'home' };   // روابط النسخ السابقة
@@ -762,6 +829,8 @@ function render() {
   hideTip(); P.fn(root, h[1], h[2]);
   if (current !== at) { $('#main').scrollTop = 0; if (current && innerWidth <= 760) scrollTo(0, 0); current = at; }
 }
+// المطوي لا يُطبع، فتُفتح أقسام التقرير وملف الأدلة قبل الطباعة ثم ترجع كما كانت
+let shut = []; addEventListener('beforeprint', () => { shut = $$('.report details:not([open])'); shut.forEach(x => { x.open = true; }); }); addEventListener('afterprint', () => { shut.forEach(x => { x.open = false; }); shut = []; });
 $('#snap').textContent = fdate(RS.dateMax);
 $('#nav').innerHTML = navHTML();
 const rail = $('.rail'), mb = $('#menu-btn'), menu = on => { rail.classList.toggle('open', on); mb.setAttribute('aria-expanded', on); };

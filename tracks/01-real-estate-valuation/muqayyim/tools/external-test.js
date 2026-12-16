@@ -27,7 +27,7 @@ for (const r of raw) {
   const zone = parts.map(x => Z[norm(x)]).find(id => id && E.P[id].byCity[c]) || null, bed = parseInt(r.bedrooms, 10), bath = parseInt(r.bathrooms, 10);
   const v = E.scoreKnown([{ input: { type: 'residential', districtId: c, pocketId: zone, units: area, f: { usage: u, bed: /studio/.test(r.bedrooms) ? 0 : isNaN(bed) ? null : bed, bath: isNaN(bath) ? null : bath, finish: -1, completion: 0, comp: parts.length >= 4 ? 1 : 0 } }, value: price, basis: 'ask', skipSrc: 'Kaggle' }]).items[0];
   if (!v.ok) { drop.refused++; continue; }
-  const w = E.valuate(v.input, { noCalib: true }).market.methods, rel = p => p * area / price - 1;
+  const w = E.valuate(v.input).market.methods, rel = p => p * area / price - 1;
   res.push({ c, u, city: rel(cityMed(c)), hed: rel(w.find(m => m.key === 'hedonic').ppu), comp: rel(w.find(m => m.key === 'comps').ppu), err: v.err, inside: v.inside, letter: v.letter });
 }
 const medA = k => R3(med(res.map(x => Math.abs(x[k])))), med = a => { a = a.slice().sort((x, y) => x - y); const n = a.length; return n % 2 ? a[n >> 1] : (a[n / 2 - 1] + a[n / 2]) / 2; }, R3 = x => Math.round(x * 1000) / 1000;

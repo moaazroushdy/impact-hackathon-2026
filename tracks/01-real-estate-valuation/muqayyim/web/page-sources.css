@@ -5,15 +5,35 @@
 .todo > div:first-child { flex: 1 1 380px; min-width: 0; } .todo > .actions { flex: 0 1 auto; }
 .todo h2 { font: 600 16.5px/1.5 var(--font-body); }
 
-/* ---------- الخطوات الثلاث ---------- */
-.srcsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.srcsteps button { display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-align: start; background: var(--surface); border: 1px solid var(--line); border-bottom: 3px solid var(--line-2); border-radius: 12px; cursor: pointer; color: inherit; }
-.srcsteps button:hover { background: var(--surface-2); } .srcsteps button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.srcsteps .num { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line-2); font-weight: 600; }
-.srcsteps [aria-pressed="true"] .num { background: var(--action); border-color: var(--action); color: #fff; }
-.srcsteps .t { display: flex; flex-direction: column; line-height: 1.5; min-width: 0; flex: 1; } .srcsteps .t b { font-weight: 600; font-size: 15.5px; } .srcsteps small { color: var(--ink-2); font-size: 13px; }
-.srcsteps .cnt { text-align: center; line-height: 1.25; } .srcsteps .cnt b { display: block; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.howto { margin: 2px 0 16px; max-width: 90ch; } .howto ol { margin: 0 0 8px; padding-inline-start: 22px; } .howto li { padding: 2px 0; } .howto li::marker { font-weight: 600; } .howto p { color: var(--ink-2); font-size: 14px; }
+/* ---------- لماذا هذه الشاشة: الرقم، وأين يظهر ---------- */
+.srcpage [hidden] { display: none !important; }
+.feeds + p { margin-top: 12px; } .srcwhy > p a { color: inherit; } .srcwhy[open] > summary { margin-bottom: 6px; } #src-add .btn { text-decoration: none; }
+.feeds { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 0; }
+.feeds li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-inline: 18px; border-inline-start: 1px solid var(--line-2); } .feeds li:first-child { padding-inline-start: 0; border: 0; }
+.feeds b { font-weight: 600; } .feeds .to { color: var(--accent); font-weight: 600; font-size: 13.5px; } .feeds .to::before { content: 'يظهر في '; font-weight: 400; } .feeds .d { color: var(--ink-2); font-size: 14px; }
+
+/* ---------- القوائم الثلاث ---------- */
+.srcsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.srcsteps button { display: flex; align-items: center; gap: 12px; padding: 10px 18px; text-align: start; background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; color: inherit; min-width: 0; }
+.srcsteps button + button { border-inline-start: 1px solid var(--line); } .srcsteps button:hover { background: var(--surface-2); } .srcsteps button:focus-visible { outline-offset: -3px; }
+.srcsteps button[aria-pressed="true"] { border-bottom-color: var(--accent); background: var(--accent-soft); }
+.srcsteps .cnt { font-size: 22px; line-height: 1.3; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 1.4em; text-align: center; }
+.srcsteps .t { display: flex; flex-direction: column; line-height: 1.5; min-width: 0; } .srcsteps .t b { font-weight: 600; font-size: 15.5px; } .srcsteps small { color: var(--ink-2); font-size: 13px; }
+.srcpage .lead { color: var(--ink-2); font-size: 14px; max-width: 95ch; margin: -6px 0 12px; }
+
+/* ---------- قائمة الناقص ---------- */
+.tasks { list-style: none; margin: 0; padding: 0; } .tasks li { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.tasks li > div:first-child { min-width: 0; } .tasks b { font-weight: 600; } .tasks .acts { flex: none; } .tcity { margin: 18px 0 8px; } .tcity small { font-weight: 400; margin-inline-start: 8px; }
+.rest { border-top: 1px solid var(--line); } .rest > summary { cursor: pointer; padding: 12px 0; font-weight: 600; font-size: 14px; min-height: 24px; } #src-add .rest { margin-top: 16px; } #src-add #src-info { border-top: 1px solid var(--line); padding-top: 12px; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; } .ways a { font-size: 13.5px; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+#rev-all { margin-top: 12px; } #src-add .h3 { margin-top: 4px; }
+
+/* ---------- رقم واحد مفتوح ---------- */
+.goback { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; text-decoration: none; margin-bottom: 8px; } .goback svg { width: 17px; height: 17px; }
+#ref-all.one { max-width: 900px; } .one .nrows { border: 0; } .one .nrow { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 4px 0 16px; border: 0; } .one .nm b { font-size: 16.5px; } .one .nm .what { font-size: 14px; }
+.one .cur { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .one .cur:has(.pill.critical), .one .oth { display: none; } .one .cur::before { content: 'الرقم الموجود الآن:'; color: var(--ink-2); font-size: 14px; } .one .cur .what { display: inline; }
+.one .inpt { max-width: 460px; } .one .unitbox input { font-size: 18px; } .one #ref-top { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 0 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.todo [aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .facts { display: grid; font-size: 14px; }
 .facts > div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
 .facts dt { color: var(--ink-2); } .facts dd { margin: 0; overflow-wrap: anywhere; }
@@ -31,7 +51,6 @@
 .srchead p { color: var(--ink-2); max-width: 90ch; }
 
 /* ---------- إعلانات البيع ---------- */
-.sorter { align-items: center; }
 #city-table th[scope="row"], #demo-table th[scope="row"] { font-size: 14px; font-weight: 500; color: var(--ink); border-bottom-color: var(--line); padding-block: 8px; white-space: normal; }
 .srcpage tbody tr:last-child th[scope="row"] { border-bottom: 0; }
 #city-table td, #demo-table td { font-size: 14px; }
@@ -45,10 +64,9 @@
 .srcpage .what { display: block; color: var(--ink-2); font-size: 13px; font-weight: 400; white-space: normal; }
 .srcpage .reft td:nth-child(n) { width: auto; }
 @media (min-width: 761px) {
-  .srcpage .t-rev tr:not(.editrow) td:nth-child(1) { width: 25%; } .srcpage .t-rev td:nth-child(3) { width: 24%; } .srcpage .t-rev td:nth-child(4) { width: 33%; }
+  .srcpage .t-rev tr:not(.editrow) td:nth-child(1) { width: 32%; } .srcpage .t-rev td:nth-child(2) { width: 14%; } .srcpage .t-rev td:nth-child(3) { width: 36%; }
 }
 .why { font-size: 13px; color: var(--ink-2); } .src { overflow-wrap: anywhere; }
-.btn[aria-expanded="true"] { background: var(--action); border-color: var(--action); color: #fff; }
 .refform { scroll-margin-top: 90px; } .refform h4 { grid-column: 1 / -1; margin: 0; font: 600 15px/1.5 var(--font-body); }
 
 /* ---------- أسعار منشورة ---------- */
@@ -59,10 +77,11 @@
 @media screen and (max-width: 760px) {
   .srcnav { border: 0; } .srcnav .sibs { display: none; } .srcnav .back { min-height: 44px; }   /* الرجوع إلى «كل الأنواع» يكفي على الهاتف */
   .todo > .actions, .todo > .actions .btn { width: 100%; }
-  .srcsteps { grid-template-columns: 1fr; gap: 8px; } .srcsteps button { padding: 10px 12px; }
+  .srcsteps button { flex-direction: column; align-items: center; gap: 0; padding: 8px 4px; text-align: center; min-height: 64px; } .srcsteps .t b { font-size: 14px; } .srcsteps .t { align-items: center; } .srcsteps small { display: none; }
+  .feeds { grid-template-columns: minmax(0, 1fr); gap: 10px; } .feeds li { padding-inline: 0; border: 0; } .feeds .d { font-size: 13.5px; }
+  .tasks li { flex-direction: column; align-items: stretch; } .one #ref-top { grid-template-columns: minmax(0, 1fr); } .ways { flex-direction: column; align-items: flex-start; }
   .facts > div { grid-template-columns: 88px minmax(0, 1fr); }
   .pbar { display: none; } #city-table .price { width: auto; } #city-table td, #city-table th { padding-inline: 5px; }
-  .sorter { margin: 0; width: 100%; }
   .srcpage .reft td.name, .srcpage .reft td.why, .srcpage .reft td.act { grid-column: 1 / -1; text-align: start; }
   .tbl.cards.reft .editrow .refform { scroll-margin-top: 76px; }
   .srcpage .reft tr.sel { background: var(--accent-soft); padding-inline: 10px; } .srcpage .reft tr.sel td { background: none; }
@@ -71,24 +90,9 @@
 
 /* ---------- فلتر النوع، والاعتماد ---------- */
 .cityfilter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; width: 100%; margin-top: 8px; }
-.acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-.refform .note.wide { font-size: 13px; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; justify-content: flex-end; }
+.refform .note.wide { font-size: 13px; } .refform > p.wide { grid-column: 1 / -1; margin: 0; }
 @media (max-width: 760px) { .acts { justify-content: flex-start; } .acts .btn { flex: 1 1 auto; } }
-
-.refrule { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 0 0 14px; }
-
-/* ---------- الأرقام الناقصة: أكورديون ---------- */
-.accs { display: grid; gap: 10px; }
-.acc { border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); } .acc.open { border-color: var(--accent); }
-.acc h3 { margin: 0; font: inherit; }
-.acc h3 button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 11px 16px; background: none; border: 0; border-radius: 10px; color: inherit; font: inherit; text-align: start; cursor: pointer; }
-.acc h3 button:hover { background: var(--surface-2); } .acc.open h3 button { background: var(--accent-soft); border-end-start-radius: 0; border-end-end-radius: 0; }
-.acc .t { flex: 1; min-width: 0; } .acc .t b { font-weight: 600; font-size: 15.5px; }
-.acc .left { flex: none; font-size: 13px; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 99px; padding: 2px 11px; background: var(--surface); }
-.acc svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .acc.open svg { transform: rotate(180deg); }
-.accb { padding: 14px 16px 18px; } .accb .from { font-size: 14px; max-width: 90ch; } .accb .from a { color: inherit; }
-.pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .pick .btn[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #fff; }
-.accb .refform { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 
 /* ---------- جداول تُلصق، والإيجارات ---------- */
 #paste textarea { font-size: 14px; } #rents-table .ghead th { background: var(--surface-2); color: var(--ink); font-size: 14px; font-weight: 400; white-space: normal; }
@@ -96,11 +100,8 @@
 #avg-table { max-width: 460px; margin-top: 10px; } #avg-table th[scope="row"] { font-size: 14px; font-weight: 400; color: var(--ink); }
 @media screen and (max-width: 760px) { #rents-table tr.ghead { display: block; padding: 0; } #rents-table .ghead th { display: block; padding: 10px; } }
 
-/* ---------- علاقة الشاشتين، وطرق الإدخال، والفحص ---------- */
-#ref-link td { font-size: 14.5px; } #ref-link a, .ways a, .okline a { color: inherit; }
-.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; } .ways > div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
-.ways b { font-weight: 600; } .ways p { color: var(--ink-2); font-size: 14px; flex: 1; } .ways a { font-size: 14px; font-weight: 600; text-underline-offset: 3px; padding: 4px 0; }
+/* ---------- الفحص ---------- */
+.ways a, .okline a { color: inherit; }
 .rcheck { margin: 0; font-size: 14px; grid-column: 1 / -1; } .rcheck:empty { display: none; } .flag { color: var(--crit); font-weight: 600; }
 .sure { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; cursor: pointer; min-height: 32px; } .sure input { width: 18px; height: 18px; }
 #land-list .ghead th { background: var(--surface-2); color: var(--ink); font-size: 14px; }
-@media (max-width: 760px) { .ways { grid-template-columns: minmax(0, 1fr); } .ways a { min-height: 36px; } }

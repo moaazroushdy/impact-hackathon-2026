@@ -48,3 +48,40 @@
   .plink, .linkbtn { min-height: 40px; } .rentbar i { display: none; } #rent-why td:first-child, #rent-spots th[scope="row"], #rent-spots td.rentbar, #old-table th, #old-table td { width: auto; }
   #rent-why td, #rent-why th, #rent-spots td, #rent-spots th, #rent-cities td, #rent-cities th { padding-inline: 5px; } .ptab th small.cmp { display: block; margin: 0; }
 }
+
+/* خطوة 2: ما يحتاجه المقيّم فقط، والباقي في «راجع الحساب بالتفصيل» */
+.values.v2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+.values.v2 .vbox.rent { border-inline-start: 1px solid var(--line-2); padding-inline-start: 24px; }
+.values.v2 .vbox.rent .big { font-size: 40px; }
+.facts { margin: 20px 0 0; border-top: 1px solid var(--line); }
+.facts > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.facts dt { font-weight: 600; font-size: 14.5px; } .facts dd { margin: 0; font-size: 14.5px; }
+.facts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.facts li.up b { color: var(--good); } .facts li.down b { color: var(--crit); }
+.facts .srcline { border: 0; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13.5px; } .facts .srcline a { color: inherit; }
+.subs { display: grid; } .dsec { border-top: 1px solid var(--line); }
+.dsec > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 13px 2px; min-height: 44px; cursor: pointer; list-style: none; }
+.dsec > summary::-webkit-details-marker { display: none; }
+.dsec > summary::before { content: '+'; font-weight: 600; width: 14px; color: var(--accent); } .dsec[open] > summary::before { content: '−'; }
+.dsec > summary b { font-weight: 600; font-size: 15px; } .dsec > summary small { color: var(--ink-2); font-size: 13.5px; }
+.dsec-in { padding: 4px 26px 20px; display: grid; gap: 14px; min-width: 0; } .dsec-in > * { min-width: 0; }
+@media (max-width: 700px) { .values.v2 { grid-template-columns: minmax(0, 1fr); gap: 14px; } .values.v2 .vbox.rent { border-inline-start: 0; border-top: 1px solid var(--line-2); padding: 14px 0 0; } .values.v2 .vbox.rent .big { font-size: 33px; } .facts > div { grid-template-columns: minmax(0, 1fr); } .dsec-in { padding-inline: 0; } }
+
+/* صفحات أخف: أقسام مطوية داخل الصفحة، وجداول المقارنة بخمسة أعمدة */
+.morein { padding: 2px 12px 12px; } .morein > * + * { margin-top: 8px; } .more + .more { margin-top: 10px; } #api-list > .more, #adj-how, #rep-more { margin-top: 14px; } #rep-more .kv { font-size: 14px; }
+.morein .tbl { background: transparent; }
+.tbl.comps td:first-child { min-width: 220px; } .tbl.comps td { vertical-align: top; }
+.after { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; }
+.hlinks.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 20px; } .hlinks.two li + li { border-top: 0; }
+@media screen { #report .signs { display: none; } }
+@media print { #rep-more { border: 0; background: none; } #rep-more > summary { padding: 0 0 6px; font-size: 15px; } #rep-more > summary::after { display: none; } .morein { padding: 0; } }
+@media (max-width: 760px) { .tiles.cmp { grid-template-columns: minmax(0, 1fr); } .tbl.comps td:first-child { grid-column: 1 / -1; min-width: 0; } }
+/* خطوة 2: الملاحظة مطوية، والأرقام في مجموعات */
+.revg { border-top: 1px solid var(--line); } .revg > summary { cursor: pointer; padding: 12px 2px; min-height: 24px; } .revg[open] { padding-bottom: 12px; }
+details.why > summary { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; font-size: 13.5px; padding: 4px 0; } details.why { margin-top: 2px; }
+/* متابعة الطلبات */
+.qact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; } .qact .btn, .objc .qact .btn { margin: 0; } .qact .linkbtn { color: var(--ink-2); } .qmiss { color: var(--crit); font-weight: 600; } .btn.danger { border-color: var(--crit); color: var(--crit); }
+@media (max-width: 760px) { #dec-table td[data-l="الحالة"], #dec-table td[data-l="الخطوة التالية"] { grid-column: 1 / -1; } }
+.qtabs button[aria-pressed="true"]:hover:not(:disabled) { background: var(--action); color: #fff; }
+.ferr { display: block; margin-top: 5px; color: var(--crit); font-size: 13px; font-weight: 600; } [aria-invalid="true"] { border-color: var(--crit) !important; }

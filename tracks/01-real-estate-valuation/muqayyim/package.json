@@ -1,6 +1,6 @@
 {
   "name": "muqayyim-platform",
-  "version": "0.13.0",
+  "version": "0.16.0",
   "private": true,
   "description": "مُقيِّم — نموذج أولي لمنصة التقييم العقاري الاسترشادي (مسار RE-01)",
   "scripts": {

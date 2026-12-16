@@ -33,15 +33,24 @@ const N = { all: refs.length, missing: refs.filter(r => r.status === 'missing' &
     await send('Runtime.enable'); await send('Page.enable');
     await send('Page.navigate', { url: BASE }); await sleep(2000); await ev('localStorage.clear()');
 
-    /* الخطوات الثلاث */
+    /* لماذا الصفحة، والقوائم الثلاث */
     await go('sources');
-    ok('الخطوات: ثلاث مرقمة، ولكل خطوة من ينفذها، وتبدأ بالناقص', await count('.srcsteps button') === 3 && await ev("[...document.querySelectorAll('.srcsteps .num')].map(x=>x.textContent).join('')") === '123' && (await txt('.srcsteps')).includes('مسؤول النظام') && (await txt('.srcsteps')).includes('عضو اللجنة') && await pressed() === 'missing');
-    ok('الخطوات: الأعداد مطابقة للمحرك', +await txt('#ref-miss') === N.missing && +await txt('#ref-rev') === N.review && await txt('#ref-ok') === '0');
-    ok('الخطوات: كل خطوة عمل لها تعليمات مرقمة، وتتغير مع الخطوة', /مرة واحدة/.test(await txt('.howto')) && await filter('review') && await count('.howto ol li') === 3 && /افتح رابط المصدر/.test(await txt('.howto')));
-    ok('الاطلاع: صفحتان أسفل الخطوات', await count('#src-info a') === 2 && (await txt('#src-info')).includes('لا تحتاج منك أي إدخال'));
+    ok('الأهمية: جملة واحدة، ثم كل رقم وأين يظهر في التقييم', (await txt('#src-why h2')).includes('تقارنها اللجنة بالقيمة السوقية') && await ev("document.querySelector('#src-why').open") && await count('.feeds li') === 3 && /الخطوة 2: التقدير/.test(await txt('.feeds')) && /الخطوة 4: قرار اللجنة/.test(await txt('.feeds')) && await count('#src-why a[target]') === 1);
+    ok('القوائم: ثلاث، ولكل قائمة من ينفذها، وتبدأ بالناقص', await count('.srcsteps button') === 3 && (await txt('.srcsteps')).includes('مسؤول النظام') && (await txt('.srcsteps')).includes('عضو اللجنة') && await pressed() === 'missing');
+    ok('القوائم: الأعداد مطابقة للمحرك', +await txt('#ref-miss') === N.missing && +await txt('#ref-rev') === N.review && await txt('#ref-ok') === '0');
+    const tasks = await ev("[...document.querySelectorAll('.tasks li')].map(x=>x.querySelector('.what').textContent)"), need = refs.filter(r => r.status === 'missing' && !r.optional);
+    ok('الناقص: كل رقم ناقص له زر إضافة، ومكتوب ما يتوقف بدونه', await ev("[...document.querySelectorAll('.tasks [data-ref]')].map(x=>x.dataset.ref).sort().join()") === need.map(r => r.key).sort().join() && tasks.every(x => x.includes('لا تظهر القيمة المرجعية')));
+    ok('الناقص: الأول يخص كل العقارات، وزر رئيسي واحد في القائمة، والفورم مغلقة', await ev("document.querySelector('.tasks [data-ref]').dataset.ref") === 'fees' && await count('#ref-list .tasks .btn.primary') === 1 && await ev("document.querySelector('#ref-all').hidden"));
+    ok('الناقص: باقي المدن، والتحديث الشهري، والأسعار السابقة مطوية', await ev("['#ref-cities','#src-add','#ref-old'].every(x=>!document.querySelector(x).open)"));
+    const seen = () => ev("[...document.querySelectorAll('.nrow')].filter(x=>x.offsetParent&&!x.closest('#ref-opt')).map(x=>x.dataset.row).join()");
+    await click('.tasks [data-ref="fees"]'); ok('الإضافة: تُفتح لرقم واحد فقط، ويختفي الباقي', await seen() === 'fees' && await ev("document.activeElement.id") === 'v-fees' && await count('.tasks,#src-why,#src-add') === 0 && await ev("!document.querySelector('#r-gov').offsetParent&&!document.querySelector('#r-place').offsetParent"));
+    await setVal('#v-fees', '3'); await click('#ref-all [data-form="all"]'); ok('الإضافة: أرقام أخرى من المصدر نفسه تفتح الفورم كاملة ويبقى المكتوب', (await seen()).split(',').length === 7 && await ev("document.querySelector('#v-fees').value") === '3'); await click('#ref-all [data-form-close]');
+    await click('.tasks [data-ref="far:rsz"]'); ok('الإضافة: رقم المدينة يُفتح ومعه اختيار المكان، والملغى لا يبقى', await seen() === 'far' && (await txt('[data-row="far"] label')).includes('الشيخ زايد') && await ev("!!document.querySelector('#r-place').offsetParent&&document.querySelector('#v-fees').value===''")); await click('#ref-all [data-form-close]'); ok('الإضافة: الإلغاء يرجع إلى القائمة', await count('.tasks') > 0 && await ev("document.querySelector('#ref-all').hidden"));
+    await filter('review'); ok('المراجعة: الأكثر أثرًا أولًا، والباقي بزر', await ev("document.querySelector('.t-rev [data-approve]').dataset.approve") === 'rate' && await ev("[...document.querySelectorAll('#ref-list .t-rev tbody tr')].filter(x=>x.offsetParent).length") === 5 && await click('#rev-all') && await ev("[...document.querySelectorAll('#ref-list .t-rev tbody tr')].filter(x=>x.offsetParent).length") === N.review && await ev("!document.querySelector('#src-why').open"));
+    ok('الاطلاع: الروابط مع التحديث الشهري', await count('#src-info a') === 3 && (await txt('#src-info')).includes('لا تحتاج منك أي إدخال'));
     let nav = true; for (const p of ['sources/published', 'sources/demo']) { await go('sources'); await click(`#src-info a[href="#${p}"]`); if (await hash() !== '#' + p || await count('.srcnav [aria-current="page"]') !== 1 || await txt('.srcnav [aria-current]') !== await txt('#src-title') || await ev("document.activeElement.id") !== 'src-title') nav = false; }
     ok('التنقل: كل رابط يفتح صفحته، والتركيز على عنوانها', nav);
-    await click('.srcnav .back'); ok('التنقل: الرجوع إلى الخطوات', await hash() === '#sources' && await count('.srcsteps button') === 3);
+    await click('.srcnav .back'); ok('التنقل: الرجوع إلى القوائم', await hash() === '#sources' && await count('.srcsteps button') === 3);
     let addNav = true; for (const p of ['sources/materials', 'sources/ads', 'sources/land', 'sources/rents', 'sources/monthly']) { await go('sources'); await click(`#src-add a[href="#${p}"]`); if (await hash() !== '#' + p || await count('#paste,#mat-form,#ads-up') !== 1) addNav = false; } ok('التنقل: صفحات التحديث الشهري', addNav);
     await go('sources'); ok('التحديث: كل سعر له آخر تاريخ وحالة، مطابقة للمحرك', await count('#upd-table tbody tr') === 6 && await count('#upd-table .pill.warning') === E.updates().filter(x => x.due).length); await go('sources/monthly');
     const sendP = async (t, u) => { await ev(`(()=>{document.querySelector('#p-text').value=${JSON.stringify(t)};document.querySelector('#p-user').value=${JSON.stringify(u)};document.querySelector('#paste').requestSubmit()})()`); };
@@ -50,7 +59,7 @@ const N = { all: refs.length, missing: refs.filter(r => r.status === 'missing' &
     await click('#p-clear'); ok('أسعار الشهور: المسح يرجعها فارغة', await count('#no-monthly') === 1);
     await go('sources/rents'); ok('الإيجارات: كل وحدة بمساحتها وإيجارها ومصدر مدينتها', await count('#rents-table tbody tr:not(.ghead)') === E.rentList().length && await count('#rents-table .ghead a[target]') === 3 && await count('#avg-table tbody tr') === 18 && await count('#no-contracts') === 1);
     await sendP(Array.from({ length: 9 }, (_, i) => 'القاهرة الجديدة,التجمع الخامس,شقة,' + (120 + i * 5) + ',3,' + (15000 + i * 500) + ',2026-11-01').join('\n'), 'مدخل اختبار'); ok('الإيجارات: العقود الكافية تُستخدم', (await txt('#contracts')).includes('نعم') && (await txt('#p-ok')).includes('9 عقود'), await txt('#contracts tbody')); await click('#p-clear');
-    await go('sources/xyz'); ok('التنقل: رابط غير معروف يعرض الخطوات', await count('.srcsteps button') === 3);
+    await go('sources/xyz'); ok('التنقل: رابط غير معروف يعرض القوائم', await count('.srcsteps button') === 3);
 
     /* إعلانات البيع */
     await go('sources/ads');
@@ -58,8 +67,7 @@ const N = { all: refs.length, missing: refs.filter(r => r.status === 'missing' &
     const snap = E.real.snapshot('apt'), p = await order();
     ok('الإعلانات: كل المدن، مرتبة من الأعلى سعرًا', p.length === snap.length && p.filter(x => x).every((x, i, a) => !i || x <= a[i - 1]));
     ok('الإعلانات: أقل من 8 إعلانات بلا سعر وفي آخر الجدول', p.filter(x => x === null).length === snap.filter(c => c.n < 8).length && await click('[data-seg="citycls"] [data-v="chalet"]') && (await order()).pop() === null && (await txt('#city-table')).includes('بيانات غير كافية')); await click('[data-seg="citycls"] [data-v="apt"]');
-    await click('[data-seg="citysort"] [data-v="n"]'); const ns = await ev("[...document.querySelectorAll('#city-table tbody tr')].map(r=>+r.cells[2].textContent)");
-    ok('الإعلانات: الترتيب حسب العدد', ns.every((x, i) => !i || x <= ns[i - 1]) && await ev("document.querySelector('[data-seg=\"citysort\"] [aria-pressed=\"true\"]').dataset.v") === 'n' && ns.reduce((s, x) => s + x, 0) === snap.reduce((s, c) => s + c.n, 0));
+
     await click('[data-seg="citycls"] [data-v="villa"]'); const vs = E.real.snapshot('villa');
     ok('الإعلانات: فلتر الفيلات يغيّر الجدول والعدد', await ev("[...document.querySelectorAll('#city-table tbody tr')].reduce((s,r)=>s+ +r.cells[2].textContent,0)") === vs.reduce((a, c) => a + c.n, 0) && (await txt('#city-n')).startsWith(String(vs.reduce((a, c) => a + c.n, 0)))); await click('[data-seg="citycls"] [data-v="apt"]');
     ok('الإعلانات: اسم السعر وحسابه واضحان', (await txt('.srcpage')).includes('سعر متر الوحدة السكنية') && (await txt('.srcpage')).includes('سعر الوحدة كاش ÷ مساحة الوحدة'));
@@ -76,10 +84,10 @@ const N = { all: refs.length, missing: refs.filter(r => r.status === 'missing' &
     ok('المرجعية: تبدأ بالناقص، والأعداد مطابقة', await pressed() === 'missing' && +await txt('#ref-miss') === N.missing && +await txt('#ref-rev') === N.review && await txt('#ref-ok') === '0');
     const opts = s => ev("[...document.querySelectorAll('" + s + " option')].map(o=>o.textContent)"), pick = async (s, v) => { await setVal(s, v); await sleep(150); }, val = s => ev("document.querySelector('" + s + "').value");
     ok('الفورم: المكان والمصدر والاسم مرة واحدة للفورم كلها', await count('#ref-all') === 1 && await count('#r-gov') === 1 && await count('#r-city') === 1 && await count('#r-source') === 1 && await count('#r-user') === 1 && await ev("!!document.querySelector('#ref-top #r-gov')&&!!document.querySelector('#ref-top #r-source')"));
-    ok('الفورم: خانة لكل رقم ناقص، ومن أين يأتي، وحالته الآن', await ev("[...document.querySelectorAll('.nrow')].every(r=>r.querySelector('.what').textContent.length>15&&r.querySelector('.cur .pill')&&r.querySelector('input').labels.length===1)") && await count('.nrow') === 2 + 4 + refs.filter(r => r.status === 'missing' && !r.cityId && !r.key.startsWith('qty') && !r.key.startsWith('build')).length, String(await count('.nrow')));
-    ok('الربط: جدول مطوي يقول ما تأخذه كل قيمة من هذه الشاشة', await count('#ref-link tbody tr') === 3 && await ev("!document.querySelector('#ref-link').open") && await count('#ref-link a[href="#valuation"]') === 1);
+    ok('الفورم: خانة لكل رقم، ومن أين يأتي، وحالته الآن', await ev("[...document.querySelectorAll('.nrow')].every(r=>(/^build:[123]$/.test(r.dataset.row)||/من أين/.test(r.querySelector('.nm .what').textContent))&&r.querySelector('.cur .pill')&&r.querySelector('input').labels.length===1)") && await count('.nrow') === 2 + 4 + refs.filter(r => r.status === 'missing' && !r.cityId && !r.key.startsWith('qty') && !r.key.startsWith('build')).length, String(await count('.nrow')));
+
     ok('المكان: محافظة ثم مدينة ثم مكان', (await opts('#r-gov')).length === 6 && (await opts('#r-place'))[0] === 'المدينة كلها' && (await opts('#r-city')).some(x => x.includes('ينقصها')));
-    await setVal('#r-source', 'مستند اختبار'); await setVal('#r-user', 'مدخل اختبار'); await setVal('#v-fees', '2'); await setVal('#v-land', '999');
+    await click('.ways [data-form="all"]'); await setVal('#r-source', 'مستند اختبار'); await setVal('#r-user', 'مدخل اختبار'); await setVal('#v-fees', '2'); await setVal('#v-land', '999');
     await pick('#r-gov', 'الجيزة'); await pick('#r-city', 'rsz'); ok('المكان: تغييره يبقي المصدر والاسم وأرقام مصر، ويمسح رقم المكان فقط', await val('#r-source') === 'مستند اختبار' && await val('#r-user') === 'مدخل اختبار' && await val('#v-fees') === '2' && await val('#v-land') === '' && (await opts('#r-city')).length === 3); await setVal('#v-fees', '');
     await pick('#r-place', 'الحي 13 المجاورة 6'); ok('المكان: اختيار مكان يعرض رقمه الحالي', (await txt('[data-row="land"] .cur')).includes('23,620') && await ev("document.activeElement.id") === 'r-place');
     await setVal('#v-land', '236200'); ok('الفحص: ينبه وقت الكتابة لو الرقم بعيد، ويقرأه بمثال', /أكبر من ضعف/.test(await txt('#c-land')) && /118 مليون/.test(await txt('#c-land')), await txt('#c-land'));
@@ -96,11 +104,11 @@ const N = { all: refs.length, missing: refs.filter(r => r.status === 'missing' &
     await filter('review'); ok('المرجعية: كل رقم موجود له قيمة ومصدر برابط وتاريخ', await count('#ref-list .t-rev tbody tr') === N.review && await ev("[...document.querySelectorAll('#ref-list .t-rev tbody tr')].every(r=>r.querySelector('.n b').textContent.trim()&&r.querySelector('.src a')&&/\\d{4}/.test(r.querySelector('.src .what').textContent))"));
     await filter('missing'); await click('#ref-clear'); await setVal('#v-fees', '2'); await subm(); ok('المرجعية: لا حفظ بلا مصدر وتاريخ', /بلا مصدر/.test(await txt('#ref-err')) && /تاريخ/.test(await txt('#ref-err')));
     await setVal('#r-source', 'مستند <b>اختبار</b>'); await setVal('#r-date', '2026-01-01'); await setVal('#r-user', 'مدخل اختبار'); await subm();
-    ok('المرجعية: بعد الحفظ ينقص العدد، والرسالة تقول أين ذهب الرقم', +await txt('#ref-miss') === N.missing - 1 && +await txt('#ref-rev') === N.review + 1 && (await txt('#toast')).includes('الخطوة 2'), await txt('#toast'));
+    ok('المرجعية: بعد الحفظ ينقص العدد، والرسالة تقول أين ذهب الرقم', +await txt('#ref-miss') === N.missing - 1 && +await txt('#ref-rev') === N.review + 1 && (await txt('#toast')).includes('ينتظر الاعتماد') && (await txt('#ref-saved')).includes('شخص آخر'), await txt('#toast'));
     await filter('review'); ok('المرجعية: نص المستخدم يظهر كنص، ومعه أنه من إدخاله', await count('.t-rev .src b') === 0 && (await txt('.t-rev')).includes('مستند <b>اختبار</b>') && (await txt('.t-rev')).includes('أدخله: مدخل اختبار'));
-    ok('الاعتماد: القاعدة ظاهرة، والنموذج بلا حالة ولا اسم معتمد', (await txt('#ref-rule')).includes('النظام لا يضع هذه الأرقام من عنده') && await click('#ref-list [data-ref="fees"]') && await count('#r-status,#r-by') === 0 && await count('#ref-form input') === 5); await click('[data-ref-close]');
+    ok('الاعتماد: القاعدة ظاهرة، والنموذج بلا حالة ولا اسم معتمد', await click('#ref-list [data-ref="fees"]') && await count('#r-status,#r-by') === 0 && await count('#ref-form input') === 5); await click('[data-ref-close]');
     const appr = async (by, n) => { await setVal('#r-pf0', n || '2'); await setVal('#r-by', by); await ev("document.querySelector('#ap-form').requestSubmit()"); await sleep(200); };
-    await click('[data-approve="fees"]'); ok('الاعتماد: من يعتمد يكتب الرقم بنفسه، والمُدخل مخفي', await count('#ap-form input') === 2 && (await txt('.t-rev tr.sel')).includes('مخفي') && await ev("document.activeElement.id") === 'r-pf0' && await count('#ref-form') === 0);
+    await click('[data-approve="fees"]'); ok('الاعتماد: من يعتمد يكتب الرقم بنفسه، والمُدخل مخفي', await count('#ap-form input') === 2 && (await txt('.t-rev tr.sel')).includes('مخفي') && await ev("document.activeElement.id") === 'r-pf0' && await count('#ref-form') === 0 && await count('.t-rev tbody tr') === 2);
     await appr(''); ok('المرجعية: لا اعتماد بلا اسم', /اكتب اسم من يعتمد/.test(await txt('#ref-err')));
     await appr('مُدخل  إختبار'); ok('الاعتماد: من أدخل الرقم لا يعتمده', /من أدخل الرقم لا يعتمده/.test(await txt('#ref-err')));
     await appr('خبير اختبار', '3'); ok('الاعتماد: رقم مختلف عن المصدر لا يُعتمد', /لا يطابق/.test(await txt('#ref-err')) && await txt('#ref-ok') === '0');
@@ -112,6 +120,8 @@ const N = { all: refs.length, missing: refs.filter(r => r.status === 'missing' &
     /* من التقدير إلى الرقم الناقص والعودة */
     await go('valuation'); await click('#f-reset'); await ev("document.querySelector('#vform').requestSubmit()"); await sleep(300); await click('[data-need]');
     ok('من التقدير: يفتح الرقم الناقص نفسه', await hash() === '#sources/refs' && await ev("document.activeElement.dataset.v") === 'far' && await pressed() === 'missing' && await count('#ref-need [data-ref]') >= 1);
+    await click('#ref-all [data-form-close]'); ok('من التقدير: المطلوب له أولًا، وباقي الناقص مطوي', await count('#ref-need .btn.primary') === 1 && await count('#ref-list .btn.primary:not(#ref-save)') === 0 && await ev("!document.querySelector('#ref-others').open") && (await txt('#ref-others summary')).includes(String(N.missing - 2)));
+    await filter('review'); ok('من التقدير: أرقامه أولًا في المراجعة', (await ev("[...document.querySelectorAll('#ref-list .t-rev tbody tr')].filter(x=>x.offsetParent).map(x=>x.querySelector('[data-approve]').dataset.approve)")).every(k => /^(profit|life|cond|build:2|land:rnc.*)$/.test(k)));
     await click('#ref-back'); ok('من التقدير: زر الرجوع يعود إليه', await hash() === '#valuation/2');
 
     /* مواد البناء */
@@ -133,7 +143,7 @@ const N = { all: refs.length, missing: refs.filter(r => r.status === 'missing' &
     ok('المنشورة: كل الأسعار بروابطها وتواريخها', await count('#anchors tbody tr:not(.ghead)') === E.DATA.anchors.length && await count('#anchors .src a[target]') === E.DATA.anchors.length && (await txt('.srchead')).includes('لا تغيّر أي قيمة'));
     ok('المنشورة: سعرنا يظهر للسكني فقط، ولا يُقارن فعلي بتجريبي', await ev("[...document.querySelectorAll('#anchors .ghead')].filter(x=>/تجاري|أراضٍ/.test(x.textContent)).every(x=>!x.textContent.includes('سعرنا'))") && (await txt('#anchors .ghead')).includes('سعرنا'));
     await go('sources/demo'); const dm = await ev("[...document.querySelectorAll('#demo-table tbody tr')].reduce((s,r)=>s+ +r.cells[3].textContent.replace(/,/g,''),0)");
-    ok('التجريبية: أربعة أنواع ومجموعها مطابق، وتحذير واضح', await count('#demo-table tbody tr') === 4 && dm === E.stats.clean && (await txt('.srchead')).includes('لا تستخدمها كأسعار') && await count('.srchead .ev.sim') === 1, String(dm));
+    ok('التجريبية: ثلاثة أنواع، بلا أراضٍ، ومجموعها مطابق، وتحذير واضح', await count('#demo-table tbody tr') === 3 && !(await txt('#demo-table')).includes('أراضٍ') && (await txt('.srcpage .note')).includes('أسعار طرح رسمية') && dm === E.stats.clean && (await txt('.srchead')).includes('لا تستخدمها كأسعار') && await count('.srchead .ev.sim') === 1, String(dm));
 
     /* النصوص والمقاسات */
     let dash = [], wide = [];

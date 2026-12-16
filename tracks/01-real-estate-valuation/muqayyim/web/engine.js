@@ -1,11 +1,12 @@
 /* مُقيِّم — محرك التقييم العقاري الاسترشادي (نموذج أولي). يعمل كما هو في المتصفح وفي Node.
    طبقتان من البيانات لا تختلطان:
    - السكني: إعلانات بيع فعلية (data-real.js، رخصة CC-BY-4.0). أسعار عرض لا صفقات منفذة.
-   - التجاري والصناعي والفندقي والأراضي: سجلات محاكاة مولّدة ببذرة ثابتة لعرض المنهجية، وليست أسعار سوق. */
+   - الأراضي: أسعار طرح رسمية منشورة (land-data.js)، والحساب في land-model.js.
+   - التجاري والصناعي والفندقي: سجلات محاكاة مولّدة ببذرة ثابتة لعرض المنهجية، وليست أسعار سوق. */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./data-real.js'), require('./price-points.js'), require('./rent-points.js'), require('./rent-model.js'), require('./material-points.js'));
-  else root.Muqayyim = factory(root.MuqayyimData, root.MuqayyimPoints, root.MuqayyimRents, root.MuqayyimRentModel, root.MuqayyimMaterials);
-})(typeof self !== 'undefined' ? self : this, function (DATA0, POINTS, RENTS, RENTM, MATS) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./data-real.js'), require('./price-points.js'), require('./rent-points.js'), require('./rent-model.js'), require('./material-points.js'), require('./land-data.js'), require('./land-model.js'));
+  else root.Muqayyim = factory(root.MuqayyimData, root.MuqayyimPoints, root.MuqayyimRents, root.MuqayyimRentModel, root.MuqayyimMaterials, root.MuqayyimLand, root.MuqayyimLandModel);
+})(typeof self !== 'undefined' ? self : this, function (DATA0, POINTS, RENTS, RENTM, MATS, LAND, createLand) {
 'use strict';
 
 const SNAPSHOT = '2026-12-10';
@@ -20,8 +21,9 @@ const TYPES = {
   commercial:  { ar: 'تجاري وإداري', unit: 'م²', growth: .014, prem: .10, disc: .09, rentDisc: .05, eps: .12, nSale: 480, nRent: 480 },
   industrial:  { ar: 'صناعي', unit: 'م² أرض', growth: .011, prem: .10, disc: .09, rentDisc: .05, eps: .13, nSale: 260, nRent: 130 },
   hotel:       { ar: 'فندقي', unit: 'غرفة', growth: .013, prem: .12, disc: .10, rentDisc: 0, eps: .14, nSale: 120, nRent: 0 },
-  land:        { ar: 'أراضٍ', unit: 'م²', growth: .018, prem: .12, disc: .10, rentDisc: .05, eps: .12, nSale: 540, nRent: 120 }
+  land:        { ar: 'أراضٍ', unit: 'م²', real: true, official: true, growth: .018, prem: .12, disc: 0, rentDisc: .05, eps: .12, nSale: 540, nRent: 120 }
 };
+const LAND_SIM_DISC = .10;                        // سجلات الأرض التجريبية تبقى داخليًا لطريقة تكلفة المصنع التجريبية فقط، ولا تظهر كأسعار أراضٍ
 const TI = { residential: 0, commercial: 1, industrial: 2, hotel: 3, land: 4 };
 const FINISH = ['بدون تشطيب', 'نصف تشطيب', 'تشطيب كامل', 'تشطيب فاخر'];
 const COMPLETION = ['غير محدد', 'جاهز للسكن', 'تحت الإنشاء'];
@@ -33,7 +35,7 @@ const USAGE = {
   commercial: ['محل تجاري', 'مكتب', 'مقر إداري'],
   industrial: ['مصنع', 'مخزن'],
   hotel: ['3 نجوم', '4 نجوم', '5 نجوم'],
-  land: ['سكني', 'تجاري', 'صناعي']
+  land: ['سكني: قطعة صغيرة', 'تجاري أو إداري', 'صناعي (مصنع)', 'مخازن أو لوجستي', 'خدمات (مدرسة، حضانة، طبي، نادٍ)', 'مشروع عمراني متكامل', 'سكني: بلوك عمارات']
 };
 const ADR = [2200, 4000, 8500];                  // متوسط سعر الغرفة الفندقية/ليلة حسب التصنيف (افتراض)
 const BUILD_COST = [14000, 9000];                // تكلفة إحلال المتر: مصنع / مخزن (افتراض)
@@ -187,14 +189,14 @@ function buildMap(head, rows, cityOf, placeOf, homeOf) {
   const stat = rs => { const v = rs.map(r => r.ppu); return { n: v.length, med: median(v), p25: quantile(v, .25), p75: quantile(v, .75), mix: head.real ? mixOf(rs) : null, inst: head.real ? rs.filter(r => r.pay).length : 0, comp: head.real ? rs.filter(r => r.f.comp).length : 0, total: head.real ? median(rs.map(r => r.ppu * r.units)) : null }; };
   const mixOf = rs => Object.keys(UNIT_CLS).map(k => [k, rs.filter(r => clsOfUnit(r.f) === k).length]).filter(x => x[1]);
   const by = (rs, key) => { const g = new Map(); for (const r of rs) { const k = key(r); if (!g.has(k)) g.set(k, []); g.get(k).push(r); } return g; };
-  const out = Object.assign({ govs: [], cities: [], places: [], zones: [], min: MAP_MIN, band: MAP_BAND }, head, { breaks: [] }, { all: Object.assign(stat(rows), { ok: rows.length >= MAP_MIN.city }) });
+  const out = Object.assign({ govs: [], cities: [], places: [], zones: [], min: MAP_MIN, band: MAP_BAND }, head, { breaks: [] }, { all: Object.assign(stat(rows), { ok: rows.length >= (head.min || MAP_MIN).city }) });
   for (const [gov, gr] of by(rows, r => cityOf(r.districtId).gov)) {
-    const g = Object.assign({ id: gov, ar: gov, cities: [] }, stat(gr)); g.ok = g.n >= MAP_MIN.city; out.govs.push(g);
+    const g = Object.assign({ id: gov, ar: gov, cities: [] }, stat(gr)); g.ok = g.n >= out.min.city; out.govs.push(g);
     for (const [cid, cr] of by(gr, r => r.districtId)) {
-      const d = cityOf(cid), c = Object.assign({ id: cid, ar: d.ar, gov, lat: d.lat, lng: d.lng, places: [], zones: [] }, stat(cr)); c.ok = c.n >= MAP_MIN.city; out.cities.push(c); g.cities.push(cid);
+      const d = cityOf(cid), c = Object.assign({ id: cid, ar: d.ar, gov, lat: d.lat, lng: d.lng, places: [], zones: [] }, stat(cr)); c.ok = c.n >= out.min.city; out.cities.push(c); g.cities.push(cid);
       const named = [], rest = [];
       for (const [pid, pr] of by(cr, home)) { if (pid && pr.length >= MAP_MIN.place) named.push([pid, pr]); else rest.push.apply(rest, pr); }
-      const add = (pid, pr) => { const at = pid ? placeOf(pid, pr, d) : null, p = Object.assign({ id: cid + (pid ? '|' + pid : '|rest'), cityId: cid, zoneId: pid || null, rest: !pid, ar: pid ? head.placeName(pid) : 'أماكن أخرى', lat: at ? at[0] : null, lng: at ? at[1] : null, zone: null }, stat(pr)); p.ok = p.n >= MAP_MIN.place; out.places.push(p); c.places.push(p.id); p.rows = pr; return p; };
+      const add = (pid, pr) => { const at = pid ? placeOf(pid, pr, d) : null, p = Object.assign({ id: cid + (pid ? '|' + pid : '|rest'), cityId: cid, zoneId: pid || null, rest: !pid, ar: pid ? head.placeName(pid) : 'أماكن أخرى', lat: at ? at[0] : null, lng: at ? at[1] : null, zone: null }, stat(pr)); p.ok = p.n >= out.min.place; out.places.push(p); c.places.push(p.id); p.rows = pr; return p; };
       const ps = named.map(x => add(x[0], x[1])); if (rest.length) ps.push(add(null, rest));
       // ضم الأماكن المتقاربة سعريًا داخل المدينة، من الأغلى إلى الأرخص
       let z = null;
@@ -229,7 +231,7 @@ function describe(rec) {
 }
 
 /* ---------- استخراج بيانات إعلان من نص عربي حر (قواعد نصية؛ يقابله في الإنتاج نموذج لغوي) ---------- */
-function parseListing(text, districts, cities, rate) {
+function parseListing(text, districts, cities, rate, landCities) {
   const t = String(text || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/٪/g, '%').replace(/،/g, ',');
   const num = s => parseFloat(String(s).replace(/,/g, ''));
   const AR = '(?![\\u0600-\\u06FF])';
@@ -237,7 +239,7 @@ function parseListing(text, districts, cities, rate) {
   const hit = (label, value) => out.found.push({ label, value });
   let m;
   const kinds = [[/فيلا/, 'residential', 3], [/تاون ?هاوس|توين ?هاوس/, 'residential', 2], [/دوبلكس|بنتهاوس/, 'residential', 1], [/شاليه/, 'residential', 4], [/شقة|شقه|استوديو/, 'residential', 0], [/محل/, 'commercial', 0], [/مقر إداري|مقر اداري|مبنى إداري|مبنى اداري/, 'commercial', 2], [/مكتب/, 'commercial', 1], [/مصنع/, 'industrial', 0], [/مخزن/, 'industrial', 1], [/فندق/, 'hotel', 1], [/قطعة أرض|قطعة ارض|أرض|ارض/, 'land', 0]];
-  for (const [re, type, usage] of kinds) if (re.test(t)) { out.type = type; out.f.usage = usage; hit('نوع العقار', TYPES[type].ar + ' — ' + (type === 'hotel' ? 'فندق' : USAGE[type][usage])); break; }
+  for (const [re, type, usage] of kinds) if (re.test(t)) { out.type = type; out.f.usage = usage; hit('نوع العقار', type === 'land' ? TYPES.land.ar : TYPES[type].ar + ' — ' + (type === 'hotel' ? 'فندق' : USAGE[type][usage])); break; }
   if ((m = t.match(new RegExp('(\\d[\\d,.]*)\\s*(?:م2|م²|متر\\s*مربع|متر|م' + AR + ')')))) { out.units = num(m[1]); hit('المساحة', out.units + ' م²'); }
   if (out.type === 'residential') {
     // السكني يُقيَّم على الطبقة الفعلية: نطابق المدينة بأطول اسم بديل يرد في النص
@@ -246,6 +248,10 @@ function parseListing(text, districts, cities, rate) {
     if (/كمبوند|كومباوند|كمباوند/.test(t)) { out.f.comp = 1; hit('داخل كمبوند', 'نعم'); }
     if (/استلام فوري|جاهز/.test(t)) { out.f.completion = 1; hit('حالة التسليم', COMPLETION[1]); } else if (/تحت الإنشاء|تحت الانشاء|استلام 20\d\d/.test(t)) { out.f.completion = 2; hit('حالة التسليم', COMPLETION[2]); }
     if ((m = t.match(/(\d+)\s*حمام/))) { out.f.bath = num(m[1]); hit('الحمّامات', String(out.f.bath)); }
+  } else if (out.type === 'land') {
+    const nt = t.replace(/[أإ]/g, 'ا'); let b = null; for (const c of landCities || []) for (const n of [c.ar].concat(c.alt || [], c.id === 'rnc' ? ['التجمع'] : c.id === 'roc' ? ['السادس من أكتوبر'] : [])) { const k = n.replace(/[أإ]/g, 'ا'); if (nt.includes(k) && (!b || k.length > b.l)) b = { c, l: k.length }; }
+    if (b) { out.districtId = b.c.id; hit('المدينة', b.c.ar); }
+    out.f.usage = /مخزن|مخازن|لوجست/.test(t) ? 3 : /صناعي|مصنع/.test(t) ? 2 : /تجار|إدار|ادار/.test(t) ? 1 : /مدرسة|حضانة|طبي|مستشفى|نادي/.test(t) ? 4 : /عمراني/.test(t) ? 5 : /بلوك|عمارات/.test(t) ? 6 : 0; hit('الاستخدام', USAGE.land[out.f.usage]);
   } else for (const d of districts) { const names = [d.ar].concat(ALIASES[d.id] || []); if (names.some(n => t.includes(n))) { out.districtId = d.id; hit('المنطقة', d.ar); break; } }
   const ORD = { 'أرضي': 0, 'ارضي': 0, 'أول': 1, 'اول': 1, 'ثاني': 2, 'ثالث': 3, 'رابع': 4, 'خامس': 5, 'سادس': 6, 'سابع': 7, 'ثامن': 8, 'تاسع': 9, 'عاشر': 10 };
   if ((m = t.match(/(?:الدور|دور|الطابق)\s+(?:ال)?(أرضي|ارضي|أول|اول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر|\d+)/))) { out.f.floor = m[1] in ORD ? ORD[m[1]] : num(m[1]); hit('الدور', out.f.floor === 0 ? 'أرضي' : String(out.f.floor)); }
@@ -366,24 +372,24 @@ function createEngine(opts) {
   }
 
   /* ---------- التنقية: تكرارات ← مكافئ نقدي ← قيم شاذة ---------- */
-  const stats = { raw: raw.length, duplicates: 0, installments: 0, outliers: 0 };
+  const shown = r => !TYPES[r.type].real, stats = { raw: raw.filter(shown).length, duplicates: 0, installments: 0, outliers: 0 };
   const seen = new Set(); let rows = [];
   for (const r of raw) {
     const key = [r.type, r.kind, r.districtId, r.units, r.X.toFixed(3), r.Y.toFixed(3)].join('|');
-    if (seen.has(key)) { stats.duplicates++; continue; }
+    if (seen.has(key)) { if (shown(r)) stats.duplicates++; continue; }
     seen.add(key);
-    if (r.pay) { r.cashEq = r.ask * pvRatio(r.pay.down, r.pay.years, RATE); stats.installments++; } else r.cashEq = r.ask;
+    if (r.pay) { r.cashEq = r.ask * pvRatio(r.pay.down, r.pay.years, RATE); if (shown(r)) stats.installments++; } else r.cashEq = r.ask;
     r.ppu = r.cashEq / r.units;
     rows.push(r);
   }
   const grp = {};
   for (const r of rows) (grp[r.type + r.kind + r.districtId] = grp[r.type + r.kind + r.districtId] || []).push(Math.log(r.ppu));
   const gmed = {}; for (const k in grp) gmed[k] = median(grp[k]);
-  rows = rows.filter(r => { const bad = Math.abs(Math.log(r.ppu) - gmed[r.type + r.kind + r.districtId]) > 1.2; if (bad) stats.outliers++; return !bad; });
-  stats.clean = rows.length; stats.test = rows.filter(r => r.test).length; stats.train = stats.clean - stats.test;
+  rows = rows.filter(r => { const bad = Math.abs(Math.log(r.ppu) - gmed[r.type + r.kind + r.districtId]) > 1.2; if (bad && shown(r)) stats.outliers++; return !bad; });
+  stats.clean = rows.filter(shown).length; stats.test = rows.filter(r => r.test && shown(r)).length; stats.train = stats.clean - stats.test;
   stats.byType = {}; for (const t of Object.keys(TYPES)) stats.byType[t] = { sale: 0, rent: 0, districts: new Set() };
   stats.bySource = {}; SOURCES.forEach(s => stats.bySource[s.id] = { count: 0, latest: '' });
-  for (const r of rows) { const b = stats.byType[r.type]; b[r.kind]++; b.districts.add(r.districtId); const s = stats.bySource[r.source]; s.count++; if (r.date > s.latest) s.latest = r.date; }
+  for (const r of rows) { if (!shown(r)) continue; const b = stats.byType[r.type]; b[r.kind]++; b.districts.add(r.districtId); const s = stats.bySource[r.source]; s.count++; if (r.date > s.latest) s.latest = r.date; }
   for (const t in stats.byType) stats.byType[t].districts = stats.byType[t].districts.size;
 
   const MODEL_AR = 'توقّع نموذج الذكاء الاصطناعي';
@@ -415,16 +421,14 @@ function createEngine(opts) {
     return m;
   }
   const models = {};
-  for (const type of Object.keys(TYPES)) { if (TYPES[type].real) continue; for (const kind of ['sale', 'rent']) { const m = fit(type, kind); if (m) models[type + ':' + kind] = m; } }
+  for (const type of Object.keys(TYPES)) { if (TYPES[type].real && type !== 'land') continue; for (const kind of type === 'land' ? ['sale'] : ['sale', 'rent']) { const m = fit(type, kind); if (m) models[type + ':' + kind] = m; } }
 
   /* ---------- قرارات اللجان وسجل التدقيق ---------- */
-  const state = { decisions: [], audit: [], requests: [], contracts: [], monthly: [], materials: [] };
-  function calib(type, districtId) {
-    let s = 0, n = 0;
-    for (const d of state.decisions) if (d.type === type && d.districtId === districtId && d.rawEstimate > 0 && !(d.objection && d.objection.status === 'open')) {   // القرار المعترض عليه لا يؤثر على غيره حتى تنتهي المراجعة
-      s += Math.log(d.approved / d.rawEstimate); n++; }
-    return { factor: n ? Math.exp(s / (n + 3)) : 1, n };
-  }
+  const state = { decisions: [], audit: [], requests: [], removed: [], contracts: [], monthly: [], materials: [] };
+  // قرارات سابقة من النوع نفسه في المنطقة نفسها: تُعرض للعلم فقط، ولا يغيّر أي قرار تقدير عقار آخر
+  const pastDecisions = (type, districtId, skipId) => state.decisions.filter(d => d.type === type && d.districtId === districtId && d.id !== skipId && !(d.objection && d.objection.status === 'open'));
+  // رقم لا يتكرر حتى بعد مسح طلب
+  const nextId = (p, L) => p + (L.concat(state.removed).reduce((a, x) => [x.id, x.decisionId].reduce((b, i) => i && i[0] === p && +i.slice(1) > b ? +i.slice(1) : b, a), 0) + 1);
   /* ---------- أسعار من مصادر أخرى: للمقارنة ومتابعة التغيّر، ولا تدخل في القيمة ---------- */
   const CHECK_FAR = 1.5, CHECK_CLS = { apt: 'apt', studio: 'apt', duplex: 'apt', town: 'villa', villa: 'villa', chalet: 'chalet' };   // الحد 1.5 اختيار تصميم
   const PARENT = { 'دجلة': 'المعادي', 'سرايات المعادي': 'المعادي', 'Skyline': 'المعادي', 'Redwood Tower': 'مصر الجديدة', 'سموحة': 'حي شرق', 'منتجعات الغردقة': 'الغردقة' };
@@ -538,28 +542,43 @@ function createEngine(opts) {
   const qualityDeals = items => { const d = items.filter(x => x.ok && x.basis === 'deal'), T = {}; d.forEach(x => { (T[x.input.type] = T[x.input.type] || []).push({ est: x.est, value: x.value }); }); return Object.keys(T).map(t => Object.assign({ type: t, ar: TYPES[t].ar }, qualityOf(T[t]))); };
 
   /* ---------- الطلبات: قائمة شغل ومتابعة حالة ---------- */
-  const REQ_ST = { docs: 'ناقص مستندات', committee: 'ينتظر قرار اللجنة', decided: 'صدر القرار', objection: 'اعتراض قيد المراجعة', final: 'قرار نهائي بعد اعتراض' };
+  const REQ_ST = { docs: 'ناقص مستندات', committee: 'ينتظر قرار اللجنة', decided: 'صدر قرار اللجنة', objection: 'اعتراض قيد المراجعة', final: 'قرار نهائي بعد اعتراض' };
+  const docLog = (q, by) => { const L = docsFor(q.type), t = `المستندات: ${L.filter(d => q.docs[d.key]).length} من ${L.length}`, last = q.log[q.log.length - 1], at = new Date().toISOString(); if (last && /^المستندات:/.test(last.t)) Object.assign(last, { at, by, t }); else q.log.push({ at, by, t }); };
   function saveRequest(r, by) {
     let q = r.id && state.requests.find(x => x.id === r.id); const now = new Date().toISOString(), at = r.at || now;
-    if (!q) { q = { id: r.id || 'T' + (state.requests.reduce((a, x) => Math.max(a, +x.id.slice(1) || 0), 0) + 1), at, by: by || r.by || 'مقيّم', log: r.log || [{ at, by: by || 'مقيّم', t: 'حُفظ الطلب' }], decisionId: r.decisionId || null, user: !!r.user }; state.requests.unshift(q); }
+    if (!q) { q = { id: r.id || nextId('T', state.requests), at, by: by || r.by || 'مقيّم', log: r.log || [{ at, by: by || 'مقيّم', t: 'حُفظ الطلب' }], decisionId: r.decisionId || null, user: !!r.user }; state.requests.unshift(q); }
     else if (q.estimate && Math.abs(q.estimate / r.estimate - 1) > 5e-4) q.log.push({ at: now, by: by || 'مقيّم', t: 'أُعيد الحساب بعد تعديل البيانات' });
     const had = q.docs ? docsFor(q.type).filter(d => q.docs[d.key]).length : 0;
     Object.assign(q, { type: r.type, districtId: r.districtId, summary: r.summary, estimate: r.estimate, gap: r.gap || 0, letter: r.letter, form: r.form || null, docs: Object.assign({}, r.docs), inspect: r.inspect || null });
-    const has = docsFor(q.type).filter(d => q.docs[d.key]).length; if (has !== had && !r.log) q.log.push({ at: now, by: by || 'مقيّم', t: `المستندات: ${has} من ${docsFor(q.type).length}` });
+    if (docsFor(q.type).filter(d => q.docs[d.key]).length !== had && !r.log) docLog(q, by || 'مقيّم');
     if (q.inspect && q.inspect.by && !q.inspected) { q.inspected = true; if (!r.log) q.log.push({ at: now, by: q.inspect.by, t: 'سُجّلت معاينة المبنى' }); }
     return q;
   }
+  const reqOf = d => state.requests.find(x => x.decisionId === d.id) || null;
+  const reqName = id => { const q = state.requests.find(x => x.id === id || x.decisionId === id); return q ? 'طلب ' + q.id.slice(1) : 'قرار ' + String(id).slice(1); };   // الرموز T وD داخلية للربط، ولا تظهر للموظف
+  function setDoc(reqId, key, on, by) { const q = state.requests.find(x => x.id === reqId); if (!q) return null; q.docs[key] = !!on; docLog(q, by || 'مقيّم'); return q; }
+  // قرارات قديمة حُفظت قبل وجود قائمة الطلبات: لكل منها طلب مثل غيره
+  function adoptDecisions() { state.decisions.slice().reverse().forEach(d => { if (!reqOf(d)) saveRequest({ type: d.type, districtId: d.districtId, summary: d.summary, estimate: d.estimate, form: d.form, at: d.at, decisionId: d.id, user: d.user, log: [] }, d.by); }); }
+  // للنسخة التجريبية فقط: يمسح الطلب وقراره، ويبقى سطر بذلك في السجل
+  function removeRequest(reqId, by, old) {
+    const q = old || state.requests.find(x => x.id === reqId); if (!q) return null;
+    const r = old || { id: q.id, decisionId: q.decisionId, summary: q.summary, at: new Date().toISOString(), by: by || 'مقيّم' };
+    if (!old) { state.requests = state.requests.filter(x => x !== q); state.decisions = state.decisions.filter(d => d.id !== q.decisionId); }
+    state.removed.push(r); log('مسح طلب تجريبي', `طلب ${r.id.slice(1)}: ${r.summary}`, r.by, r.at); return r;
+  }
+  const agreed = d => Math.abs((d.first || d).approved / d.estimate - 1) < 5e-4;
+  const outcomeAr = d => agreed(d) ? 'اللجنة وافقت على التقدير' : 'اللجنة عدّلت القيمة';
   function linkDecision(reqId, dec) { const q = state.requests.find(x => x.id === reqId); if (q) { q.decisionId = dec.id; q.log.push({ at: dec.at, by: dec.by, t: 'صدر قرار اللجنة' }); } return q; }
   function workList() {
     const st = (q, d) => d ? (!d.objection ? 'decided' : d.objection.status === 'open' ? 'objection' : 'final') : docsFor(q.type).some(x => !q.docs[x.key]) ? 'docs' : 'committee';
     const L = state.requests.map(q => ({ q, d: state.decisions.find(d => d.id === q.decisionId) || null })), used = new Set(L.map(x => x.d && x.d.id)); state.decisions.forEach(d => { if (!used.has(d.id)) L.push({ q: null, d }); });
     const rank = { objection: 0, committee: 1, docs: 2, decided: 3, final: 4 };
-    return L.map(({ q, d }) => { const b = q || d, docs = docsFor(b.type), s = st(q, d); return { id: q ? q.id : d.id, reqId: q && q.id, decisionId: d && d.id, type: b.type, districtId: b.districtId, summary: b.summary, at: b.at, by: b.by, estimate: d ? d.estimate : q.estimate, approved: d ? d.approved : null, status: s, statusAr: REQ_ST[s], due: s === 'objection' ? d.objection.due : null, docs: q ? [docs.filter(x => q.docs[x.key]).length, docs.length] : null, watch: !d && q && (q.letter === 'D' ? 'الموثوقية ضعيفة' : q.gap >= .22 ? `فرق ${Math.round(q.gap * 100)}% بين النموذج والعقارات المشابهة` : '') || '', log: q ? q.log : [], d, q }; })
+    return L.map(({ q, d }) => { const b = q || d, docs = docsFor(b.type), s = st(q, d); return { id: q ? q.id : d.id, reqId: q && q.id, decisionId: d && d.id, type: b.type, districtId: b.districtId, summary: b.summary, at: b.at, by: b.by, estimate: d ? d.estimate : q.estimate, approved: d ? d.approved : null, status: s, statusAr: s === 'decided' ? outcomeAr(d) : REQ_ST[s], missing: q ? docs.filter(x => !q.docs[x.key]).map(x => x.ar) : [], due: s === 'objection' ? d.objection.due : null, docs: q ? [docs.filter(x => q.docs[x.key]).length, docs.length] : null, watch: !d && q && (q.letter === 'D' ? 'الموثوقية ضعيفة' : q.gap >= .22 ? `فرق ${Math.round(q.gap * 100)}% بين النموذج والعقارات المشابهة` : '') || '', log: q ? q.log : [], d, q }; })
       .sort((a, b) => rank[a.status] - rank[b.status] || (a.status === 'objection' ? (a.due < b.due ? -1 : 1) : a.status === 'committee' || a.status === 'docs' ? (b.q.letter === 'D') - (a.q.letter === 'D') || b.q.gap - a.q.gap : a.at < b.at ? 1 : -1));
   }
   function log(action, detail, by, at) { const e = { id: 'A' + (state.audit.length + 1), at: at || new Date().toISOString(), by: by || 'النظام', action, detail }; state.audit.unshift(e); return e; }
   function addDecision(d) {
-    const dec = { id: 'D' + (state.decisions.length + 1), at: d.at || new Date().toISOString(), by: d.by || 'مقيّم', type: d.type, districtId: d.districtId, summary: d.summary || '', rawEstimate: d.rawEstimate, estimate: d.estimate, approved: d.approved, reason: d.reason || '', notes: d.notes || '', reference: d.reference > 0 ? +d.reference : null, form: d.form || null, first: d.first || null, objection: d.objection || null, user: !!d.user };
+    const dec = { id: /^D\d+$/.test(d.id || '') && !decOf(d.id) ? d.id : nextId('D', state.decisions), at: d.at || new Date().toISOString(), by: d.by || 'مقيّم', recordedBy: d.recordedBy || null, type: d.type, districtId: d.districtId, summary: d.summary || '', rawEstimate: d.rawEstimate, estimate: d.estimate, approved: d.approved, reason: d.reason || '', notes: d.notes || '', reference: d.reference > 0 ? +d.reference : null, form: d.form || null, first: d.first || null, objection: d.objection || null, user: !!d.user };
     state.decisions.unshift(dec);
     const diff = (dec.approved / dec.estimate - 1) * 100;
     log(Math.abs(diff) < .5 ? 'اعتماد التقدير دون تعديل' : 'اعتماد قيمة معدّلة', `${TYPES[dec.type].ar} — ${D[dec.districtId].ar}: ${Math.round(dec.approved).toLocaleString('en-US')} جنيه (${diff >= 0 ? '+' : ''}${diff.toFixed(1)}% عن التقدير). السبب: ${dec.reason}`, dec.by, dec.at);
@@ -589,7 +608,7 @@ function createEngine(opts) {
     const by = person(o.by); if (by.length < 2) return no('اكتب اسم الموظف الذي سجّل الاعتراض.', 'by');
     const last = plusDays(o.notifiedAt, OBJ_DAYS.file);
     d.objection = { status: 'open', reason: o.reason, reasonAr: OBJ_REASONS[o.reason], details, docs: String(o.docs || '').trim().slice(0, 200), claimed, notifiedAt: o.notifiedAt, receivedAt: rec, lastDay: last, late: rec > last, due: plusDays(rec, OBJ_DAYS.decide), by, at: new Date().toISOString(), re: null, result: null };
-    log('تسجيل اعتراض', `القرار ${id}: ${OBJ_REASONS[o.reason]}`, by);
+    log('تسجيل اعتراض', `${reqName(id)}: ${OBJ_REASONS[o.reason]}`, by);
     return { ok: true, decision: d };
   }
   function resolveObjection(id, r) {
@@ -602,11 +621,11 @@ function createEngine(opts) {
     const reason = String(r.reason || '').trim().slice(0, 600); if (reason.length < 5) return no('اكتب سبب القرار.', 'why');
     const by = person(r.by); if (by.length < 2) return no('اكتب اسم رئيس لجنة المراجعة.', 'judge');
     if (sameName(by, o.by)) return no('من يقرر في الاعتراض غير من سجّله.', 'judge');
-    if (sameName(by, d.by)) return no('من يقرر في الاعتراض غير من سجّل القيمة الأولى.', 'judge');
+    if (sameName(by, d.by)) return no('من يقرر في الاعتراض غير من أخذ القرار الأول.', 'judge');
     const at = new Date().toISOString(), old = d.approved;
     if (r.outcome === 'amended') { d.first = { approved: d.approved, reason: d.reason, notes: d.notes, at: d.at, by: d.by }; d.approved = value; }
     o.status = r.outcome; o.result = { value, reason, by, at }; delete o.fresh;
-    log(r.outcome === 'amended' ? 'تعديل قيمة بعد اعتراض' : 'الإبقاء على القيمة بعد اعتراض', `القرار ${id}: ${Math.round(old).toLocaleString('en-US')}${r.outcome === 'amended' ? ' ← ' + Math.round(value).toLocaleString('en-US') : ''} جنيه. السبب: ${reason}`, by);
+    log(r.outcome === 'amended' ? 'تعديل قيمة بعد اعتراض' : 'الإبقاء على القيمة بعد اعتراض', `${reqName(id)}: ${Math.round(old).toLocaleString('en-US')}${r.outcome === 'amended' ? ' ← ' + Math.round(value).toLocaleString('en-US') : ''} جنيه. السبب: ${reason}`, by);
     return { ok: true, decision: d };
   }
   const objectionOut = d => { const o = Object.assign({ decisionId: d.id, property: d.summary, estimate: d.estimate, firstValue: (d.first || d).approved, currentValue: d.approved }, d.objection); delete o.fresh; if (o.re) o.re = { estimate: o.re.estimate, summary: o.re.summary, changes: o.re.changes }; return o; };
@@ -680,7 +699,7 @@ function createEngine(opts) {
   }
   const refRows = withOld => Object.values(REFS).concat(withOld ? Object.values(HIST).sort((a, b) => a.key < b.key ? -1 : 1) : []).map(r => Object.assign({}, r));
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-  // من يُدخل الرقم لا يعتمده: الحفظ دائمًا «يحتاج مراجعة»، والاعتماد خطوة منفصلة باسم آخر. لا يوجد تسجيل دخول بعد، فالفصل بالاسم فقط
+  // من يُدخل الرقم لا يعتمده: الحفظ دائمًا «ينتظر الاعتماد»، والاعتماد خطوة منفصلة باسم آخر. لا يوجد تسجيل دخول بعد، فالفصل بالاسم فقط
   const sameName = (a, b) => { const n = t => String(t).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, '').toLowerCase(); return n(a) === n(b); };
   // ما يكتبه من يعتمد: القيمة كما هي في المصدر، أو طرفا النطاق لو المصدر نشر نطاقًا
   const proofOf = r => r.kind === 'table' ? [] : r.proof || [['القيمة كما هي في المصدر (' + r.unit + ')', r.value]], refProof = key => proofOf(refAt(key)).map(p => p[0]);
@@ -977,21 +996,20 @@ function createEngine(opts) {
         reasons: [`عدد الإعلانات السكنية الفعلية المتاحة في ${city.ar}: ${c.nCity}، والحد الأدنى لإصدار تقدير هو 8.`, 'لا تُستخدم بيانات مدن أخرى بديلًا كاملًا عن بيانات المدينة نفسها، حتى لا يصدر رقم بلا سند محلي.'],
         suggestions: ['إضافة مصدر بيانات مرخّص يغطي هذه المدينة.', 'إحالة الحالة إلى لجنة التقييم لتقدير يدوي بمعاينة ميدانية.']
       };
-      const cal = o.noCalib ? { factor: 1, n: 0 } : calib('residential', city.id);
       const methods = [
         { key: 'hedonic', ar: MODEL_AR, ppu: c.hed, weight: .5, note: `تعلّم من ${m.rows.length.toLocaleString('en-US')} إعلان`, trained: m.rows.length },
         { key: 'comps', ar: 'وسيط العقارات المشابهة', ppu: c.comp, weight: .5, note: `${c.comps.length} إعلانات فعلية بعد تعديل الفروق` }
       ];
       methods.forEach(x => { x.value = x.ppu * units; });
       const ck = o.noCheck ? null : checkPoint(city.id, z && z.ar, clsOfUnit(f), { own: !!(z && z.compound), skip: o.skipSrc });
-      const rawPpu = c.ppu, ppu = rawPpu * cal.factor, disagree = Math.abs(Math.log(c.hed / c.comp)) / 2, half = Math.max(m.q80[c.tier], disagree);
+      const ppu = c.ppu, disagree = Math.abs(Math.log(c.hed / c.comp)) / 2, half = Math.max(m.q80[c.tier], disagree);
       // رقمنا أكثر من مرة ونصف أعلى حد معتاد منشور، والعقار خارج كمبوند: إعلاناتنا هنا من سوق آخر (أبراج جديدة)، فلا نُصدر رقمًا
       if (ck && !f.comp && ppu > ck.top * CHECK_FAR) { const zr = m.rows.filter(r => z && r.pocketId === z.id && clsOfUnit(r.f) === clsOfUnit(f)), inst = zr.filter(r => r.pay).length; return {
         ok: false, code: 'insufficient', type: 'residential', typeAr: T.ar, district: z ? `${city.ar}، ${z.ar}` : city.ar, units, check: ck,
         reasons: [`إعلاناتنا في ${z ? z.ar : city.ar} لا تمثل عقارك${inst * 2 >= zr.length && zr.length ? `: ${inst} من ${zr.length} في أبراج جديدة بالتقسيط` : ''}. سعر المتر منها ${Math.round(ppu / 100) * 100 >= 1000 ? (Math.round(ppu / 100) * 100).toLocaleString('en-US') : ppu} جنيه، وأعلى سعر معتاد منشور للمكان ${ck.top.toLocaleString('en-US')}.`],
         suggestions: ['لو العقار داخل كمبوند أو برج جديد، حدّد ذلك في «مواصفات إضافية» ثم أعد الحساب.', 'غير ذلك، أحِل العقار إلى اللجنة لتقدير يدوي بمعاينة ميدانية.']
       }; }
-      const market = { disc: T.disc, value: ppu * units, low: ppu * units * Math.exp(-half), high: ppu * units * Math.exp(half), ppu, rawValue: rawPpu * units, spread: half / 1.28, methods, calibration: cal };
+      const market = { disc: T.disc, value: ppu * units, low: ppu * units * Math.exp(-half), high: ppu * units * Math.exp(half), ppu, spread: half / 1.28, methods };
       const rc = rentFrom(city.id, s.pocketId, f), rent = rc ? { ok: true, contracts: rc.n, n: rc.n, monthly: rc.med * units, annual: rc.med * units * 12, low: rc.p25 * units * 12, high: rc.p75 * units * 12, ppuMonthly: rc.med, sources: [], method: `وسيط إيجار المتر في ${rc.n} عقد إيجار مسجّل لنفس النوع في ${rc.place}: ${Math.round(rc.med).toLocaleString('en-US')} جنيه × ${units.toLocaleString('en-US')} م².` } : rentPublished(city.id, s.pocketId, f, units, input.rent);
 
       // الموثوقية: تبدأ من 80 لأن المصدر أسعار عرض لا صفقات منفذة
@@ -1070,12 +1088,16 @@ function createEngine(opts) {
     return { stats: st, rows, cities, zones, fit, core, get model() { return model; }, setRate, valuate, priceMap, evaluate, holdoutSample, snapshot, inputOf, groups: GROUPS };
   })();
   stats.byType.residential = { sale: RL.stats.clean, rent: 0, districts: RL.stats.cities };
+  /* --- الأراضي: أسعار رسمية منشورة --- */
+  const LD = createLand(LAND, { median, quantile, solve, clamp, letterOf, GRADE, MODEL_AR });
+  LD.cities.forEach(c => { if (!D[c.id]) D[c.id] = { id: c.id, ar: c.ar, gov: c.gov, lat: c.lat, lng: c.lng, landOnly: true, pockets: [], zones: [] }; });
+  stats.byType.land = { sale: LD.plots.length + Object.keys(LD.IND).length, rent: Object.keys(LD.IND).length, districts: LD.cities.length };
 
   /* ---------- التقييم ---------- */
   function normalize(inp) {
     const errors = []; inp = inp || {};
     const type = inp.type; if (!TYPES[type]) return { errors: ['نوع العقار غير معروف. القيم المقبولة: ' + Object.keys(TYPES).join('، ')] };
-    const d = D[inp.districtId]; if (!d || d.real) return { errors: ['المنطقة غير معروفة لهذا النوع. اختر منطقة من القائمة (راجع GET /api/v1/meta).'] };
+    const d = D[inp.districtId]; if (!d || d.real || d.landOnly) return { errors: ['المنطقة غير معروفة لهذا النوع. اختر منطقة من القائمة (راجع GET /api/v1/meta).'] };
     const f = Object.assign({}, inp.f || {}); const num = (v, def) => (v === '' || v == null || isNaN(+v)) ? def : +v;
     f.usage = clamp(Math.round(num(f.usage, 0)), 0, USAGE[type].length - 1);
     let units = num(inp.units, NaN);
@@ -1117,6 +1139,7 @@ function createEngine(opts) {
   const compOut = (c, disc) => { const r = c.r; return { id: r.id, source: SRC[r.source].ar, district: D[r.districtId].ar, sector: P[r.pocketId].ar, units: r.units, desc: describe(r), date: r.date, km: +Math.hypot(c.km || 0, 0).toFixed(1), ask: r.ask, pay: r.pay || null, ppu: Math.round(r.ppu), adjPpu: Math.round(Math.exp(c.adjLog) * (1 - disc)), sim: Math.round(c.sim) }; };
 
   function valuate(input, o) {
+    if (input && input.type === 'land') return LD.valuate(input, o);
     if (input && TYPES[input.type] && TYPES[input.type].real) return RL.valuate(input, o);
     o = o || {}; const nz = normalize(input);
     if (nz.errors) return { ok: false, code: 'invalid', errors: nz.errors };
@@ -1128,7 +1151,6 @@ function createEngine(opts) {
       suggestions: ['إضافة مصادر بيانات تغطي هذا النوع في المنطقة.', 'إحالة الحالة إلى لجنة التقييم لتقدير يدوي بمعاينة ميدانية.']
     };
     for (const c of sale.comps) c.km = Math.hypot(c.r.X - s.X, c.r.Y - s.Y);
-    const cal = o.noCalib ? { factor: 1, n: 0 } : calib(type, d.id);
     const methods = [
       { key: 'comps', ar: 'مقارنة العقارات المشابهة', ppu: sale.comp * (1 - T.disc), w: 1, note: `${sale.comps.length} حالات بعد تسوية الفروق` },
       { key: 'hedonic', ar: MODEL_AR, ppu: sale.hed * (1 - T.disc), w: 1, note: `مدرَّب على ${sale.m.rows.length.toLocaleString('en-US')} سجل` }
@@ -1151,7 +1173,7 @@ function createEngine(opts) {
     } else if (type === 'industrial') {
       const lm = models['land:sale'], fe = lm && lm.fe(d.id);
       if (fe != null) {
-        const landPpu = Math.exp(lm.b0 + dot(lm.bf, FEATS.land.x({ units: s.units, f: { usage: 2, corner: 0, street: 0, util: 1 } })) + fe + lm.spatial(s.X, s.Y)) * (1 - TYPES.land.disc);
+        const landPpu = Math.exp(lm.b0 + dot(lm.bf, FEATS.land.x({ units: s.units, f: { usage: 2, corner: 0, street: 0, util: 1 } })) + fe + lm.spatial(s.X, s.Y)) * (1 - LAND_SIM_DISC);
         const dep = Math.min(.025 * s.f.age, .6), bld = (s.f.built / s.units) * BUILD_COST[s.f.usage] * (1 - dep);
         methods.forEach(m => m.w = .5);
         methods.push({ key: 'cost', ar: 'التكلفة (أرض + مبانٍ بعد الإهلاك)', ppu: landPpu + bld, w: 1, note: `أرض ${Math.round(landPpu).toLocaleString('en-US')} جنيه/م² + مبانٍ بإهلاك ${Math.round(dep * 100)}%` });
@@ -1159,11 +1181,11 @@ function createEngine(opts) {
       }
     }
     let sw = 0, sv = 0; for (const m of methods) { sw += m.w; sv += m.w * m.ppu; }
-    const rawPpu = sv / sw, ppu = rawPpu * cal.factor;
+    const ppu = sv / sw;
     methods.forEach(m => { m.weight = m.w / sw; m.value = m.ppu * s.units; delete m.w; });
-    const disagree = Math.max.apply(null, methods.map(m => Math.abs(Math.log(m.ppu / rawPpu))));
+    const disagree = Math.max.apply(null, methods.map(m => Math.abs(Math.log(m.ppu / ppu))));
     const sig = Math.max(clamp(.5 * sale.m.sigma + .5 * sale.sigmaC, .04, .35), disagree / 2) * (sale.widened ? 1.3 : 1);
-    const market = { value: ppu * s.units, low: ppu * s.units * Math.exp(-1.28 * sig), high: ppu * s.units * Math.exp(1.28 * sig), ppu, rawValue: rawPpu * s.units, spread: sig, methods, calibration: cal };
+    const market = { value: ppu * s.units, low: ppu * s.units * Math.exp(-1.28 * sig), high: ppu * s.units * Math.exp(1.28 * sig), ppu, spread: sig, methods };
 
     let rent;
     if (type === 'hotel') {
@@ -1172,7 +1194,7 @@ function createEngine(opts) {
       assumptions.push({ label: 'نسبة الإيجار من إيرادات الغرف', value: '30%' });
     } else if (rentPpu) {
       const sr = clamp(.5 * rs.m.sigma + .5 * rs.sigmaC, .04, .35) * (rs.widened ? 1.3 : 1), monthly = rentPpu * s.units;
-      rent = { ok: true, monthly, annual: monthly * 12, low: monthly * 12 * Math.exp(-1.28 * sr), high: monthly * 12 * Math.exp(1.28 * sr), ppuMonthly: rentPpu, method: `عقارات مشابهة إيجارية (${rs.comps.length}) + نموذج إحصائي للإيجارات`, widened: rs.widened };
+      rent = { ok: true, monthly, annual: monthly * 12, low: monthly * 12 * Math.exp(-1.28 * sr), high: monthly * 12 * Math.exp(1.28 * sr), ppuMonthly: rentPpu, method: `متوسط رقمين: إيجار عقارات مشابهة (${rs.comps.length}) وتوقّع النظام من كل الإيجارات المسجّلة`, widened: rs.widened };
       assumptions.push({ label: 'خصم التفاوض على الإيجار المعلن', value: Math.round(T.rentDisc * 100) + '%' });
     } else rent = { ok: false, reason: `لا تتوافر إعلانات إيجار كافية لنوع «${T.ar}» في ${d.ar} أو المناطق المجاورة، لذلك لا يُصدر تقدير إيجاري.` };
 
@@ -1213,8 +1235,9 @@ function createEngine(opts) {
   /* ---------- الخريطة السعرية والمناطق المتجانسة ---------- */
   const mapCache = {};
   function priceMap(type, kind, cls) {
-    if (TYPES[type].real) return RL.priceMap(kind, cls);
-    const key = type + ':' + kind; if (mapCache[key]) return mapCache[key];
+    if (type !== 'land' && TYPES[type].real) return RL.priceMap(kind, cls);
+    const use = type === 'land' ? (LD.USES[+cls] && cls !== '' ? +cls : 1) : '', key = type + ':' + kind + use; if (mapCache[key]) return mapCache[key];
+    if (type === 'land') return (mapCache[key] = buildMap({ type, kind, real: false, official: true, cls: String(use), clsAr: kind === 'rent' ? LD.USES[2] : LD.USES[use], unit: 'م²', min: { place: 1, city: 1 }, placeName: () => '' }, LD.mapRows(kind, use), id => LD.CITY[id], null));
     const m = models[key];
     return (mapCache[key] = buildMap({ type, kind, real: false, unit: TYPES[type].unit, placeName: id => P[id].ar }, m ? m.rows : [], id => D[id], pid => toLatLng(P[pid].X, P[pid].Y)));
   }
@@ -1225,7 +1248,7 @@ function createEngine(opts) {
     if (evalCache) return evalCache;
     const acc = {}; for (const t of Object.keys(TYPES)) acc[t] = { sale: [], rent: [], refused: 0 };
     for (const r of rows) {
-      if (!r.test) continue; const v = valuate(inputOf(r), { noCalib: true });
+      if (!r.test || TYPES[r.type].real) continue; const v = valuate(inputOf(r));
       if (!v.ok) { acc[r.type].refused++; continue; }
       if (r.kind === 'sale') acc[r.type].sale.push(Math.abs(v.market.ppu / r.true - 1)); else if (v.rent.ok) acc[r.type].rent.push(Math.abs(v.rent.ppuMonthly / r.true - 1));
     }
@@ -1233,6 +1256,7 @@ function createEngine(opts) {
     const out = { byType: {}, all: sm([].concat.apply([], Object.values(acc).map(a => a.sale))) };
     for (const t in acc) out.byType[t] = { sale: sm(acc[t].sale), rent: sm(acc[t].rent), refused: acc[t].refused };
     out.real = RL.evaluate(); out.byType.residential = { sale: out.real, rent: null, refused: out.real.refused };
+    out.land = LD.evaluate(); out.byType.land = { sale: out.land, rent: null, refused: out.land.refused };
     return (evalCache = out);
   }
 
@@ -1240,14 +1264,14 @@ function createEngine(opts) {
     const rs = RL.stats;
     log('تحديث بيانات السوق الفعلية (سكني)', `${rs.raw.toLocaleString('en-US')} إعلان من المصدر المرخّص: ${rs.clean} إعلان صالح للحساب (${rs.cash} كاش و${rs.installments} تقسيط حُوِّل إلى كاش).`, 'محرك البيانات', SNAPSHOT + 'T03:00:00.000Z');
     log('تحديث السجلات التجريبية', `تنقية ${stats.raw.toLocaleString('en-US')} سجل تجريبي: حذف ${stats.duplicates} تكرار و${stats.outliers} قيمة شاذة.`, 'محرك البيانات', SNAPSHOT + 'T03:05:00.000Z');
-    log('إعادة تدريب النماذج', `نموذج السكني على ${rs.clean} إعلان فعلي، و${Object.keys(models).length} نماذج تجريبية على ${stats.train.toLocaleString('en-US')} سجل.`, 'محرك التقييم', SNAPSHOT + 'T03:20:00.000Z');
+    log('إعادة تدريب النماذج', `نموذج السكني على ${rs.clean} إعلان فعلي، ونموذج الأراضي على ${LD.rows.length} قطعة من طروحات رسمية، و${Object.keys(models).length - 1} نماذج تجريبية على ${stats.train.toLocaleString('en-US')} سجل.`, 'محرك التقييم', SNAPSHOT + 'T03:20:00.000Z');
   })();
 
   /* ---------- اختبار الدقة على عقارات معلومة القيمة ----------
      المدخل جدول منسوخ من Excel أو CSV. القيمة إجمالي العقار، وأساسها: صفقة/مزاد/تقييم معتمد، أو سعر عرض، أو إيجار شهري. */
   const KNOWN_COLS = [['kind', /نوع|^type|unit type/i], ['usage', /استخدام|usage/i], ['zone', /كمبوند|مجم[ّ]?ع|حي|compound|zone/i], ['city', /مدينة|منطقة|city/i], ['units', /مساحة|area/i], ['bath', /حم[ّ]?ام|bath/i], ['bed', /غرف|bed/i], ['finish', /تشطيب|finish/i], ['basis', /أساس|اساس|basis/i], ['value', /قيمة|سعر|value|price/i], ['source', /مصدر|source/i]];
   const KNOWN_ORDER = ['kind', 'city', 'zone', 'units', 'bed', 'bath', 'finish', 'value', 'basis', 'source'];
-  const KNOWN_KINDS = [[/^(قطعة )?(أرض|ارض|أراض|اراض|land)/i, 'land', t => /تجار|إدار|ادار/.test(t) ? 1 : /صناع/.test(t) ? 2 : 0], [/فندق|hotel/i, 'hotel', t => /5|خمس/.test(t) ? 2 : /3|ثلاث/.test(t) ? 0 : 1], [/مصنع|صناع|factory/i, 'industrial', () => 0], [/مخزن|warehouse/i, 'industrial', () => 1], [/محل|صيدلية|shop|retail/i, 'commercial', () => 0], [/مقر|مبنى إدار|headquarter/i, 'commercial', () => 2], [/مكتب|إدار|ادار|عيادة|office/i, 'commercial', () => 1], [/تاون|توين|town|twin/i, 'residential', () => 2], [/دوبلكس|بنتهاوس|duplex|penthouse/i, 'residential', () => 1], [/فيلا|villa/i, 'residential', () => 3], [/شاليه|chalet/i, 'residential', () => 4], [/شقة|شقه|استوديو|سكن|apartment|studio|flat/i, 'residential', () => 0]];
+  const KNOWN_KINDS = [[/^(قطعة )?(أرض|ارض|أراض|اراض|land)/i, 'land', t => /مخازن|مخزن|لوجست/.test(t) ? 3 : /تجار|إدار|ادار/.test(t) ? 1 : /صناع/.test(t) ? 2 : /مدرس|حضان|طبي|ناد|خدم/.test(t) ? 4 : /عمراني/.test(t) ? 5 : /بلوك/.test(t) ? 6 : 0], [/فندق|hotel/i, 'hotel', t => /5|خمس/.test(t) ? 2 : /3|ثلاث/.test(t) ? 0 : 1], [/مصنع|صناع|factory/i, 'industrial', () => 0], [/مخزن|warehouse/i, 'industrial', () => 1], [/محل|صيدلية|shop|retail/i, 'commercial', () => 0], [/مقر|مبنى إدار|headquarter/i, 'commercial', () => 2], [/مكتب|إدار|ادار|عيادة|office/i, 'commercial', () => 1], [/تاون|توين|town|twin/i, 'residential', () => 2], [/دوبلكس|بنتهاوس|duplex|penthouse/i, 'residential', () => 1], [/فيلا|villa/i, 'residential', () => 3], [/شاليه|chalet/i, 'residential', () => 4], [/شقة|شقه|استوديو|سكن|apartment|studio|flat/i, 'residential', () => 0]];
   const kNorm = s => String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ً-ْ]/g, '').replace(/[^a-z0-9ء-ي]/g, '');
   const kNum = s => { const t = String(s || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[,٬\s]/g, '').replace(/٫/g, '.'), m = t.match(/-?\d+(\.\d+)?/); return m ? +m[0] * (/مليون|million/i.test(t) ? 1e6 : /ألف|الف/.test(t) ? 1e3 : 1) : null; };
   function splitRow(line, sep) { const out = []; let f = '', q = false; for (let i = 0; i < line.length; i++) { const c = line[i]; if (q) { if (c === '"') { if (line[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; } else if (c === '"') q = true; else if (c === sep) { out.push(f); f = ''; } else f += c; } out.push(f); return out.map(x => x.trim()); }
@@ -1263,22 +1287,22 @@ function createEngine(opts) {
       if (!kd) return fail(`نوع العقار غير مفهوم: «${kt || 'فارغ'}»`);
       const type = kd[1], real = !!TYPES[type].real, cn = kNorm(cell.city), value = kNum(cell.value), units = kNum(cell.units);
       if (!cn) return fail('المدينة أو المنطقة ناقصة');
-      const pool = real ? RL.cities.map(c => ({ c, n: [c.ar, c.key].concat(c.aliases) })) : districts.map(c => ({ c, n: [c.ar].concat(ALIASES[c.id] || []) }));
+      const pool = type === 'land' ? LD.cities.map(c => ({ c, n: [c.ar].concat(c.alt || [], (RL.cities.find(x => x.id === c.id) || {}).aliases || []) })) : real ? RL.cities.map(c => ({ c, n: [c.ar, c.key].concat(c.aliases) })) : districts.map(c => ({ c, n: [c.ar].concat(ALIASES[c.id] || []) }));
       let best = null; for (const p of pool) for (const n of p.n) { const k = kNorm(n); if ((cn === k || cn.includes(k) || (cn.length >= 4 && k.includes(cn))) && (!best || (cn === k) > best.x || ((cn === k) === best.x && k.length > best.l))) best = { c: p.c, x: cn === k, l: k.length }; }
       if (!best) return fail(`«${cell.city}» خارج نطاق ${real ? 'المدن السكنية المتاحة' : 'مناطق المحاكاة'}`);
       if (!(units > 0)) return fail('المساحة ناقصة أو غير رقمية');
       if (!(value > 0)) return fail('القيمة ناقصة أو غير رقمية');
-      const zn = kNorm(cell.zone), zone = real && zn ? best.c.zones.find(z => [z.ar, z.name].some(n => kNorm(n) === zn)) || best.c.zones.find(z => [z.ar, z.name].some(n => kNorm(n).length >= 4 && (zn.includes(kNorm(n)) || (zn.length >= 4 && kNorm(n).includes(zn))))) : null;
+      const zn = kNorm(cell.zone), zone = real && type !== 'land' && zn ? best.c.zones.find(z => [z.ar, z.name].some(n => kNorm(n) === zn)) || best.c.zones.find(z => [z.ar, z.name].some(n => kNorm(n).length >= 4 && (zn.includes(kNorm(n)) || (zn.length >= 4 && kNorm(n).includes(zn))))) : null;
       const ft = String(cell.finish || ''), finish = /فاخر|لوكس|lux/i.test(ft) ? 3 : /نصف|نص|semi/i.test(ft) ? 1 : /بدون|محارة|core|unfinish/i.test(ft) ? 0 : /كامل|متشطب|full/i.test(ft) ? 2 : -1;
       const basis = /[إا]يجار|rent/i.test(cell.basis || '') ? 'rent' : /عرض|معلن|ask|list/i.test(cell.basis || '') ? 'ask' : 'deal';
-      const f = real ? { usage: kd[2](kt), bed: kNum(cell.bed), bath: kNum(cell.bath), finish, completion: 0, comp: zone && zone.compound ? 1 : 0 } : Object.assign({}, REF[type].f, { usage: kd[2](kt) }, finish >= 0 && type === 'commercial' ? { finish: Math.min(finish, 2) } : {});
+      const f = type === 'land' ? { usage: kd[2](kt) } : real ? { usage: kd[2](kt), bed: kNum(cell.bed), bath: kNum(cell.bath), finish, completion: 0, comp: zone && zone.compound ? 1 : 0 } : Object.assign({}, REF[type].f, { usage: kd[2](kt) }, finish >= 0 && type === 'commercial' ? { finish: Math.min(finish, 2) } : {});
       rows.push({ line, input: { type, districtId: best.c.id, pocketId: zone ? zone.id : null, units, f }, value, basis, source: cell.source || '', zoneMissed: !!(real && zn && !zone) });
     });
     return { rows, errors };
   }
   function scoreKnown(rows) {
     const items = rows.map(r => {
-      const v = valuate(r.input, { noCalib: true, model: r.model, noCheck: r.noCheck, skipSrc: r.skipSrc, anyPlace: r.anyPlace }), T = TYPES[r.input.type], base = { line: r.line, value: r.value, basis: r.basis, source: r.source, zoneMissed: r.zoneMissed, input: r.input, evidence: T.real ? 'real' : 'sim' };
+      const v = valuate(r.input, { model: r.model, noCheck: r.noCheck, skipSrc: r.skipSrc, anyPlace: r.anyPlace }), T = TYPES[r.input.type], base = { line: r.line, value: r.value, basis: r.basis, source: r.source, zoneMissed: r.zoneMissed, input: r.input, evidence: T.real ? 'real' : 'sim' };
       if (!v.ok) return Object.assign(base, { ok: false, why: v.code === 'insufficient' ? 'بيانات غير كافية لإصدار تقدير' : v.errors[0] });
       if (r.basis === 'rent' && (!v.rent.ok || v.rent.low == null)) return Object.assign(base, { ok: false, summary: v.summary, why: 'لا يتوافر تقدير إيجاري' });
       const k = r.basis === 'ask' ? 1 / (1 - T.disc) : 1, g = r.basis === 'rent' ? [v.rent.monthly, v.rent.low / 12, v.rent.high / 12] : [v.market.value * k, v.market.low * k, v.market.high * k];
@@ -1290,14 +1314,14 @@ function createEngine(opts) {
   }
 
   /* ---------- موجّه واجهات التكامل: يستخدمه خادم Node وتجربة «جرّب» في المتصفح ---------- */
-  const meta = () => ({ snapshot: SNAPSHOT, dataset: DATA.meta, types: Object.keys(TYPES).map(k => ({ id: k, ar: TYPES[k].ar, unit: TYPES[k].unit, usages: USAGE[k], evidence: TYPES[k].real ? 'real' : 'simulated' })), finish: FINISH, completion: COMPLETION, view: VIEW,
+  const meta = () => ({ snapshot: SNAPSHOT, dataset: DATA.meta, types: Object.keys(TYPES).map(k => ({ id: k, ar: TYPES[k].ar, unit: TYPES[k].unit, usages: USAGE[k], evidence: TYPES[k].official ? 'official' : TYPES[k].real ? 'real' : 'simulated' })), landCities: LD.cities.map(c => ({ id: c.id, ar: c.ar, governorate: c.gov, prices: c.n })), finish: FINISH, completion: COMPLETION, view: VIEW,
     cities: RL.cities.map(c => ({ id: c.id, ar: c.ar, governorate: c.gov, listings: c.n, zones: c.zones.map(z => ({ id: z.id, name: z.ar, listings: z.byCity[c.id] })) })), districts: districts.map(d => { const [lat, lng] = [d.lat, d.lng]; return { id: d.id, ar: d.ar, governorate: d.gov, lat, lng, sectors: d.pockets.map(p => { const ll = toLatLng(p.X, p.Y); return { id: p.id, ar: p.ar, lat: +ll[0].toFixed(4), lng: +ll[1].toFixed(4) }; }) }; }) });
   function publicValuation(v) { if (!v.ok) return v; const c = Object.assign({}, v); delete c.subject; return c; }
   const publicReference = r => ({ available: r.ok, value: r.ok ? Math.round(r.value) : null, perUnit: r.ok ? Math.round(r.ppu) : null, status: r.ok ? r.status : null, differenceFromMarket: r.ok ? +r.gap.toFixed(4) : null, depreciation: r.dep ? +r.dep.pct.toFixed(4) : null, missingReferences: r.need.map(x => x.need), missingInputs: r.ask.map(x => x.text), sources: r.used.map(x => ({ item: x.ar, value: x.value, unit: x.unit, source: x.source, url: x.url, date: x.date, status: x.status })) });
   function handle(method, path, query, body) {
     query = query || {}; const p = path.replace(/\/+$/, ''); const bad = (status, error) => ({ status, json: { error } });
     const type = query.type || 'residential', kind = query.kind === 'rent' ? 'rent' : 'sale';
-    if (method === 'GET' && p === '/api/v1/health') return { status: 200, json: { status: 'ok', snapshot: SNAPSHOT, records: { real: RL.stats.clean, simulated: stats.clean }, models: Object.keys(models).length + 1, evidence: { residential: 'real', others: 'simulated' } } };
+    if (method === 'GET' && p === '/api/v1/health') return { status: 200, json: { status: 'ok', snapshot: SNAPSHOT, records: { real: RL.stats.clean, land: stats.byType.land.sale, simulated: stats.clean }, models: Object.keys(models).filter(k => k !== 'land:sale').length + 2, evidence: { residential: 'real', land: 'official', others: 'simulated' } } };
     if (method === 'GET' && p === '/api/v1/meta') return { status: 200, json: meta() };
     if (method === 'POST' && p === '/api/v1/valuations') { const v = valuate(body); if (v.ok) log('طلب تقييم عبر واجهة التكامل', v.summary, 'نظام خارجي'); const o = publicValuation(v), b = (body && body.building) || {}; if (v.ok && v.type === 'residential') { o.reference = publicReference(reference(v, { year: b.yearBuilt, cond: b.condition, view: b.view })); o.olderPrices = oldMarket(v).map(x => ({ month: x.month, medianPerUnit: x.med, value: Math.round(x.value), records: x.n, source: x.src })); } return { status: v.ok ? 200 : v.code === 'invalid' ? 400 : 422, json: o }; }
     if (method === 'GET' && p === '/api/v1/reference-tables') return { status: 200, json: { rule: 'لا يدخل الحساب رقم بلا مصدر وتاريخ. النظام لا يقترح هذه الأرقام: مصدرها جهة خارجية، وتعتمدها اللجنة.', groups: REF_GROUPS.map(g => ({ id: g.id, ar: g.ar, rows: refRows().filter(r => r.group === g.id).map(r => ({ key: r.key, ar: r.ar, cityId: r.cityId || undefined, place: r.place || undefined, basis: r.basis || undefined, value: r.value, unit: r.unit, status: r.status, source: r.source || null, url: r.url || null, date: r.date || null, dateType: r.date ? (r.seen ? 'accessed' : 'published') : null, enteredBy: r.enteredBy || null, approvedBy: r.by || null, approvedAt: r.approvedAt || null, note: r.hint || null })) })) } };
@@ -1309,10 +1333,10 @@ function createEngine(opts) {
     if (method === 'GET' && p === '/api/v1/price-map') {
       if (!TYPES[type]) return bad(400, 'نوع العقار غير معروف.');
       if (query.unitType && (type !== 'residential' || !UNIT_CLS[query.unitType])) return bad(400, 'نوع الوحدة غير معروف. المتاح للسكني فقط: ' + Object.keys(UNIT_CLS).join('، '));
-      const m = priceMap(type, kind, query.unitType), st = x => ({ medianPerUnit: x.ok === false ? null : Math.round(x.med), p25: x.ok === false ? null : Math.round(x.p25), p75: x.ok === false ? null : Math.round(x.p75), records: x.n }), nm = id => m.places.find(x => x.id === id).ar;
+      const m = priceMap(type, kind, type === 'land' ? query.usage || '' : query.unitType), st = x => ({ medianPerUnit: x.ok === false ? null : Math.round(x.med), p25: x.ok === false ? null : Math.round(x.p25), p75: x.ok === false ? null : Math.round(x.p75), records: x.n }), nm = id => m.places.find(x => x.id === id).ar;
       if (query.gov && !m.govs.some(g => g.id === query.gov)) return bad(404, 'لا توجد بيانات لهذه المحافظة.');
       const inG = c => !query.gov || c.gov === query.gov, cs = m.cities.filter(inG), ids = new Set(cs.map(c => c.id));
-      return { status: 200, json: { type, kind, unitType: query.unitType || 'all', unit: m.unit, basis: 'median', asOf: SNAPSHOT, evidence: m.real ? 'real' : 'simulated', derivedFrom: m.derived || undefined, minRecords: m.min,
+      return { status: 200, json: { type, kind, unitType: query.unitType || 'all', unit: m.unit, basis: 'median', asOf: SNAPSHOT, usage: m.official ? m.clsAr : undefined, evidence: m.official ? 'official' : m.real ? 'real' : 'simulated', derivedFrom: m.derived || undefined, minRecords: m.min,
         governorates: m.govs.filter(g => !query.gov || g.id === query.gov).map(g => Object.assign({ name: g.ar }, st(g))), cities: cs.map(c => Object.assign({ id: c.id, name: c.ar, governorate: c.gov }, st(c))),
         places: m.places.filter(x => ids.has(x.cityId)).map(x => Object.assign({ id: x.id, name: x.ar, cityId: x.cityId, zoneId: x.zone, lat: x.lat, lng: x.lng }, st(x))), zones: m.zones.filter(z => ids.has(z.cityId)).map(z => Object.assign({ id: z.id, name: z.name, priceBand: m.breaks.length ? (b => ({ level: b.no + 1, from: b.from, to: b.to }))(m.bandOf(z.med)) : null, cityId: z.cityId, members: z.places.map(nm) }, st(z))) } };
     }
@@ -1328,7 +1352,8 @@ function createEngine(opts) {
     if (method === 'POST' && p === '/api/v1/decisions') {
       const v = valuate(body && body.property); if (!v.ok) return { status: 422, json: v };
       const approved = +(body.approved); if (!(approved > 0)) return bad(400, 'أرسل القيمة المعتمدة في الحقل approved كرقم أكبر من صفر.');
-      return { status: 201, json: addDecision({ by: body.by, type: v.type, districtId: v.district.id, summary: v.summary, rawEstimate: v.market.rawValue, estimate: v.market.value, approved, reason: body.reason || 'عبر واجهة التكامل', notes: body.notes, user: true }) };
+      if (person(body.by).length < 2) return bad(400, 'أرسل اسم عضو اللجنة الذي أخذ القرار في الحقل by.');
+      return { status: 201, json: addDecision({ by: person(body.by), type: v.type, districtId: v.district.id, summary: v.summary, estimate: v.market.value, approved, reason: body.reason || 'عبر واجهة التكامل', notes: body.notes, user: true }) };
     }
     if (method === 'GET' && p === '/api/v1/objections') return { status: 200, json: { rule: { daysToObject: OBJ_DAYS.file, daysToDecide: OBJ_DAYS.decide, reasons: OBJ_REASONS }, objections: state.decisions.filter(d => d.objection).map(objectionOut) } };
     if (method === 'POST' && (p === '/api/v1/objections' || p === '/api/v1/objections/resolve')) {
@@ -1336,7 +1361,7 @@ function createEngine(opts) {
       return r.ok ? { status: p === '/api/v1/objections' ? 201 : 200, json: objectionOut(r.decision) } : bad(decOf(body && body.decisionId) ? 400 : 404, r.error);
     }
     if (method === 'GET' && p === '/api/v1/audit-log') return { status: 200, json: state.audit };
-    if (method === 'POST' && p === '/api/v1/listings/parse') return { status: 200, json: parseListing(body && body.text, districts, RL.cities, rateNow()) };
+    if (method === 'POST' && p === '/api/v1/listings/parse') return { status: 200, json: parseListing(body && body.text, districts, RL.cities, rateNow(), LD.cities) };
     if (method === 'POST' && p === '/api/v1/accuracy-tests') {
       const t = parseKnown(body && body.table); if (!t.rows.length) return { status: 400, json: { error: 'لم يُقرأ أي صف صالح. أرسل الجدول نصًا في الحقل table، وصفه الأول عناوين الأعمدة.', errors: t.errors } };
       const s = scoreKnown(t.rows); return { status: 200, json: { real: s.real, simulated: s.sim, refused: s.refused, errors: t.errors, items: s.items.map(x => { const c = Object.assign({}, x); delete c.input; return c; }) } };
@@ -1345,10 +1370,10 @@ function createEngine(opts) {
   }
 
   return {
-    SNAPSHOT, TYPES, USAGE, FINISH, COMPLETION, VIEW, SOURCES, RATE, DATA, real: RL, cities: RL.cities,
+    SNAPSHOT, TYPES, USAGE, FINISH, COMPLETION, VIEW, SOURCES, RATE, DATA, real: RL, cities: RL.cities, land: LD, landCities: LD.cities,
     districts, D, P, stats, models, state, toXY,
-    valuate, priceMap, evaluate, points, checkPoint, extraPlaces, priceSeries, addMonthly, addContracts, contractStat, rentList, rentAvg, avgRentOf, rentPlaces, rentCities, rentFactors, rentEstimate, RENTM, MATS, matMonths, readBulletin, addMaterials, buildProposal, sendProposal, updates, oldMarket, priceMonths, priceAt, ymAr, qualityOf, qualityAsk, qualityDeals, saveRequest, linkDecision, workList, REQ_ST, DOCS, docsFor, INSPECT, IAAO, MAP_MIN, clsOfUnit, addDecision, addObjection, resolveObjection, OBJ_REASONS, calib, log, handle, meta, parseKnown, scoreKnown, REF_GROUPS, COND, refRows, refAt, refKey, refPlaces, refCheck, refProof, addLand, LAND_BASIS, setRef, approveRef, unapproveRef, resetRef, UNIT_CLS, reference, condRatio, badYear,
-    parseListing: t => parseListing(t, districts, RL.cities, rateNow()), cashEq: (price, pay) => cashEq(price, pay, rateNow()), rateNow, describe
+    valuate, priceMap, evaluate, points, checkPoint, extraPlaces, priceSeries, addMonthly, addContracts, contractStat, rentList, rentAvg, avgRentOf, rentPlaces, rentCities, rentFactors, rentEstimate, RENTM, MATS, matMonths, readBulletin, addMaterials, buildProposal, sendProposal, updates, oldMarket, priceMonths, priceAt, ymAr, qualityOf, qualityAsk, qualityDeals, saveRequest, linkDecision, workList, pastDecisions, reqOf, reqName, setDoc, adoptDecisions, removeRequest, agreed, outcomeAr, REQ_ST, DOCS, docsFor, INSPECT, IAAO, MAP_MIN, clsOfUnit, addDecision, addObjection, resolveObjection, OBJ_REASONS, log, handle, meta, parseKnown, scoreKnown, REF_GROUPS, COND, refRows, refAt, refKey, refPlaces, refCheck, refProof, addLand, LAND_BASIS, setRef, approveRef, unapproveRef, resetRef, UNIT_CLS, reference, condRatio, badYear,
+    parseListing: t => parseListing(t, districts, RL.cities, rateNow(), LD.cities), cashEq: (price, pay) => cashEq(price, pay, rateNow()), rateNow, describe
   };
 }
 

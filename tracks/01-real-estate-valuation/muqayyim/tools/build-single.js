@@ -11,7 +11,7 @@ const swap = (needle, value) => {
   html = html.replace(needle, () => value);
 };
 for (const f of ['styles.css', 'page-sources.css', 'page-map.css', 'page-new.css']) swap(`<link rel="stylesheet" href="${f}">`, '<style>\n' + read(f) + '\n</style>');
-for (const f of ['data-real.js', 'external-test.js', 'method-test.js', 'geo.js', 'price-points.js', 'rent-points.js', 'rent-model.js', 'material-points.js', 'ads-import.js', 'engine.js', 'page-sources.js', 'page-rent.js', 'page-map.js', 'page-decisions.js', 'app.js']) swap(`<script src="${f}"></script>`, js(f));
+for (const f of ['data-real.js', 'external-test.js', 'method-test.js', 'geo.js', 'price-points.js', 'rent-points.js', 'rent-model.js', 'material-points.js', 'land-data.js', 'land-model.js', 'ads-import.js', 'engine.js', 'page-sources.js', 'page-rent.js', 'page-map.js', 'page-decisions.js', 'app.js']) swap(`<script src="${f}"></script>`, js(f));
 
 fs.mkdirSync(out, { recursive: true });
 const file = path.join(out, 'muqayyim.html');

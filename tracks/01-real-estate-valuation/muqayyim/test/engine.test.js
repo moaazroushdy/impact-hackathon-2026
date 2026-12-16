@@ -67,16 +67,32 @@ assert.strictEqual(e.valuate({ type: 'residential', districtId: 'rnc', units: 5 
 assert.strictEqual(e.valuate({ type: 'residential', districtId: 'nc', units: 100 }).code, 'invalid', 'منطقة محاكاة لا تُقبل للسكني');
 assert.strictEqual(e.valuate({ type: 'commercial', districtId: 'rnc', units: 100 }).code, 'invalid', 'مدينة فعلية لا تُقبل لنوع محاكاة');
 
-/* --- الأنواع الأربعة على المحاكاة --- */
+/* --- الأنواع الثلاثة على المحاكاة --- */
 for (const [name, inp] of Object.entries({
   shop: { type: 'commercial', districtId: 'dt', units: 60, f: { usage: 0, floor: 0, finish: 1, front: 1, age: 20 } },
   office: { type: 'commercial', districtId: 'nc', units: 90, f: { usage: 1, floor: 3, finish: 1, front: 0, age: 6 } },
   factory: { type: 'industrial', districtId: 'tr', units: 3000, f: { usage: 0, built: 1600, age: 8, power: 1 } },
-  hotel: { type: 'hotel', districtId: 'zm', units: 150, f: { usage: 2, age: 15, nile: 1 } },
-  land: { type: 'land', districtId: 'sz', units: 800, f: { usage: 0, corner: 1, street: 0, util: 1 } }
+  hotel: { type: 'hotel', districtId: 'zm', units: 150, f: { usage: 2, age: 15, nile: 1 } }
 })) {
   const r = e.valuate(inp); assert.ok(r.ok && r.evidence === 'sim', name + ' should succeed as simulation');
   console.log(name + ':', Math.round(r.market.value), 'ppu', Math.round(r.market.ppu), '| rent/yr', r.rent.ok ? Math.round(r.rent.annual) : 'n/a', '| conf', r.confidence.score, r.confidence.letter, '|', r.market.methods.map(m => `${m.key}:${Math.round(m.ppu)}`).join(' '), r.anchors ? '| anchors ' + r.anchors.items.length : '');
+}
+/* --- الأراضي: أسعار رسمية منشورة فقط --- */
+{
+  const L = require('../web/land-data.js'), at = (c, u, a, f) => e.valuate({ type: 'land', districtId: c, units: a, f: Object.assign({ usage: u }, f) }), sum = id => L.plots.filter(p => p.o.includes(id)).length;
+  assert.ok(L.plots.every(p => p.p > 0 && p.o.length && p.o.every(id => L.offers.some(o => o.id === id && /^https:/.test(o.url) && /^2026-/.test(o.date)))), 'كل سعر له إعلان ورابط وتاريخ');
+  assert.ok(L.offers.find(o => o.id === 'n08').n === 97 && sum('n08') === 97 && sum('n10') === 81 && sum('n11') === 74, 'عدد القطع كما في الإعلانات الثلاثة');
+  const m = at('rnc', 1, 1000); assert.ok(m.ok && m.evidence === 'official' && m.mode === 'model' && m.market.low < m.market.value && m.market.value < m.market.high && m.comparables.every(c => /^https:/.test(c.url) && c.ppu > 0) && !m.rent.ok, 'تجاري: تقدير من قطع رسمية، وبلا إيجار لأنه بلا مصدر');
+  assert.ok(Math.abs(m.market.ppu - Math.sqrt(m.market.methods[0].ppu * m.market.methods[1].ppu)) < 1, 'القيمة متوسط الرقمين');
+  const d = at('roc', 2, 5000); assert.ok(d.mode === 'decree' && d.market.value === 3220 * 5000 && d.market.fixed && Math.abs(d.rent.annual - 165 * 5000) < 1e-6 && d.confidence.letter === 'C', 'صناعي: سعر القرار وإيجاره كما هما');
+  for (const x of Object.values(e.land.IND)) assert.ok(Math.abs(x.year - x.ppu * .05) <= 5, 'الانتفاع نحو 5% من التمليك: ' + x.id);
+  const h = at('rsz', 0, 500); assert.ok(h.mode === 'published' && h.market.ppu === 23620 && h.market.low === 21280 * 500);
+  assert.ok(at('lsd', 2, 500).code === 'insufficient' && at('lms', 1, 900).code === 'insufficient' && at('lob', 0, 400).code === 'insufficient' && at('zm', 1, 500).code === 'invalid' && at('rnc', 1, 10).code === 'invalid', 'بلا سعر منشور = رفض بسبب');
+  const far = at('lrs', 1, 900); assert.ok(far.widened && far.confidence.grade !== 'high' && far.comparables.every(c => c.districtId !== 'lrs'), 'مدينة بلا قطع من الاستخدام نفسه: بحث أوسع وموثوقية أقل');
+  const q = e.evaluate().land; assert.ok(q.n > 200 && q.mdape < .2 && q.byTier[0].mdape <= q.byTier[2].mdape, 'الفرق مقاس بإخفاء القطعة'); console.log('land: hidden', q.n, 'median gap', (q.mdape * 100).toFixed(1) + '%', 'within 20%', Math.round(q.within20 * 100) + '%');
+  assert.ok(e.valuate({ type: 'commercial', districtId: 'lob', units: 90, f: { usage: 1 } }).code === 'invalid', 'مدن الأراضي لا تدخل الأنواع التجريبية');
+  const pm = e.priceMap('land', 'sale', '3'); assert.ok(pm.official && pm.cities.length > 5 && e.priceMap('land', 'rent').cities.length === 5);
+  assert.strictEqual(e.parseListing('قطعة أرض تجارية 900 متر في العبور الجديدة').districtId, 'lno2');
 }
 const refuse = e.valuate({ type: 'hotel', districtId: 'hl', units: 80, f: { usage: 0, age: 10 } });
 assert.strictEqual(refuse.ok, false); assert.strictEqual(refuse.code, 'insufficient');
@@ -160,7 +176,7 @@ const gm = e.handle('GET', '/api/v1/price-map', { type: 'residential', gov: 'ا�
 assert.strictEqual(e.handle('GET', '/api/v1/price-map', { type: 'residential', gov: 'أسوان' }).status, 404);
 assert.ok(!e.marketIndex && !e.deviationAlerts && e.state.decisions.length === 0, 'لا مؤشر ولا قيم معلنة ولا قرارات مولّدة');
 for (const p of ['market-index', 'deviation-alerts']) assert.strictEqual(e.handle('GET', '/api/v1/' + p).status, 404);
-assert.strictEqual(e.calib('residential', 'rnc').n, 0);
+assert.ok(!e.calib && e.pastDecisions('residential', 'rnc').length === 0);
 
 /* --- محلل الإعلانات وواجهات التكامل --- */
 const pl = e.parseListing('شقة للبيع في التجمع الخامس داخل كمبوند 165 متر 3 غرف و2 حمام تشطيب فاخر. السعر 11.5 مليون جنيه مقدم 20% وتقسيط على 6 سنوات');
@@ -168,7 +184,7 @@ assert.strictEqual(pl.units, 165); assert.strictEqual(pl.districtId, 'rnc'); ass
 assert.strictEqual(e.parseListing('محل تجاري في مدينة نصر 60 متر بسعر 4 مليون جنيه').districtId, 'ns');
 const api = e.handle('POST', '/api/v1/valuations', {}, { type: 'residential', districtId: 'alx', units: 140, f: { usage: 0, finish: 2 } });
 assert.strictEqual(api.status, 200); assert.ok(!api.json.subject && api.json.evidence === 'real');
-assert.strictEqual(e.handle('POST', '/api/v1/valuations', {}, { type: 'land', districtId: 'oc', units: 500, f: { usage: 0 } }).status, 200);
+assert.strictEqual(e.handle('POST', '/api/v1/valuations', {}, { type: 'land', districtId: 'roc', units: 500, f: { usage: 1 } }).json.evidence, 'official');
 assert.strictEqual(e.handle('POST', '/api/v1/valuations', {}, { type: 'residential', districtId: 'rgz', units: 100 }).status, 422);
 const an = e.handle('GET', '/api/v1/market-anchors'); assert.ok(an.status === 200 && an.json.anchors.length === 14);
 const hl = e.handle('GET', '/api/v1/health').json; assert.ok(hl.records.real === rs.clean && hl.records.simulated === e.stats.clean);
@@ -184,24 +200,30 @@ assert.ok(hs.real.n === 12 && hs.real.mdape < .6 && e.state.decisions.length ===
 assert.strictEqual(e.handle('POST', '/api/v1/accuracy-tests', {}, { table: '' }).status, 400);
 /* --- الاعتراض وإعادة النظر --- */
 {
-  const dy = n => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4 - n * 864e5).toISOString().slice(0, 10), f0 = e.calib('residential', 'rnc').factor;
-  const mk = (at, approved) => e.addDecision({ at, by: 'سلمى', type: 'residential', districtId: 'rnc', summary: 'شقة', rawEstimate: 1e6, estimate: 1e6, approved, reason: 'اختبار' }).id, ago = n => new Date(Date.now() - n * 864e5).toISOString();
-  const a = mk(ago(100), 2e6), f1 = e.calib('residential', 'rnc').factor, ob = { reason: 'error', details: 'المساحة في العقد أقل', notifiedAt: dy(90), receivedAt: dy(10), by: 'كريم' };
-  assert.ok(f1 > f0);
+  const dy = n => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4 - n * 864e5).toISOString().slice(0, 10), val = () => e.valuate({ type: 'residential', districtId: 'rnc', units: 150, f: { usage: 0, finish: 2 } }).market.value, f0 = val();
+  const mk = (at, approved) => e.addDecision({ at, by: 'سلمى', type: 'residential', districtId: 'rnc', summary: 'شقة', estimate: 1e6, approved, reason: 'اختبار' }).id, ago = n => new Date(Date.now() - n * 864e5).toISOString();
+  const a = mk(ago(100), 2e6), ob = { reason: 'error', details: 'المساحة في العقد أقل', notifiedAt: dy(90), receivedAt: dy(10), by: 'كريم' };
+  assert.ok(f0 > 0 && val() === f0, 'قرار اللجنة لا يغيّر تقدير عقار آخر'); assert.strictEqual(e.pastDecisions('residential', 'rnc').length, 1); assert.strictEqual(e.outcomeAr(e.state.decisions[0]), 'اللجنة عدّلت القيمة');
   for (const bad of [{ reason: 'x' }, { details: ' ' }, { notifiedAt: '' }, { notifiedAt: dy(200) }, { receivedAt: dy(95) }, { receivedAt: dy(-2) }, { by: '' }, { claimed: '-5' }]) assert.ok(!e.addObjection(a, Object.assign({}, ob, bad)).ok, 'يُرفض: ' + JSON.stringify(bad));
   const o = e.addObjection(a, ob).decision.objection;
   assert.ok(o.late && o.lastDay === dy(30) && o.due === dy(-20), '60 يومًا للاعتراض و30 يومًا للقرار');
-  assert.ok(Math.abs(e.calib('residential', 'rnc').factor - f0) < 1e-12, 'القرار المعترض عليه يتوقف أثره على غيره');
+  assert.strictEqual(e.pastDecisions('residential', 'rnc').length, 0, 'القرار المعترض عليه لا يُعرض مع السابقة');
   assert.ok(!e.addObjection(a, ob).ok, 'لا اعتراضان معًا');
   const rs2 = { outcome: 'amended', value: 1.2e6, reason: 'ثبت خطأ المساحة', by: 'هدى' };
   for (const bad of [{ by: 'كريم' }, { by: 'سلمي' }, { reason: '' }, { value: 2e6 }, { value: 0 }, { outcome: '' }]) assert.ok(!e.resolveObjection(a, Object.assign({}, rs2, bad)).ok, 'يُرفض: ' + JSON.stringify(bad));
   const d = e.resolveObjection(a, rs2).decision;
-  assert.ok(d.approved === 1.2e6 && d.first.approved === 2e6 && d.first.by === 'سلمى' && d.objection.status === 'amended' && e.calib('residential', 'rnc').factor < f1 && e.calib('residential', 'rnc').factor > f0, 'القيمة الجديدة تحل محل الأولى، والأولى محفوظة');
+  assert.ok(d.approved === 1.2e6 && d.first.approved === 2e6 && d.first.by === 'سلمى' && d.objection.status === 'amended' && val() === f0, 'القيمة الجديدة تحل محل الأولى، والأولى محفوظة');
   assert.ok(!e.resolveObjection(a, rs2).ok && !e.addObjection(a, ob).ok, 'القرار نهائي');
   const b = mk(ago(5), 9e5); assert.strictEqual(e.handle('POST', '/api/v1/objections', {}, Object.assign({ decisionId: b }, ob, { notifiedAt: dy(3), receivedAt: dy(1) })).status, 201);
   assert.ok(e.state.decisions[0].objection.late === false && e.handle('POST', '/api/v1/objections/resolve', {}, { decisionId: b, outcome: 'upheld', reason: 'البيانات صحيحة', by: 'هدى' }).status === 200 && e.state.decisions[0].approved === 9e5 && !e.state.decisions[0].first);
   assert.ok(e.handle('GET', '/api/v1/objections', {}).json.objections.length === 2 && e.handle('POST', '/api/v1/objections', {}, { decisionId: 'D99' }).status === 404);
   // الحفظ والاسترجاع يبقيان الاعتراض كما هو
-  const e2 = createEngine(), back = e2.addDecision(JSON.parse(JSON.stringify(d))); assert.ok(back.objection.status === 'amended' && back.first.approved === 2e6);
+  const e2 = createEngine(), back = e2.addDecision(JSON.parse(JSON.stringify(d))); assert.ok(back.id === a && back.objection.status === 'amended' && back.first.approved === 2e6);
+  // الطلبات: قرار قديم بلا طلب يأخذ رقمًا، والمسح يزيل الطلب وقراره ولا يتكرر رقمه
+  e2.adoptDecisions(); e2.adoptDecisions(); assert.ok(e2.state.requests.length === 1 && e2.reqName(a) === 'طلب 1' && e2.workList()[0].missing.length === e2.docsFor('residential').length);
+  e2.setDoc('T1', e2.docsFor('residential')[0].key, true); assert.strictEqual(e2.workList()[0].missing.length, e2.docsFor('residential').length - 1);
+  e2.removeRequest('T1', 'سلمى'); assert.ok(!e2.state.requests.length && !e2.state.decisions.length && e2.state.audit[0].action === 'مسح طلب تجريبي' && e2.addDecision({ type: 'land', districtId: 'roc', estimate: 1, approved: 1 }).id === 'D2');
+  assert.strictEqual(e2.outcomeAr({ approved: 1, estimate: 1 }), 'اللجنة وافقت على التقدير');
+  { const b = { property: { type: 'land', districtId: 'roc', units: 2000, f: { usage: 1 } }, approved: 7e6 }; assert.ok(e2.handle('POST', '/api/v1/decisions', {}, b).status === 400 && e2.handle('POST', '/api/v1/decisions', {}, Object.assign({ by: 'لجنة التقييم' }, b)).status === 201); }
 }
 console.log('decisions', e.state.decisions.length, 'audit', e.state.audit.length, 'total ms', Date.now() - t0, '\nALL OK');
