@@ -1,0 +1,20 @@
+{
+  "name": "muqayyim-platform",
+  "version": "0.13.0",
+  "private": true,
+  "description": "مُقيِّم — نموذج أولي لمنصة التقييم العقاري الاسترشادي (مسار RE-01)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/engine.test.js",
+    "test:ui": "node test/ui-smoke.js && node test/ui-sources.js",
+    "test:external": "node tools/external-test.js",
+    "update": "node tools/update-ads.js",
+    "build:rent": "node tools/build-rent-model.js",
+    "build:data": "node tools/build-real-data.js",
+    "build:geo": "node tools/build-geo.js",
+    "build:single": "node tools/build-single.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,2 @@
+/* ناتج tools/method-test.js — أرقام مجمّعة فقط. */
+(function (r, d) { if (typeof module === "object" && module.exports) module.exports = d; else r.MuqayyimMethods = d; })(typeof self !== "undefined" ? self : this, {"n":453,"reps":10,"folds":5,"city":{"mdape":0.297,"min":0.284,"max":0.303},"comps":{"mdape":0.248,"min":0.231,"max":0.257},"model":{"mdape":0.235,"min":0.225,"max":0.248},"both":{"mdape":0.239,"min":0.23,"max":0.249}});
