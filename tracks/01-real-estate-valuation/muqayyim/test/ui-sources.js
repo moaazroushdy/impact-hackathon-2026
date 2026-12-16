@@ -31,7 +31,7 @@ const N = { all: refs.length, missing: refs.filter(r => r.status === 'missing' &
   const PAGES = ['sources', 'sources/land', 'sources/materials', 'sources/ads', 'sources/refs', 'sources/published', 'sources/demo'];
   try {
     await send('Runtime.enable'); await send('Page.enable');
-    await send('Page.navigate', { url: BASE }); await sleep(2000); await ev('localStorage.clear()');
+    await send('Page.navigate', { url: BASE }); await sleep(2000); await ev("localStorage.clear();localStorage.setItem('muqayyim.role','admin')"); await send('Page.reload'); await sleep(1800);
 
     /* لماذا الصفحة، والقوائم الثلاث */
     await go('sources');
@@ -118,7 +118,8 @@ const N = { all: refs.length, missing: refs.filter(r => r.status === 'missing' &
     await click('#ref-list [data-ref="fees"]'); await click('[data-ref-reset]'); ok('المرجعية: مسح التعديل يرجع الرقم ناقصًا', +await txt('#ref-miss') === N.missing && await pressed() === 'missing' && await filter('approved') && (await txt('[data-list="approved"]')).includes('لم يُعتمد أي رقم بعد'));
 
     /* من التقدير إلى الرقم الناقص والعودة */
-    await go('valuation'); await click('#f-reset'); await ev("document.querySelector('#vform').requestSubmit()"); await sleep(300); await click('[data-need]');
+    const role = async x => { await ev(`(()=>{const e=document.querySelector('#role');e.value='${x}';e.dispatchEvent(new Event('change',{bubbles:true}))})()`); await sleep(250); };
+    await role('appraiser'); await go('valuation'); await click('#f-reset'); await ev("document.querySelector('#vform').requestSubmit()"); await sleep(300); await click('[data-need]'); await sleep(200); await click('#wrong-role [data-role]'); await sleep(200);
     ok('من التقدير: يفتح الرقم الناقص نفسه', await hash() === '#sources/refs' && await ev("document.activeElement.dataset.v") === 'far' && await pressed() === 'missing' && await count('#ref-need [data-ref]') >= 1);
     await click('#ref-all [data-form-close]'); ok('من التقدير: المطلوب له أولًا، وباقي الناقص مطوي', await count('#ref-need .btn.primary') === 1 && await count('#ref-list .btn.primary:not(#ref-save)') === 0 && await ev("!document.querySelector('#ref-others').open") && (await txt('#ref-others summary')).includes(String(N.missing - 2)));
     await filter('review'); ok('من التقدير: أرقامه أولًا في المراجعة', (await ev("[...document.querySelectorAll('#ref-list .t-rev tbody tr')].filter(x=>x.offsetParent).map(x=>x.querySelector('[data-approve]').dataset.approve)")).every(k => /^(profit|life|cond|build:2|land:rnc.*)$/.test(k)));

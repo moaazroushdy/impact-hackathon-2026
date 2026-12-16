@@ -5,7 +5,14 @@ const E0 = Muqayyim.createEngine(), ADS_LS = 'muqayyim.ads';   // E0: الإعل
 let up = null; try { up = JSON.parse(localStorage.getItem(ADS_LS) || 'null'); } catch (e) { /* التخزين المحلي غير متاح */ }
 let E = E0; if (up && Array.isArray(up.rows) && up.rows.length) { try { E = Muqayyim.createEngine({ data: Object.assign({}, E0.DATA, up) }); } catch (e) { up = null; } } else up = null;
 const PREV = up ? E0 : null;   // بعد رفع إعلانات شهر جديد تبقى الإعلانات السابقة متاحة كسعر قديم
-const USER = 'مقيّم (حساب تجريبي)';
+/* الصفة بدل تسجيل الدخول في النموذج الأولي: لكل صفة شاشاتها. وصفحات الإدخال والقرار لا تُفتح لغير صاحبها */
+const ROLES = {
+  appraiser: { ar: 'المقيّم', pages: ['valuation', 'decisions', 'price-map'] },
+  committee: { ar: 'اللجنة', pages: ['decisions', 'sources', 'price-map', 'accuracy'] },
+  admin: { ar: 'مسؤول النظام', pages: ['sources', 'decisions', 'accuracy', 'api'] }
+};
+const OWNED = { valuation: ['appraiser'], sources: ['admin', 'committee'] };
+const ROLE_LS = 'muqayyim.role', USER = () => ROLES[S.role].ar + ' (حساب تجريبي)';
 const EXT = window.MuqayyimExternal || null;
 const METHODS = window.MuqayyimMethods || null;
 const $ = (s, r) => (r || document).querySelector(s);
@@ -45,7 +52,7 @@ const DEF = {
   hotel: { units: 150, f: { usage: 1, age: 12, nile: 0, adr: '', occ: '' } },
   land: { units: 1000, f: { usage: 1 } }
 };
-const S = { calc: { open: false, sub: '' },
+const S = { role: 'appraiser', calc: { open: false, sub: '' },
   form: FORM0(), review: null,   // review: رقم قرار عليه اعتراض نصحّح بياناته
   result: null, formErrors: null, decision: null,
   req: { id: null, docs: {}, inspect: null },   // الطلب المفتوح: مستنداته ومعاينته
@@ -53,6 +60,7 @@ const S = { calc: { open: false, sub: '' },
   pm: '', dirty: false, dmode: 'keep', focus: null, resultDoc: null, refSnap: null, refOpen: null, more: innerWidth > 760, test: { text: '', out: null, sample: false },
   api: { i: 2, out: null }, parsed: null, parsedBy: '', adText: ''
 };
+try { const x = localStorage.getItem(ROLE_LS); if (ROLES[x]) S.role = x; } catch (e) { /* التخزين المحلي غير متاح */ }
 const LS = 'muqayyim.v2';
 try { const saved = JSON.parse(localStorage.getItem(LS) || 'null');
 const okRow = (x, nums) => x && E.D[x.cityId] && E.UNIT_CLS[x.cls] && nums.every(k => x[k] > 0);
@@ -165,7 +173,7 @@ function compute(logIt) {
   const F = S.form, v = E.valuate(inputOf(F));
   S.formErrors = v.code === 'invalid' ? v.errors : null;
   if (F.type === 'residential' && +F.f.completion !== 2 && E.badYear((F.doc || {}).year)) { S.formErrors = (S.formErrors || []).concat(`سنة البناء يجب أن تكون بين 1800 و${new Date().getFullYear()}.`); return; }
-  if (v.code !== 'invalid') { const o = F.doc || {}; S.result = v; S.decision = null; S.dirty = false; S.dmode = 'keep'; const res = F.type === 'residential', built = res && +F.f.completion !== 2; S.refSnap = null; S.resultDoc = { gov: (E.D[F.districtId] || {}).gov, view: o.view, floor: !res ? '' : o.floor === '0' ? 'أرضي' : o.floor, year: built ? o.year : '', cond: built ? o.cond : '', land: res ? o.land : '' }; S.input = JSON.parse(JSON.stringify(inputOf(F))); if (logIt && v.ok) E.log('تقدير جديد', v.summary + ` — ${money(v.market.value)} (موثوقية ${v.confidence.gradeAr}، ${v.evidence !== 'sim' ? 'بيانات فعلية' : 'بيانات تجريبية'})`, USER); if (logIt && !v.ok) E.log('تعذّر إصدار تقدير', `${v.typeAr} — ${v.district}: بيانات غير كافية`, USER); }
+  if (v.code !== 'invalid') { const o = F.doc || {}; S.result = v; S.decision = null; S.dirty = false; S.dmode = 'keep'; const res = F.type === 'residential', built = res && +F.f.completion !== 2; S.refSnap = null; S.resultDoc = { gov: (E.D[F.districtId] || {}).gov, view: o.view, floor: !res ? '' : o.floor === '0' ? 'أرضي' : o.floor, year: built ? o.year : '', cond: built ? o.cond : '', land: res ? o.land : '' }; S.input = JSON.parse(JSON.stringify(inputOf(F))); if (logIt && v.ok) E.log('تقدير جديد', v.summary + ` — ${money(v.market.value)} (موثوقية ${v.confidence.gradeAr}، ${v.evidence !== 'sim' ? 'بيانات فعلية' : 'بيانات تجريبية'})`, USER()); if (logIt && !v.ok) E.log('تعذّر إصدار تقدير', `${v.typeAr} — ${v.district}: بيانات غير كافية`, USER()); }
 }
 function rangeBar(low, val, high, ticks, caption) {
   const all = [low, high].concat(ticks), lo = Math.min.apply(null, all) * .97, hi = Math.max.apply(null, all) * 1.03, P = x => ((x - lo) / (hi - lo) * 100).toFixed(2);
@@ -219,9 +227,14 @@ function tipsHTML(v) {
   return T.length ? `<p class="small" style="margin-top:12px"><b>لتقدير أدق:</b></p><div class="tips">${T.map(x => `<button type="button" class="btn sm" data-focus="${x[0]}">${x[1]}</button>`).join('')}</div>` : '';
 }
 /* ---------- فلو التقييم: خمس خطوات بترتيب عمل المقيّم واللجنة ---------- */
-const STEPS = [['بيانات العقار', 'أدخل موقع العقار ومواصفاته'], ['التقدير', 'راجع القيمة وأسبابها'], ['المقارنة', 'قارن بعقارات مشابهة'], ['قرار اللجنة', 'اعتمد القيمة أو عدّلها'], ['التقرير', 'اطبعه أو احفظه']];
-const reach = () => (!S.result || S.dirty) ? 1 : !S.result.ok ? 2 : S.review ? 3 : S.decision ? 5 : 4;   // آخر خطوة متاحة الآن
-const newValuation = () => { S.form = FORM0(); S.review = null; S.req = { id: null, docs: {}, inspect: null }; S.result = S.decision = S.refSnap = S.formErrors = null; S.dirty = false; S.dmode = 'keep'; S.pm = ''; S.calc = { open: false, sub: '' }; };
+const STEPS = [['بيانات العقار', 'أدخل موقع العقار ومواصفاته'], ['التقدير', 'راجع القيمة وأسبابها'], ['المقارنة', 'قارن بعقارات مشابهة'], ['المستندات والإرسال', 'أكمل المستندات وأرسل إلى اللجنة']];
+const reach = () => (!S.result || S.dirty) ? 1 : !S.result.ok ? 2 : S.review ? 3 : 4;   // آخر خطوة متاحة الآن
+const reset = () => { S.form = FORM0(); S.review = null; S.req = { id: null, docs: {}, inspect: null }; S.result = S.decision = S.refSnap = S.formErrors = null; S.dirty = false; S.dmode = 'keep'; S.pm = S.note = ''; S.dsure = null; S.calc = { open: false, sub: '' }; };
+/* مكانان منفصلان: عقار يعمل عليه المقيّم (val)، وطلب مفتوح للقرار أو التقرير (case). فتح أحدهما لا يمسح الآخر */
+const SLOT = ['form', 'review', 'req', 'result', 'decision', 'refSnap', 'formErrors', 'dirty', 'dmode', 'pm', 'note', 'dsure', 'calc', 'resultDoc', 'input']; let slot = 'val'; const slots = {};
+const useSlot = n => { if (n === slot) return; slots[slot] = {}; SLOT.forEach(k => { slots[slot][k] = S[k]; }); slot = n; if (slots[n]) Object.assign(S, slots[n]); else reset(); };
+const newValuation = () => { useSlot('val'); reset(); };
+const loadCase = (q, d) => { useSlot('case'); reset(); const form = d && d.form || q && q.form; if (!form) return; S.form = JSON.parse(JSON.stringify(form)); S.req = { id: q ? q.id : null, docs: Object.assign({}, q && q.docs), inspect: q && q.inspect || null }; S.pm = q && q.pm || ''; compute(false); if (d) { S.decision = d; S.refSnap = d.refSnap || (S.result && refOf(S.result)); } };
 const go = n => { const h = '#valuation' + (n > 1 ? '/' + n : ''); if (location.hash === h) render(); else location.hash = h; };
 /* تصحيح بيانات قرار عليه اعتراض: شريط ثابت فوق الخطوات يرجع بالتقدير الجديد إلى ملف الاعتراض */
 const F_AR = { bed: 'عدد الغرف', bath: 'عدد الحمّامات', completion: 'حالة التسليم', comp: 'داخل كمبوند', floor: 'الدور', finish: 'التشطيب', usage: 'نوع الوحدة', age: 'العمر', front: 'الواجهة', built: 'مساحة المباني', power: 'الكهرباء', nile: 'إطلالة نيلية', adr: 'سعر الليلة', occ: 'الإشغال', corner: 'ناصية', street: 'شارع رئيسي', util: 'المرافق' };
@@ -238,6 +251,8 @@ function stepperHTML(cur) {
   const r = reach();
   return `<nav aria-label="خطوات التقييم"><ol class="stepper">${STEPS.map((s, i) => { const n = i + 1, done = n < cur && n <= r; return `<li class="${n === cur ? 'on' : done ? 'done' : ''}"><button type="button" data-step="${n}"${n === cur ? ' aria-current="step"' : ''}${n > r ? ' disabled' : ''}><span class="num">${done ? '✓' : n}</span><span class="t"><b>${s[0]}</b><small>${s[1]}</small></span></button></li>`; }).join('')}</ol></nav>`;
 }
+const openReqOf = () => S.req.id && E.state.requests.find(x => x.id === S.req.id) || null;
+const backBar = () => { const q = openReqOf(); return !q || !q.back ? '' : `<div class="rbar" id="back-bar"><span><b>أعادت اللجنة ${E.reqName(q.id)}.</b> المطلوب: ${esc(q.back.why)} <span class="muted">(${esc(q.back.by)}، ${fdate(q.back.at)})</span></span></div>`; };
 const stepNav = (prev, next) => `<div class="stepnav">${next ? `<button type="button" class="btn primary" data-step="${next[0]}">${next[1]}</button>` : ''}${prev ? `<button type="button" class="btn" data-step="${prev[0]}">${prev[1]}</button>` : ''}</div>`;
 const confPill = v => pill(v.evidence === 'sim' && v.confidence.grade === 'high' ? 'medium' : v.confidence.grade, 'الموثوقية: ' + v.confidence.gradeAr);
 const subjectLine = v => `${esc(v.summary)}${v.sector ? ' · <bdi>' + esc(v.sector) + '</bdi>' : ''}${v.street ? ' · ' + esc(v.street) : ''}`;
@@ -404,7 +419,7 @@ function compareHTML(v) {
     <details class="more" id="adj-how"><summary><b>كيف حُسب «بعد تعديل الفروق»؟</b></summary><div class="morein">${real ? `<p class="small">نموذج الذكاء الاصطناعي يقدّر أثر كل فرق بين الإعلان وعقارك، ويعدّل السعر به. نأخذ وسيط هذه الأسعار (القيمة التي في المنتصف)، ثم متوسطه مع توقّع النموذج لعقارك.</p><p class="small" id="rate-line">${rateLine(v)}</p>` : '<p class="small">نعدّل سعر كل عقار بفروق خصائصه وموقعه عن عقارك، ونخصم منه التفاوض.</p>'}</div></details></div>`}
   ${v.rentComparables.length ? `<details class="panel fold" id="rent-comps"><summary><h2>عقارات مشابهة معروضة للإيجار (${n0(v.rentComparables.length)})</h2></summary><p class="small muted" style="margin-bottom:12px">الأرقام هنا إيجار ${v.type === 'industrial' ? 'متر الأرض' : 'المتر الواحد'} في الشهر بعد تعديل الفروق، وليست ${rentName(v)}.</p>${v.rent.ok ? spreadTiles(v.rentComparables, v, v.rent.ppuMonthly, `جنيه لكل ${u} شهريًا`) : ''}${compsTable(v.rentComparables, v.unit, true)}</details>` : real || isLand(v) ? '' : '<p class="note">لا توجد إعلانات إيجار كافية لهذا النوع.</p>'}
   ${pastHTML(v)}
-  ${stepNav([2, 'السابق: التقدير'], S.review ? null : [4, 'التالي: قرار اللجنة'])}`;
+  ${stepNav([2, 'السابق: التقدير'], S.review ? null : [4, 'التالي: المستندات والإرسال'])}`;
 }
 
 /* ---- الطلب: مستنداته ومعاينة المبنى، ويُحفظ في قائمة الطلبات */
@@ -412,7 +427,7 @@ const docsDone = () => { const L = E.docsFor(S.form.type); return [L.filter(d =>
 const STARS = [['', 'غير مقيّم'], [1, 'نجمة'], [2, 'نجمتان'], [3, '3 نجوم'], [4, '4 نجوم']];
 function docsHTML() {
   const L = E.docsFor(S.form.type), n = docsDone(), I = S.req.inspect || { r: {} };
-  return `<div class="panel" id="docs"><div class="phead"><h2>المستندات المطلوبة</h2><span class="chip" id="docs-n">${n[0]} من ${n[1]}</span><span class="sub">ضع علامة على ما استلمته. النقص لا يمنع القرار.</span></div>
+  return `<div class="panel" id="docs"><div class="phead"><h2>المستندات المطلوبة</h2><span class="chip" id="docs-n">${n[0]} من ${n[1]}</span><span class="sub">ضع علامة على ما استلمته. النقص لا يمنع الإرسال، ويظهر للجنة.</span></div>
     <div class="doclist">${L.map(d => `<label><input type="checkbox" data-doc="${d.key}"${S.req.docs[d.key] ? ' checked' : ''}><span>${esc(d.ar)}</span></label>`).join('')}</div>
     <p class="note">القائمة من <a href="${E.DOCS.url}" target="_blank" rel="noopener noreferrer">دائرة الأراضي والأملاك في دبي</a>، وتعدّلها الجهة المصرية.</p></div>
   <details class="panel fold" id="inspect"${S.req.inspect ? ' open' : ''}><summary><h2>معاينة المبنى وتصنيفه (اختياري)</h2></summary><p class="small muted" style="margin-bottom:10px">تظهر في التقرير ولا تغيّر السعر. المعايير من <a href="${E.INSPECT.url}" target="_blank" rel="noopener noreferrer">تصنيف المباني في دبي</a>.</p>
@@ -421,38 +436,106 @@ function docsHTML() {
 function readInspect() { const r = {}; E.INSPECT.items.forEach(x => { const v = +$('#i-' + x[0]).value; if (v) r[x[0]] = v; }); const by = $('#i-by').value.trim(), date = $('#i-date').value; S.req.inspect = Object.keys(r).length || by || date ? { r, by, date } : null; }
 function saveReq() {
   const v = S.result, m = v.market.methods, gap = m.length > 1 && v.evidence === 'real' ? Math.exp(Math.abs(Math.log(m[0].ppu / m[1].ppu))) - 1 : 0;
-  const q = E.saveRequest({ id: S.req.id, type: v.type, districtId: v.district.id, summary: v.summary + (v.sector ? ' · ' + v.sector : ''), estimate: v.market.value, gap, letter: v.confidence.letter, form: JSON.parse(JSON.stringify(S.form)), docs: S.req.docs, inspect: S.req.inspect, user: true }, USER);
+  const q = E.saveRequest({ id: S.req.id, type: v.type, districtId: v.district.id, summary: v.summary + (v.sector ? ' · ' + v.sector : ''), estimate: v.market.value, gap, letter: v.confidence.letter, form: JSON.parse(JSON.stringify(S.form)), docs: S.req.docs, inspect: S.req.inspect, pm: S.pm, user: true }, USER());
   S.req.id = q.id; return q;
 }
 const reqRows = () => { const n = docsDone(), I = S.req.inspect, miss = E.docsFor(S.form.type).filter(d => !S.req.docs[d.key]).map(d => d.ar); return [['المستندات', `${n[0]} من ${n[1]}${miss.length ? `. ناقص: ${miss.map(esc).join('، ')}` : ''}`]].concat(I ? [['معاينة المبنى', (E.INSPECT.items.filter(x => I.r[x[0]]).map(x => `${x[1]}: ${I.r[x[0]]} من 4`).join('، ') || 'بلا درجات') + (I.by ? ' · ' + esc(I.by) : '') + (I.date ? '، ' + fdate(I.date) : '')]] : []); };
 
-/* ---- خطوة 4: قرار اللجنة */
-const REASONS = ['معاينة ميدانية أظهرت حالة مختلفة', 'خصائص غير مسجلة في البيانات', 'عقارات مشابهة إضافية لدى اللجنة', 'سبب آخر (يُكتب في الملاحظات)'];
-const KEEP = 'اعتماد التقدير دون تعديل';
-const decidedHTML = (v, d) => `<p>${pill('ok', 'تم التسجيل')} &nbsp; ${E.outcomeAr(d)}. قيمة اللجنة <b>${money(d.approved)}</b>، ${vsEst(d.approved, d.estimate)}. أخذ القرار: ${esc(d.by)}. السبب: ${esc(d.reason)}.${d.notes ? ' ' + esc(d.notes) : ''}</p>`;
-function decisionHTML(v) {
-  const d = S.decision, edit = S.dmode === 'edit', ref = refFrozen(v), far = ref && ref.ok && ref.outside;
-  return `${stripHTML(v)}${d ? '' : docsHTML()}
-  <div class="panel" id="decision-panel"><div class="phead"><h2>${d ? 'قرار اللجنة' : 'ما قرار اللجنة؟'}</h2>${d ? '' : '<span class="sub">التقدير استرشادي، والقرار للجنة.</span>'}</div>
-    ${d ? decidedHTML(v, d) : `${v.fieldVisit ? `<div class="callout">${ICON.warn}<div>البيانات لا تكفي للاعتماد على الرقم وحده: يُوصى بمعاينة ميدانية قبل الاعتماد.</div></div>` : ''}${far ? `<div class="callout" id="gap-alert" style="margin-bottom:12px">${ICON.warn}<div><b>الفرق كبير بين القيمتين.</b> المرجعية ${money(ref.value)}، ${gapText(ref)}، وخارج النطاق المرجّح (${short(v.market.low)} – ${short(v.market.high)}). اكتب سبب القرار.</div></div>` : ''}${ref && !far ? `<p class="small muted" id="gap-note" style="margin-bottom:10px">${ref.ok ? `القيمة المرجعية ${money(ref.value)}: ${gapText(ref)}، وداخل النطاق المرجّح.` : 'القيمة المرجعية غير متاحة لنقص أرقامها. التقدير من أسعار السوق فقط.'}</p>` : ''}<div class="choice" role="radiogroup" aria-label="قرار اللجنة">
-      <label class="${edit ? '' : 'on'}"><input type="radio" name="dmode" value="keep"${edit ? '' : ' checked'}><span><b>اعتماد التقدير كما هو</b><small>${money(v.market.value)}</small></span></label>
-      <label class="${edit ? 'on' : ''}"><input type="radio" name="dmode" value="edit"${edit ? ' checked' : ''}><span><b>تعديل القيمة</b><small>بقيمة جديدة وسبب مكتوب</small></span></label></div>
-    <div class="form" style="margin-top:14px">${edit ? `<div class="field"><label for="d-approved">القيمة المعتمدة (جنيه)</label><input id="d-approved" type="number" min="1" step="1000" value="${Math.round(sig3(v.market.value))}"></div>${sel('d-reason', 'سبب التعديل', [['', 'اختر السبب']].concat(REASONS.map(x => [x, x])), '')}<p class="small muted" id="d-diff" style="align-self:end"></p>` : ''}
-      <div class="field wide"><label for="d-notes">${far ? 'سبب القرار مع وجود الفرق (مطلوب)' : `ملاحظات${edit ? '' : ' (اختياري)'}`}</label><input id="d-notes" type="text" maxlength="200"></div></div>
-    <div class="form" style="margin-top:14px"><div class="field"><label for="d-by">اسم عضو اللجنة الذي أخذ القرار</label><input id="d-by" type="text" maxlength="60" autocomplete="off" value="${esc(S.dby || '')}"></div></div>
-    <div class="errors" id="d-err" role="alert" hidden style="margin-top:12px"></div>`}</div>
-  ${d ? stepNav([3, 'السابق: المقارنة'], [5, 'التالي: التقرير']) : `<div class="stepnav"><button type="button" class="btn primary" id="d-save">سجّل القرار وأصدر التقرير</button><button type="button" class="btn" data-step="3">السابق: المقارنة</button></div>`}`;
+/* ---- خطوة 4: المستندات والإرسال إلى اللجنة */
+function sendHTML(v) {
+  return `${stripHTML(v)}${docsHTML()}
+  <div class="panel" id="send-panel"><div class="phead"><h2>أرسل الطلب إلى اللجنة</h2><span class="sub">بعد الإرسال لا تعدّله إلا إذا أعادته اللجنة إليك.</span></div>
+    ${v.fieldVisit ? `<div class="callout" style="margin-bottom:12px">${ICON.warn}<div>البيانات لا تكفي للاعتماد على الرقم وحده: يُوصى بمعاينة ميدانية قبل الإرسال.</div></div>` : ''}
+    <div class="form"><div class="field"><label for="s-by">اسم المقيّم</label><input id="s-by" type="text" maxlength="60" autocomplete="off" value="${esc(S.sby || '')}"></div>
+      <div class="field wide"><label for="s-note">ملاحظة للجنة (اختياري)</label><input id="s-note" type="text" maxlength="300" value="${esc(S.note || '')}"></div></div>
+    <div class="errors" id="s-err" role="alert" hidden style="margin-top:12px"></div></div>
+  <div class="stepnav"><button type="button" class="btn primary" id="send">أرسل إلى اللجنة</button><button type="button" class="btn" data-step="3">السابق: المقارنة</button></div>`;
 }
 
-/* ---- خطوة 5: التقرير والخريطة */
+/* ---- شاشة اللجنة: طلب واحد وما يلزم للقرار فيه */
+const REASONS = ['معاينة ميدانية أظهرت حالة مختلفة', 'خصائص غير مسجلة في البيانات', 'عقارات مشابهة إضافية لدى اللجنة', 'سبب آخر (يُكتب في الملاحظات)'];
+const KEEP = 'اعتماد التقدير دون تعديل';
+const ROLE_BTN = (role, text, cls) => `<button type="button" class="btn${cls || ''}" data-role="${role}">${text}</button>`;
+const caseRows = (v, q) => { const ref = refFrozen(v), sent = q.sent; return (sent ? [['أرسله', `${esc(sent.by)}، ${ftime(sent.at)}`]].concat(sent.note ? [['ملاحظته', esc(sent.note)]] : []) : []).concat(reqRows(), [['الموثوقية', `${v.confidence.gradeAr}. ${whyTrust(v)}`]], ref ? [['القيمة المرجعية', ref.ok ? `${money(ref.value)}، ${gapText(ref)}` : 'غير متاحة لنقص أرقامها. التقدير من أسعار السوق فقط.']] : []); };
+const kvList = L => `<dl class="kv">${L.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
+function compsFold(v) {
+  const L = v.comparables, s = spread(L), real = v.evidence === 'real';
+  return `<details class="panel fold" id="case-comps"><summary><h2>${isLand(v) ? 'الأسعار الرسمية المستخدمة' : 'العقارات المشابهة'} (${L.length}) <small class="muted">${L.length > 1 ? `من ${n0(sig3(s.min))} إلى ${n0(sig3(s.max))} جنيه/${esc(v.unit)}` : ''}</small></h2></summary>${isLand(v) ? landCompare(v) : spreadTiles(L, v, v.market.ppu, 'جنيه لكل ' + esc(v.unit)) + (real ? compsTableReal(L) : compsTable(L, v.unit, false))}</details>`;
+}
+function decisionHTML(v, q) {
+  const m = S.dmode, edit = m === 'edit', back = m === 'back', ref = refFrozen(v), far = ref && ref.ok && ref.outside, opt = (k, t, sub) => `<label class="${m === k ? 'on' : ''}"><input type="radio" name="dmode" value="${k}"${m === k ? ' checked' : ''}><span><b>${t}</b><small>${sub}</small></span></label>`;
+  return `<div class="panel" id="decision-panel"><div class="phead"><h2>ما قرار اللجنة؟</h2><span class="sub">التقدير استرشادي، والقرار للجنة.</span></div>
+    ${v.fieldVisit ? `<div class="callout" style="margin-bottom:12px">${ICON.warn}<div>البيانات لا تكفي للاعتماد على الرقم وحده: يُوصى بمعاينة ميدانية قبل الاعتماد.</div></div>` : ''}${far ? `<div class="callout" id="gap-alert" style="margin-bottom:12px">${ICON.warn}<div><b>الفرق كبير بين القيمتين.</b> المرجعية ${money(ref.value)}، ${gapText(ref)}، وخارج النطاق المرجّح (${short(v.market.low)} – ${short(v.market.high)}). اكتب سبب القرار.</div></div>` : ''}
+    <div class="choice three" role="radiogroup" aria-label="قرار اللجنة">${opt('keep', 'اعتماد التقدير كما هو', money(v.market.value))}${opt('edit', 'تعديل القيمة', 'بقيمة جديدة وسبب مكتوب')}${opt('back', 'إعادة الطلب للمقيّم', 'لاستكمال بيانات أو مستندات')}</div>
+    <div class="form" style="margin-top:14px">${edit ? `<div class="field"><label for="d-approved">القيمة المعتمدة (جنيه)</label><input id="d-approved" type="number" min="1" step="1000" value="${Math.round(sig3(v.market.value))}"></div>${sel('d-reason', 'سبب التعديل', [['', 'اختر السبب']].concat(REASONS.map(x => [x, x])), '')}<p class="small muted" id="d-diff" style="align-self:end"></p>` : ''}
+      <div class="field wide"><label for="d-notes">${back ? 'ما المطلوب من المقيّم؟' : far ? 'سبب القرار مع وجود الفرق (مطلوب)' : `ملاحظات${edit ? '' : ' (اختياري)'}`}</label><input id="d-notes" type="text" maxlength="${back ? 300 : 200}"></div></div>
+    <div class="form" style="margin-top:14px"><div class="field"><label for="d-by">${back ? 'اسم عضو اللجنة' : 'اسم عضو اللجنة الذي أخذ القرار'}</label><input id="d-by" type="text" maxlength="60" autocomplete="off" value="${esc(S.dby || '')}"></div></div>
+    <div class="errors" id="d-err" role="alert" hidden style="margin-top:12px"></div></div>
+  <div class="stepnav"><button type="button" class="btn primary" id="d-save">${dSave()}</button><a class="btn" href="#decisions">رجوع للطلبات</a></div>`;
+}
+const dSave = () => S.dmode === 'back' ? 'أعد الطلب للمقيّم' : 'سجّل القرار وأصدر التقرير';
+const CASE_TXT = { sent: ['warning', q => `الطلب عند اللجنة منذ ${ftime(q.sent.at)}. لا يتغير حتى تقرر فيه أو تعيده.`], back: ['warning', q => `أعادته اللجنة (${esc(q.back.by)}، ${fdate(q.back.at)}). المطلوب: ${esc(q.back.why)}`], draft: ['warning', () => 'الطلب عند المقيّم، ولم يُرسل إلى اللجنة بعد.'] };
+/* طلب لم يصدر فيه قرار: اللجنة تقرر هنا، وغيرها يتابع الحالة */
+function vCase(root, q) {
+  if (S.req.id !== q.id || slot !== 'case' || current !== 'decisions/' + q.id) loadCase(q);
+  const v = S.result, st = q.sent ? 'sent' : q.back ? 'back' : 'draft', mine = S.role === 'committee' && st === 'sent', ok = v && v.ok;
+  const moved = ok && Math.abs(q.estimate / v.market.value - 1) > 5e-4 ? `<div class="callout" id="case-moved">${ICON.warn}<div>تغيّرت الأسعار بعد حفظ الطلب. كان التقدير ${money(q.estimate)}، وهو الآن ${money(v.market.value)}.</div></div>` : '';
+  root.innerHTML = `<div class="stack" id="case">${ok ? stripHTML(v) : `<div class="strip"><span class="what">${esc(q.summary)}</span><span><span class="muted">التقدير وقت الحفظ</span> <b>${money(q.estimate)}</b></span></div>`}${moved}
+    ${mine && ok ? '' : `<div class="panel" id="case-state"><p>${pill(CASE_TXT[st][0], E.REQ_ST[st])}</p><p style="margin-top:8px">${CASE_TXT[st][1](q)}</p>${mine ? '<p style="margin-top:8px">لا يمكن إعادة حساب هذا العقار بالأسعار الحالية.</p>' : ''}${S.role === 'appraiser' && st === 'sent' ? `<div class="actions" style="margin-top:14px"><button type="button" class="btn primary" data-new>قيّم عقارًا جديدًا</button><a class="btn" href="#decisions">كل الطلبات</a>${ROLE_BTN('committee', 'للتجربة: افتحه بصفة اللجنة')}</div>` : ''}</div>`}
+    ${ok ? `<div class="panel" id="case-info"><div class="phead"><h2>${E.reqName(q.id)}: ${st === 'sent' ? 'ما أرسله المقيّم' : 'بياناته'}</h2></div>${kvList(caseRows(v, q))}</div>${compsFold(v)}${mine ? pastHTML(v) + decisionHTML(v, q) : ''}` : ''}
+    ${mine && ok ? '' : `<details class="panel fold" id="track"><summary><h2>متابعة الطلب</h2></summary><ol class="track">${q.log.map(x => `<li><b>${esc(x.t)}</b><small>${ftime(x.at)} · ${esc(x.by)}</small></li>`).join('')}</ol></details>${S.role === 'appraiser' && st === 'sent' ? '' : '<div class="stepnav"><a class="btn" href="#decisions">رجوع للطلبات</a></div>'}`}</div>`;
+  root.addEventListener('click', ev => { if (ev.target.closest('[data-new]')) { newValuation(); go(1); } });
+  if (!mine || !ok) return;
+  root.addEventListener('input', ev => { if (ev.target.id !== 'd-approved') return; const x = +ev.target.value; $('#d-diff').textContent = x > 0 ? `${n0(x)} جنيه، ${vsEst(x, v.market.value)}` : ''; $('#d-save').textContent = dSave(); });
+  root.addEventListener('change', ev => { if (ev.target.name !== 'dmode') return; S.dby = $('#d-by').value; S.dmode = ev.target.value; render(); const r = $(`[name="dmode"][value="${S.dmode}"]`); if (r) r.focus(); });
+  root.addEventListener('click', ev => {
+    if (ev.target.id !== 'd-save') return;
+    const ref = refOf(v), far = ref && ref.ok && ref.outside, edit = S.dmode === 'edit', approved = edit ? +$('#d-approved').value : v.market.value, reason = edit ? $('#d-reason').value : KEEP, notes = $('#d-notes').value.trim(), who = $('#d-by').value, err = $('#d-err');
+    const bad = (t, at) => { err.textContent = t; err.hidden = false; $(at).focus(); }, AT = { by: '#d-by', why: '#d-notes', approved: '#d-approved' };
+    if (S.dmode === 'back') {
+      const r = E.returnRequest(q.id, { by: who, why: notes }); if (!r.ok) return bad(r.error, AT[r.field] || '#d-notes');
+      S.dby = ''; saveLocal(); toast(`أُعيد ${E.reqName(q.id)} إلى المقيّم.`); location.hash = 'decisions'; return;
+    }
+    if (!(approved > 0)) return bad('أدخل القيمة المعتمدة كرقم أكبر من صفر.', '#d-approved');
+    if (edit && approved === Math.round(sig3(v.market.value))) return bad('القيمة المكتوبة هي التقدير نفسه. غيّرها، أو اختر «اعتماد التقدير كما هو».', '#d-approved');
+    if (edit && !reason) return bad('اختر سبب التعديل.', '#d-reason');
+    if (edit && reason === REASONS[3] && !notes) return bad('اكتب سبب التعديل في خانة الملاحظات.', '#d-notes');
+    if (far && !notes) return bad('اكتب سبب القرار، لأن القيمة المرجعية خارج النطاق المرجّح.', '#d-notes');
+    if (who.trim().length < 2) return bad('أدخل اسم عضو اللجنة الذي أخذ القرار.', '#d-by');
+    if (edit && (approved < v.market.low * .9999 || approved > v.market.high * 1.0001) && S.dsure !== approved) { S.dsure = approved; bad(`${n0(approved)} جنيه ${vsEst(approved, v.market.value).replace('التقدير', 'تقدير النظام')}، وخارج نطاقه (من ${short(v.market.low)} إلى ${short(v.market.high)}). راجع عدد الأصفار. لو القيمة صحيحة، اضغط الزر مرة أخرى.`, '#d-approved'); $('#d-save').textContent = 'القيمة صحيحة، سجّل القرار'; return; }
+    const own = edit && reason === REASONS[3], r = E.decideRequest(q.id, { by: who, recordedBy: USER(), reference: ref && ref.ok ? Math.round(ref.value) : null, refSnap: ref ? JSON.parse(JSON.stringify(ref)) : null, type: v.type, districtId: v.district.id, summary: v.summary, estimate: v.market.value, approved, reason: own ? notes : reason, notes: own ? '' : notes, form: JSON.parse(JSON.stringify(S.form)), user: true });
+    if (!r.ok) return bad(r.error, AT[r.field] || '#d-by');
+    S.dby = ''; S.dsure = null; saveLocal(); toast(`سُجّل القرار في ${E.reqName(q.id)}.`); location.hash = `decisions/${r.decision.id}/report`;
+  });
+}
+/* تقرير قرار صدر: يُفتح من ملف الطلب في أي وقت */
+function vReport(root, d) {
+  loadCase(E.reqOf(d), d); const v = S.result;
+  if (!d.form || !v || !v.ok) { location.replace(`#decisions/${d.id}/evidence`); return; }
+  root.innerHTML = `<div class="stack" id="result-host">${finishHTML(v)}</div>`;
+  root.addEventListener('click', ev => {
+    const id = ev.target.id;
+    if (id === 'print') window.print();
+    else if (id === 'to-map') { vMap.focus(v); location.hash = 'price-map'; }
+    else if (id === 'new-val') { newValuation(); go(1); }
+    else if (id === 'copy-report') {
+      const text = reportText(v), fb = () => { $('#report-fallback').hidden = false; $('#report-text').value = text; };
+      try { navigator.clipboard.writeText(text).then(() => toast('نُسخ ملخص التقرير.'), fb); } catch (e) { fb(); }
+    }
+  });
+}
+
+/* ---- التقرير والخريطة */
 const docRows = v => { const d = S.resultDoc || {}; return [['المحافظة', d.gov], [v.evidence === 'sim' ? 'المنطقة' : 'المدينة', v.district.ar], ['الحي أو القطاع', v.sector], ['الشارع', v.street], ['الإطلالة', d.view], ['الدور', d.floor], ['سنة البناء', d.year], ['حالة المبنى', E.COND[d.cond]], ['مكان الأرض', d.land]].filter(x => x[1]); };
+const reqBy = d => { const q = E.reqOf(d); return q && q.sent ? ' · قيّم العقار: ' + esc(q.sent.by) : ''; };
 const PLACE_ROWS = ['المحافظة', 'المنطقة', 'المدينة', 'الحي أو القطاع', 'الشارع'];   // سطر واحد «المكان» في التقرير
 // التقرير: ما تحتاجه اللجنة ظاهر، والحساب والمصادر مطوية. عند الطباعة تُفتح كلها
 function reportHTML(v) {
   const ref = refFrozen(v), d = S.decision, mk = v.market, r = v.rent, s = spread(v.comparables), real = v.evidence === 'real', kv = L => `<dl class="kv">${L.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
   return `<article class="panel report" id="report">
-    <header><div><h2>تقرير تقييم عقاري استرشادي</h2><p class="small muted">${E.reqName(d.id)} · ${fdate(d.at)} · أخذ القرار: ${esc(d.by)}</p></div>${evTag(v.evidence, evNote(v))}</header>
+    <header><div><h2>تقرير تقييم عقاري استرشادي</h2><p class="small muted">${E.reqName(d.id)} · ${fdate(d.at)} ${reqBy(d)} · أخذ القرار: ${esc(d.by)}</p></div>${evTag(v.evidence, evNote(v))}</header>
     <div class="approved"><span>القيمة المعتمدة</span><b>${money(d.approved)}</b><small>${d.first ? `عُدّلت بعد اعتراض، وكانت ${money(d.first.approved)}. ${esc(d.objection.result.reason)}` : esc(d.reason) + (d.notes ? ' · ' + esc(d.notes) : '')}${d.objection && d.objection.status === 'open' ? ' · عليها اعتراض قيد المراجعة' : ''}${Math.abs(d.approved / d.estimate - 1) < .0005 ? '' : ` · ${pct(d.approved / d.estimate - 1)} عن التقدير`}</small></div>
+    ${Math.abs(mk.value / d.estimate - 1) > 5e-4 ? `<p class="small" id="rep-moved">تغيّرت الأسعار بعد القرار. كان التقدير وقت القرار ${money(d.estimate)}.</p>` : ''}
     <div class="grid2 even">
       <section><h3 class="h3">العقار</h3>${kv([['النوع', `${esc(v.typeAr)}: ${esc(v.summary.split(' — ')[0])}`], ['المساحة أو الحجم', `${n0(v.units)} ${esc(v.unit)}`], ['المكان', docRows(v).filter(x => PLACE_ROWS.includes(x[0])).map(x => `<bdi>${esc(x[1])}</bdi>`).join('، ')]].concat(docRows(v).filter(x => !PLACE_ROWS.includes(x[0])).map(x => [x[0], `<bdi>${esc(x[1])}</bdi>`])))}</section>
       <section><h3 class="h3">التقدير</h3>${kv([[isLand(v) && v.mode !== 'model' ? 'السعر الرسمي' : 'القيمة السوقية', money(mk.value)], mk.fixed ? ['نوع السعر', 'سعر رسمي محدد'] : ['النطاق المرجّح (80%)', `${short(mk.low)} – ${short(mk.high)}`], [`${rentName(v)} في الشهر`, r.ok ? money(r.monthly) : 'غير متاح: لا إيجارات منشورة كافية'], ...(ref ? [['القيمة المرجعية (من التكلفة)', ref.ok ? `${money(ref.value)}${ref.status === 'approved' ? '' : ' (أولية)'}` : 'غير متاحة لنقص أرقامها']] : []), ['الموثوقية', `${v.confidence.gradeAr}. ${whyTrust(v)}`]])}</section>
@@ -472,8 +555,8 @@ function reportHTML(v) {
 function finishHTML(v) {
   return `${reportHTML(v)}
   <div class="field noprint" id="report-fallback" hidden><label for="report-text">تعذّر النسخ التلقائي. حدّد النص وانسخه يدويًا.</label><textarea id="report-text" readonly rows="8"></textarea></div>
-  <p class="small after noprint"><button type="button" class="linkbtn" id="to-map">شاهد المنطقة على خريطة الأسعار</button> <button type="button" class="linkbtn" id="to-log">افتح متابعة الطلبات</button></p>
-  <div class="stepnav"><button type="button" class="btn primary" id="print">اطبع التقرير أو احفظه PDF</button><button type="button" class="btn" id="copy-report">انسخ ملخص التقرير</button><button type="button" class="btn" id="new-val">قيّم عقارًا جديدًا</button></div>`;
+  <p class="small after noprint"><button type="button" class="linkbtn" id="to-map">شاهد المنطقة على خريطة الأسعار</button></p>
+  <div class="stepnav"><button type="button" class="btn primary" id="print">اطبع التقرير أو احفظه PDF</button><button type="button" class="btn" id="copy-report">انسخ ملخص التقرير</button>${S.role === 'appraiser' ? '<button type="button" class="btn" id="new-val">قيّم عقارًا جديدًا</button>' : ''}<a class="btn" href="#decisions/${S.decision.id}">ملف الطلب</a></div>`;
 }
 function reportText(v) {
   const real = v.evidence === 'real', d = S.decision;
@@ -490,17 +573,17 @@ function vValuation(root, arg) {
   const stepArg = +arg || 1;
   const step = Math.min(Math.max(1, stepArg || 1), reach()), v = S.result;
   if (stepArg > step) history.replaceState(null, '', '#valuation' + (step > 1 ? '/' + step : ''));
-  root.innerHTML = reviewBar() + stepperHTML(step) + (step === 1 ? `<div class="panel" id="form-panel">${adBox()}<div id="form-host">${formHTML()}</div></div>` : `<div class="stack" id="result-host">${step === 2 ? estimateHTML(v) : step === 3 ? compareHTML(v) : step === 4 ? decisionHTML(v) : finishHTML(v)}</div>`);
+  root.innerHTML = reviewBar() + backBar() + stepperHTML(step) + (step === 1 ? `<div class="panel" id="form-panel">${adBox()}<div id="form-host">${formHTML()}</div></div>` : `<div class="stack" id="result-host">${step === 2 ? estimateHTML(v) : step === 3 ? compareHTML(v) : sendHTML(v)}</div>`);
   const sp = $('.stepper', root), on = $('.stepper .on', root); if (on && sp.scrollWidth > sp.clientWidth) on.scrollIntoView({ inline: 'center', block: 'nearest' });
   root.addEventListener('click', ev => { const b = ev.target.closest('[data-step]'); if (b && !b.disabled) go(+b.dataset.step); });
   root.addEventListener('click', ev => {
     const id = ev.target.id; if (id !== 'rv-save' && id !== 'rv-cancel') return;
     const key = S.review, d = E.state.decisions.find(x => x.id === key);
-    if (id === 'rv-save' && d && d.objection && d.objection.status === 'open') { d.objection.re = { estimate: v.market.value, summary: v.summary, changes: formChanges(d.form, S.form), form: JSON.parse(JSON.stringify(S.form)) }; d.objection.fresh = true; E.log('إعادة حساب بعد اعتراض', `${E.reqName(key)}: ${money(v.market.value)}`, USER); saveLocal(); }
+    if (id === 'rv-save' && d && d.objection && d.objection.status === 'open') { d.objection.re = { estimate: v.market.value, summary: v.summary, changes: formChanges(d.form, S.form), form: JSON.parse(JSON.stringify(S.form)) }; d.objection.fresh = true; E.log('إعادة حساب بعد اعتراض', `${E.reqName(key)}: ${money(v.market.value)}`, USER()); saveLocal(); }
     newValuation(); location.hash = 'decisions/' + key;
   });
   if (step === 1) { wireForm(); wireAd(); return; }
-  if (v.ok && step < 5 && !S.decision && !S.review) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.id = 'req-save'; b.textContent = 'احفظ الطلب وأكمل لاحقًا'; $('.stepnav', root).append(b); }
+  if (v.ok && !S.review) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.id = 'req-save'; b.textContent = 'احفظ الطلب وأكمل لاحقًا'; $('.stepnav', root).append(b); }
   root.addEventListener('change', ev => {
     const k = ev.target.dataset.doc, ins = ev.target.closest('#inspect'); if (!k && !ins) return;
     if (k) { S.req.docs[k] = ev.target.checked; const n = docsDone(); $('#docs-n').textContent = `${n[0]} من ${n[1]}`; } else readInspect();
@@ -508,31 +591,17 @@ function vValuation(root, arg) {
   });
   root.addEventListener('change', ev => { if (ev.target.id === 'pm-month') { S.pm = ev.target.value; render(); const r = $('#pm-month'); if (r) r.focus(); } });
   root.addEventListener('click', ev => { const b = ev.target.closest('[data-seg="pmode"] button'); if (!b) return; const M = oldMonths(v); S.pm = b.dataset.v === 'old' ? M.find(m => (PREV && m === ymOf(PREV.real.stats.dateMax)) || E.oldMarket(v).some(p => p.month === m)) || M[0] || '' : ''; render(); const r = $(`[data-seg="pmode"] [data-v="${b.dataset.v}"]`); if (r) r.focus(); });
-  root.addEventListener('input', ev => { if (ev.target.id !== 'd-approved') return; const x = +ev.target.value; $('#d-diff').textContent = x > 0 ? `${n0(x)} جنيه، ${vsEst(x, v.market.value)}` : ''; $('#d-save').textContent = 'سجّل القرار وأصدر التقرير'; });
-  root.addEventListener('change', ev => { if (ev.target.name === 'dmode') { S.dby = $('#d-by').value; S.dmode = ev.target.value; render(); const r = $(`[name="dmode"][value="${S.dmode}"]`); if (r) r.focus(); } });
+  root.addEventListener('input', ev => { if (ev.target.id === 's-by') { S.sby = ev.target.value; $('#s-err').hidden = true; } else if (ev.target.id === 's-note') S.note = ev.target.value; });
   root.addEventListener('click', ev => {
     const fc = ev.target.closest('[data-focus]'), id = ev.target.id;
     if (fc) { S.focus = fc.dataset.focus; go(1); return; }
     if (ev.target.closest('[data-rentmap]')) { Object.assign(S.map, { type: 'residential', kind: 'rent', gov: v.district.gov || E.D[v.district.id].gov, city: v.district.id, place: '', rplace: v.rent.where !== E.D[v.district.id].ar ? v.rent.where : '' }); return; }
     const nd = ev.target.closest('[data-need]'); if (nd) { S.refOpen = nd.dataset.need; location.hash = 'sources/refs'; return; }
-    if (id === 'd-save') {
-      const ref = refOf(v), far = ref && ref.ok && ref.outside, edit = S.dmode === 'edit', approved = edit ? +$('#d-approved').value : v.market.value, reason = edit ? $('#d-reason').value : KEEP, notes = $('#d-notes').value.trim(), who = $('#d-by').value.trim().replace(/\s+/g, ' '), err = $('#d-err');
-      const far10 = edit && approved > 0 && (approved < v.market.low * .9999 || approved > v.market.high * 1.0001);
-      const bad = !(approved > 0) ? 'أدخل القيمة المعتمدة كرقم أكبر من صفر.' : edit && approved === Math.round(sig3(v.market.value)) ? 'القيمة المكتوبة هي التقدير نفسه. غيّرها، أو اختر «اعتماد التقدير كما هو».' : edit && !reason ? 'اختر سبب التعديل.' : edit && reason === REASONS[3] && !notes ? 'اكتب سبب التعديل في خانة الملاحظات.' : far && !notes ? 'اكتب سبب القرار، لأن القيمة المرجعية خارج النطاق المرجّح.' : who.length < 2 ? 'أدخل اسم عضو اللجنة الذي أخذ القرار.' : '';
-      if (bad) { err.textContent = bad; err.hidden = false; $(bad.startsWith('أدخل اسم') ? '#d-by' : bad.startsWith('اختر سبب') ? '#d-reason' : bad.startsWith('اكتب') ? '#d-notes' : '#d-approved').focus(); return; }
-      if (far10 && S.dsure !== approved) { S.dsure = approved; err.textContent = `${n0(approved)} جنيه ${vsEst(approved, v.market.value).replace('التقدير', 'تقدير النظام')}، وخارج نطاقه (من ${short(v.market.low)} إلى ${short(v.market.high)}). راجع عدد الأصفار. لو القيمة صحيحة، اضغط الزر مرة أخرى.`; err.hidden = false; $('#d-save').textContent = 'القيمة صحيحة، سجّل القرار'; $('#d-approved').focus(); return; }
-      S.dsure = null; S.refSnap = ref; const q = saveReq();
-      S.dby = ''; S.decision = E.addDecision({ by: who, recordedBy: USER, reference: ref && ref.ok ? Math.round(ref.value) : null, type: v.type, districtId: v.district.id, summary: v.summary, estimate: v.market.value, approved, reason: edit && reason === REASONS[3] ? notes : reason, notes: edit && reason === REASONS[3] ? '' : notes, form: JSON.parse(JSON.stringify(S.form)), user: true });
-      E.linkDecision(q.id, S.decision); saveLocal(); toast(`سُجّل القرار في «متابعة الطلبات»، ${E.reqName(q.id)}.`); go(5);
+    if (id === 'send') {
+      const q = saveReq(), r = E.sendRequest(q.id, { by: $('#s-by').value, note: $('#s-note').value }); saveLocal();
+      if (!r.ok) { const e = $('#s-err'); e.textContent = r.error; e.hidden = false; $('#s-by').focus(); return; }
+      toast(`أُرسل ${E.reqName(q.id)} إلى اللجنة.`); newValuation(); location.hash = 'decisions/' + q.id;
     } else if (id === 'req-save') { const q = saveReq(); saveLocal(); toast(`حُفظ ${E.reqName(q.id)}. أكمله من هنا في أي وقت.`); newValuation(); location.hash = 'decisions'; }
-    else if (id === 'print') window.print();
-    else if (id === 'to-map') { vMap.focus(v); location.hash = 'price-map'; }
-    else if (id === 'to-log') location.hash = 'decisions';
-    else if (id === 'new-val') { newValuation(); go(1); }
-    else if (id === 'copy-report') {
-      const text = reportText(v), fb = () => { $('#report-fallback').hidden = false; $('#report-text').value = text; };
-      try { navigator.clipboard.writeText(text).then(() => toast('نُسخ ملخص التقرير.'), fb); } catch (e) { fb(); }
-    }
   });
 }
 function wireForm() {
@@ -556,7 +625,7 @@ function wireForm() {
         if (fin == null) { st.textContent = 'لم يتمكن النموذج من تحديد مستوى التشطيب من هذه الصورة. ' + String(j.notes || '').slice(0, 160); return; }
         if (fs) fs.value = String(E.TYPES[S.form.type].real ? fin : Math.min(fin, fs.options.length - 1));
         st.textContent = `اقتراح من تحليل الصورة: ${E.FINISH[fin]}. ${String(j.notes || '').slice(0, 160)} راجِع الاقتراح قبل الحساب.`; dirty();
-        E.log('تحليل صورة معاينة', `اقتراح مستوى التشطيب: ${E.FINISH[fin]}`, USER);
+        E.log('تحليل صورة معاينة', `اقتراح مستوى التشطيب: ${E.FINISH[fin]}`, USER());
       } catch (e) { st.textContent = 'تعذّر تحليل الصورة الآن. اختر مستوى التشطيب يدويًا أو أعد المحاولة لاحقًا.'; }
     }
   });
@@ -779,60 +848,83 @@ function vApi(root) {
 }
 
 /* ==================== الرئيسية: من أين تبدأ، وماذا في كل شاشة ==================== */
+/* ما ينتظر كل صفة الآن. القائمة والرئيسية والعدد في القائمة الجانبية من هنا */
+const WAIT = { appraiser: x => x.status === 'draft' || x.status === 'back' || x.status === 'objection' && !x.d.objection.re, committee: x => x.status === 'sent' || x.status === 'objection', admin: () => false };
+const waiting = () => E.workList(S.role === 'committee').filter(WAIT[S.role]);
+const reqHref = x => '#decisions/' + (x.decisionId || x.id);
+function todoHTML() {
+  const L = waiting(), com = S.role === 'committee', nRev = E.refRows().filter(r => r.status === 'review').length, nMiss = E.refRows().filter(r => r.status === 'missing' && !r.optional).length;
+  if (S.role === 'admin') return `<div class="panel" id="home-todo"><div class="phead"><h2>${nMiss ? `أرقام ناقصة: ${n0(nMiss)}` : 'لا توجد أرقام ناقصة'}</h2><span class="sub">بدونها لا تظهر القيمة المرجعية للعقار.</span></div><div class="actions"><a class="btn primary" href="#sources">${nMiss ? 'أضف الأرقام الناقصة' : 'افتح الأرقام'}</a></div></div>`;
+  if (!L.length && !com) return '';
+  return `<div class="panel" id="home-todo"><div class="phead"><h2>${com ? (L.length ? `طلبات تنتظر قرارك (${L.length})` : 'لا توجد طلبات تنتظر قرارك') : `طلبات تنتظرك (${L.length})`}</h2></div>
+    ${L.length ? `<ul class="hlinks">${L.slice(0, 3).map(x => `<li><a href="${reqHref(x)}"><span><b>${E.reqName(x.id)}: ${esc(x.summary)}</b><small>${x.statusAr} · التقدير ${short(x.estimate)}${x.missing.length ? ' · ناقص مستندات' : ''}</small></span></a></li>`).join('')}</ul>${L.length > 3 ? '<div class="actions" style="margin-top:10px"><a class="btn" href="#decisions">كل الطلبات</a></div>' : ''}` : '<p class="muted">يظهر هنا كل طلب يرسله المقيّم.</p>'}
+    ${com && nRev ? `<p class="note"><a href="#sources">أرقام مرجعية تنتظر اعتماد اللجنة: ${n0(nRev)}</a></p>` : ''}</div>`;
+}
 function vHome(root) {
-  const v = S.result, open = v && v.ok && !S.dirty && !S.decision;
-  const row = k => { const p = PAGES[k]; return `<li><a href="#${k}">${navIcon(p.icon)}<span><b>${p.title}</b><small>${p.nav}</small></span></a></li>`; };
-  root.innerHTML = `
-  <div class="panel" id="home-start"><div class="phead"><h2>قيّم عقارًا في خمس خطوات</h2></div>
+  const v = S.result, open = v && v.ok && !S.dirty && !S.decision, ap = S.role === 'appraiser';
+  const row = k => { const p = PAGES[k]; return `<li><a href="#${k}">${navIcon(p.icon)}<span><b>${P_AR(k, 'title')}</b><small>${P_AR(k, 'nav')}</small></span></a></li>`; };
+  root.innerHTML = `${todoHTML()}
+  ${!ap ? '' : `<div class="panel" id="home-start"><div class="phead"><h2>قيّم عقارًا في أربع خطوات</h2></div>
     <ol class="hsteps">${STEPS.map((s, i) => `<li><span class="num">${i + 1}</span><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>
-    <div class="actions" style="margin-top:16px">${open ? `<button type="button" class="btn primary" id="home-go" data-n="${reach()}">أكمل التقييم المفتوح</button><button type="button" class="btn" id="home-new">ابدأ تقييمًا جديدًا</button><span class="small muted">${subjectLine(v)}</span>` : '<button type="button" class="btn primary" id="home-new">ابدأ تقييم عقار</button>'}</div></div>
-  <div class="panel" id="home-pages"><div class="phead"><h2>باقي الصفحات</h2></div><ul class="hlinks two">${NAV_GROUPS.map(g => g.pages.filter(k => k !== 'valuation').map(row).join('')).join('')}</ul></div>
+    <div class="actions" style="margin-top:16px">${open ? `<button type="button" class="btn primary" id="home-go" data-n="${reach()}">أكمل التقييم المفتوح</button><button type="button" class="btn" id="home-new">ابدأ تقييمًا جديدًا</button><span class="small muted">${subjectLine(v)}</span>` : '<button type="button" class="btn primary" id="home-new">ابدأ تقييم عقار</button>'}</div></div>`}
+  <div class="panel" id="home-pages"><div class="phead"><h2>${ap ? 'باقي الصفحات' : 'صفحاتك'}</h2></div><ul class="hlinks two">${ROLES[S.role].pages.filter(k => k !== 'valuation').map(row).join('')}</ul></div>
   <div class="panel" id="home-data"><div class="phead"><h2>قبل أن تعتمد على الأرقام</h2></div>
     <ul class="plainlist dots"><li><b>السكني:</b> ${n0(RS.clean)} إعلان بيع فعلي، آخر رصد ${fdate(RS.dateMax)}. أسعار عرض، لا أسعار بيع تمت.</li>
       <li><b>الأراضي:</b> ${n0(E.stats.byType.land.sale)} سعرًا رسميًا منشورًا في 2026. ليست عقود بيع بين أفراد.</li>
       <li><b>التجاري والصناعي والفندقي:</b> أرقام تجريبية، ليست أسعار سوق.</li></ul></div>
   <details class="panel fold" id="home-ai"><summary><h2>أين يعمل الذكاء الاصطناعي، وأين يقرر الإنسان؟</h2></summary><p class="small muted" style="margin-bottom:10px">نموذج تعلّم آلي تدرّب على ${n0(RS.clean)} إعلان بيع سكني.</p>
     <div class="grid2 even"><section><h3 class="h3">النموذج يقترح</h3><ul class="plainlist dots"><li><b>يتوقع السعر:</b> رقم لعقارك يدخل في القيمة السوقية.</li><li><b>يعدّل الفروق:</b> يحسب أثر فرق المساحة والمكان والتشطيب بين عقارك والعقارات المشابهة.</li><li><b>يحدد النطاق:</b> أقل وأعلى قيمة مرجّحة، من أخطائه في الاختبار.</li></ul></section>
-      <section><h3 class="h3">الإنسان يقرر</h3><ul class="plainlist dots"><li><b>المقيّم</b> يدخل بيانات العقار ويراجع الإعلانات.</li><li><b>اللجنة</b> تعتمد القيمة أو تعدّلها وتكتب السبب.</li><li><b>قرار اللجنة</b> يخص هذا العقار وحده، ولا يغيّر تقدير غيره.</li></ul></section></div></details>`;
+      <section><h3 class="h3">الإنسان يقرر</h3><ul class="plainlist dots"><li><b>المقيّم</b> يدخل بيانات العقار ويراجع الإعلانات ويرسل الطلب.</li><li><b>اللجنة</b> تعتمد القيمة، أو تعدّلها بسبب مكتوب، أو تعيد الطلب للمقيّم.</li><li><b>قرار اللجنة</b> يخص هذا العقار وحده، ولا يغيّر تقدير غيره.</li></ul></section></div></details>`;
   root.addEventListener('click', ev => { if (ev.target.id === 'home-go') go(+ev.target.dataset.n); else if (ev.target.id === 'home-new') { newValuation(); go(1); } });
 }
 
 /* ---------- الشاشات: الاسم والوصف مكتوبان هنا مرة واحدة، وتأخذهما القائمة والرئيسية ورأس الشاشة ---------- */
 /* كل شاشة كبيرة في ملف مستقل، وتأخذ ما تحتاجه من هنا */
-const CTX = { E, S, RS, DS, USER, IVS_URL, ptSrc, $, $$, esc, n0, n0s, sig3, trim, short, money, pct, fdate, ftime, fmonth, ICON, pill, seg, evTag, EV, EV_KEY, TYPE_OPTS, KIND_OPTS, srcLink, refPill, refDate, refVal, refSrc, refOf, compute, inputOf, AI, askJson, aiHints, PREV, ADS_LS, uploaded: up, go, saveLocal, toast, showTip, hideTip, render, newValuation, FORM0, DEF, rentName, vsEst };
+const CTX = { E, S, RS, DS, USER, IVS_URL, ptSrc, $, $$, esc, n0, n0s, sig3, trim, short, money, pct, fdate, ftime, fmonth, ICON, pill, seg, evTag, EV, EV_KEY, TYPE_OPTS, KIND_OPTS, srcLink, refPill, refDate, refVal, refSrc, refOf, compute, inputOf, AI, askJson, aiHints, PREV, ADS_LS, uploaded: up, go, saveLocal, toast, showTip, hideTip, render, newValuation, FORM0, DEF, rentName, vsEst, WAIT, reqHref, vCase, vReport };
 const vSources = window.MuqayyimPages.sources(CTX), vMap = window.MuqayyimPages.map(CTX), vDecisions = window.MuqayyimPages.decisions(CTX);
 const PAGES = {
   home: { title: 'الرئيسية', nav: 'من أين تبدأ', desc: 'التقدير استرشادي، والقيمة النهائية تعتمدها اللجنة.', icon: 'M4 11 12 4l8 7M6 10v10h12V10', fn: vHome },
-  valuation: { title: 'تقييم عقار', nav: 'أدخل عقارًا واعرف قيمته', desc: 'خمس خطوات بالترتيب. كل خطوة تُفتح بعد إكمال التي قبلها.', icon: 'M4 20V9l8-5 8 5v11M9 20v-6h6v6', fn: vValuation },
-  decisions: { title: 'متابعة الطلبات', nav: 'أين وصل كل عقار قيّمته', desc: 'كل عقار قيّمته وحفظته: أين وصل، وما الخطوة التالية.', what: 'كل عقار حفظته: ما ينقصه، وقرار اللجنة فيه، وملفه للطباعة.', when: 'تبدأ يومك، أو تريد إكمال طلب محفوظ، أو وصلك اعتراض.', icon: 'M7 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 12l2 2 4-4', fn: vDecisions },
+  valuation: { title: 'تقييم عقار', nav: 'أدخل عقارًا واعرف قيمته', desc: 'أربع خطوات بالترتيب. كل خطوة تُفتح بعد إكمال التي قبلها.', icon: 'M4 20V9l8-5 8 5v11M9 20v-6h6v6', fn: vValuation },
+  decisions: { title: 'متابعة الطلبات', nav: 'أين وصل كل عقار قيّمته', desc: 'كل عقار قيّمته وحفظته: أين وصل، وما الخطوة التالية.',
+    committee: { title: 'طلبات اللجنة', nav: 'طلبات المقيّمين والاعتراضات', desc: 'راجع كل طلب أرسله المقيّم، ثم اعتمده أو عدّله أو أعده إليه.' },
+    admin: { title: 'الطلبات وسجل النظام', nav: 'كل الطلبات، ومن فعل ماذا', desc: 'للاطلاع: كل الطلبات، وسجل كل ما حدث في النظام.' }, what: 'كل عقار حفظته: ما ينقصه، وقرار اللجنة فيه، وملفه للطباعة.', when: 'تبدأ يومك، أو تريد إكمال طلب محفوظ، أو وصلك اعتراض.', icon: 'M7 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 12l2 2 4-4', fn: vDecisions },
   'price-map': { title: 'خريطة الأسعار', nav: 'الأسعار بالمحافظة والمدينة والحي', desc: 'اختر المحافظة، ثم المدينة، ثم الحي، لترى سعر المتر.', icon: 'M9 4 3.5 6.5v13L9 17l6 3 5.5-2.5v-13L15 7zM9 4v13M15 7v13', fn: vMap },
   sources: { title: 'إدخال الأرقام واعتمادها', nav: 'سعر الأرض وتكلفة البناء وغيرها', desc: 'مسؤول النظام يضيف كل رقم من مصدره، وعضو من اللجنة يعتمده. المقيّم لا يحتاج هذه الصفحة عادةً.', icon: 'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3', fn: vSources },
   accuracy: { title: 'دقة التقدير', nav: 'هل أعتمد على الرقم؟', desc: 'جرّبنا النظام على عقارات نعرف سعرها المعلن. هنا النتيجة.', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 12v.1', fn: vAccuracy },
   api: { title: 'الربط مع الأنظمة', nav: 'للفريق التقني فقط', desc: 'للفريق التقني: ربط مُقيِّم بأنظمة الجهة الأخرى.', icon: 'm8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16', fn: vApi }
 };
-const NAV_GROUPS = [{ ar: 'للمقيّم واللجنة', pages: ['valuation', 'decisions', 'price-map'] }, { ar: 'لمسؤول النظام', pages: ['sources', 'accuracy', 'api'] }];
+const P_AR = (k, f) => (PAGES[k][S.role] || PAGES[k])[f] || PAGES[k][f];   // الشاشة نفسها قد يختلف اسمها حسب الصفة
 const navIcon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const navHTML = () => { const a = k => `<a href="#${k}">${navIcon(PAGES[k].icon)}<span><b>${PAGES[k].title}</b><small>${PAGES[k].nav}</small></span></a>`; return a('home') + NAV_GROUPS.map(g => `<span class="ngrp">${g.ar}</span>${g.pages.map(a).join('')}`).join(''); };
+const navHTML = () => { const n = waiting().length; return ['home'].concat(ROLES[S.role].pages).map(k => `<a href="#${k}">${navIcon(PAGES[k].icon)}<span><b>${P_AR(k, 'title')}</b><small>${P_AR(k, 'nav')}</small></span>${k === 'decisions' && n ? `<em class="nbadge" aria-label="${n} تنتظرك">${n}</em>` : ''}</a>`).join(''); };
+/* التبديل بين الصفات. stay: يبقى في الشاشة نفسها بصفة من يملكها */
+function setRole(x, stay) { S.role = x; S.dby = ''; try { localStorage.setItem(ROLE_LS, x); } catch (e) { /* لا شيء */ } $('#role').value = x; if (stay || location.hash === '#home' || !location.hash) render(); else location.hash = 'home'; }
+function vWrongRole(root, key) {
+  const to = OWNED[key][0];
+  root.innerHTML = `<div class="empty" id="wrong-role"><h2>هذه الشاشة لـ${ROLES[to].ar.replace(/^ال/, 'ل')}</h2><p>أنت تعمل الآن بصفة «${ROLES[S.role].ar}».</p><div class="actions" style="margin-top:14px">${ROLE_BTN(to, `انتقل إلى صفة «${ROLES[to].ar}»`, ' primary')}<a class="btn" href="#home">الرئيسية</a></div></div>`;
+}
 const OLD = { overview: 'sources', 'market-data': 'sources', reference: 'sources/refs', alerts: 'home' };   // روابط النسخ السابقة
 const SEG = {
   mtype: v => { S.map.type = v; }, mkind: v => { S.map.kind = v; }, mcls: v => { S.map.cls = v; }
 };
-let current = null;
+let current = null, navNow = '';
 function render() {
   let h = (location.hash || '').slice(1).split('/'); if (OLD[h[0]]) { history.replaceState(null, '', '#' + OLD[h[0]]); h = OLD[h[0]].split('/'); }
   const key = PAGES[h[0]] ? h[0] : 'home', at = key + '/' + (h[1] || '') + (h[2] ? '/' + h[2] : ''), P = PAGES[key];
   const old = $('#view'), root = old.cloneNode(false); old.replaceWith(root);   // عنصر جديد حتى لا تتراكم معالجات الأحداث
-  $('#page-title').textContent = P.title; $('#page-desc').textContent = P.desc;
+  const wrong = OWNED[key] && !OWNED[key].includes(S.role); useSlot(key === 'decisions' && h[1] && (h[1][0] === 'T' || h[2] === 'report') ? 'case' : 'val');
+  const nh = navHTML(); if (nh !== navNow) $('#nav').innerHTML = navNow = nh; $('#page-title').textContent = P_AR(key, 'title'); $('#page-desc').textContent = P_AR(key, 'desc');
   $$('#nav a').forEach(a => { if (a.getAttribute('href') === '#' + key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   root.addEventListener('click', ev => { const b = ev.target.closest('[data-seg] button'); if (!b) return; const name = b.parentNode.dataset.seg; if (SEG[name]) { SEG[name](b.dataset.v); render(); } });
   if (at !== 'sources/refs') S.refOpen = null;
-  hideTip(); P.fn(root, h[1], h[2]);
+  hideTip(); if (wrong) vWrongRole(root, key); else P.fn(root, h[1], h[2]);
   if (current !== at) { $('#main').scrollTop = 0; if (current && innerWidth <= 760) scrollTo(0, 0); current = at; }
 }
 // المطوي لا يُطبع، فتُفتح أقسام التقرير وملف الأدلة قبل الطباعة ثم ترجع كما كانت
 let shut = []; addEventListener('beforeprint', () => { shut = $$('.report details:not([open])'); shut.forEach(x => { x.open = true; }); }); addEventListener('afterprint', () => { shut.forEach(x => { x.open = false; }); shut = []; });
 $('#snap').textContent = fdate(RS.dateMax);
-$('#nav').innerHTML = navHTML();
+$('#role').innerHTML = Object.keys(ROLES).map(k => `<option value="${k}"${k === S.role ? ' selected' : ''}>${ROLES[k].ar}</option>`).join('');
+$('#role').addEventListener('change', ev => setRole(ev.target.value));
+$('#main').addEventListener('click', ev => { const b = ev.target.closest('[data-role]'); if (b) setRole(b.dataset.role, true); });
 const rail = $('.rail'), mb = $('#menu-btn'), menu = on => { rail.classList.toggle('open', on); mb.setAttribute('aria-expanded', on); };
 mb.addEventListener('click', () => menu(!rail.classList.contains('open')));
 $('#nav').addEventListener('click', () => menu(false));

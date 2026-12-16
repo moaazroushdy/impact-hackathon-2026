@@ -288,10 +288,10 @@ function vRefs(root) {
     else if (b.id === 'rev-all') { const n = root.querySelectorAll('.t-rev tbody tr:not([hidden])').length; revAll = true; vRefs(root); focus(`.t-rev tbody tr:nth-child(${n + 1}) [data-approve]`); }
     else if (b.dataset.ref) { keep(); open(b.dataset.ref); }
     else if (b.dataset.approve) { S.refOpen = null; saved = null; approving = b.dataset.approve; vRefs(root)(); }
-    else if (b.dataset.unapprove) { const k = b.dataset.unapprove; E.unapproveRef(k); E.log('إعادة رقم مرجعي للمراجعة', all.find(r => r.key === k).need, USER); saveLocal(); vRefs(root); filterBtn(); toast(`رجع الرقم إلى «${WAIT}».`); }
+    else if (b.dataset.unapprove) { const k = b.dataset.unapprove; E.unapproveRef(k); E.log('إعادة رقم مرجعي للمراجعة', all.find(r => r.key === k).need, USER()); saveLocal(); vRefs(root); filterBtn(); toast(`رجع الرقم إلى «${WAIT}».`); }
     else if (b.parentNode.dataset.seg === 'refstat') { saved = null; tab(b.dataset.v); }
     else if (b.hasAttribute('data-ref-close')) { delete drafts[S.refOpen]; close(); }
-    else if (b.dataset.refReset) { const k = b.dataset.refReset; delete drafts[k]; E.resetRef(k); afterRef(k); E.log('مسح رقم مرجعي', E.refAt(k).need, USER); const x = E.refRows().find(r => r.key === k); saveLocal(); tab(x ? x.status : 'review'); toast('رجع البند إلى حالته الأصلية.'); }
+    else if (b.dataset.refReset) { const k = b.dataset.refReset; delete drafts[k]; E.resetRef(k); afterRef(k); E.log('مسح رقم مرجعي', E.refAt(k).need, USER()); const x = E.refRows().find(r => r.key === k); saveLocal(); tab(x ? x.status : 'review'); toast('رجع البند إلى حالته الأصلية.'); }
     else if (b.id === 'ref-back') go(2);
   };
   root.onsubmit = ev => {
@@ -369,7 +369,7 @@ function vPaste(root, k) {
     lastUser = by; pasteOut = Object.assign({ k }, PASTE[k].add(t, by)); done();
   });
   root.addEventListener('change', ev => { if (ev.target.id !== 'p-file' || !ev.target.files[0]) return; const f = new FileReader(); f.onload = () => { $('#p-text', root).value = f.result; }; f.readAsText(ev.target.files[0]); });
-  root.addEventListener('click', ev => { if (ev.target.id !== 'p-clear') return; E.state[k === 'rents' ? 'contracts' : 'monthly'].length = 0; E.log(k === 'rents' ? 'مسح عقود الإيجار المضافة' : 'مسح الأسعار الشهرية المضافة', '', lastUser || USER); pasteOut = null; done(); toast('مُسحت البيانات التي أضفتها.'); });
+  root.addEventListener('click', ev => { if (ev.target.id !== 'p-clear') return; E.state[k === 'rents' ? 'contracts' : 'monthly'].length = 0; E.log(k === 'rents' ? 'مسح عقود الإيجار المضافة' : 'مسح الأسعار الشهرية المضافة', '', lastUser || USER()); pasteOut = null; done(); toast('مُسحت البيانات التي أضفتها.'); });
 }
 
 /* ==================== مواد البناء: نشرة كل شهر، وأثرها على تكلفة البناء ==================== */
@@ -488,7 +488,8 @@ function demoHTML() {
 function vSources(root, tab) {
   approving = null; root.innerHTML = '<div class="stack srcpage" id="src-in"></div>';
   const box = $('#src-in', root); let show = null;
-  pasteOut = null; if (tab === 'ads') vAds(box); else if (PASTE[tab]) vPaste(box, tab); else if (tab === 'materials') vMaterials(box); else if (tab === 'published') box.innerHTML = publishedHTML(); else if (tab === 'demo') box.innerHTML = demoHTML(); else { refStat = toReview ? 'review' : null; toReview = revAll = false; F = null; saved = null; show = vRefs(box); }
+  pasteOut = null; if (tab === 'ads') vAds(box); else if (PASTE[tab]) vPaste(box, tab); else if (tab === 'materials') vMaterials(box); else if (tab === 'published') box.innerHTML = publishedHTML(); else if (tab === 'demo') box.innerHTML = demoHTML(); else { refStat = toReview || S.role === 'committee' ? 'review' : null;   // اللجنة تبدأ بما ينتظر اعتمادها
+    toReview = revAll = false; F = null; saved = null; show = vRefs(box); }
   root.addEventListener('click', ev => {
     const a = ev.target.closest('a[href^="#sources"]'); if (!a) return; toReview = a.hasAttribute('data-to-review');
     moveFocus = true; if (a.dataset.openRef) S.refOpen = a.dataset.openRef; if (a.getAttribute('href') === location.hash) { ev.preventDefault(); render(); }

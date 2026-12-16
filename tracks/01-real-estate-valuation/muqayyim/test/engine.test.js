@@ -226,4 +226,11 @@ assert.strictEqual(e.handle('POST', '/api/v1/accuracy-tests', {}, { table: '' })
   assert.strictEqual(e2.outcomeAr({ approved: 1, estimate: 1 }), 'اللجنة وافقت على التقدير');
   { const b = { property: { type: 'land', districtId: 'roc', units: 2000, f: { usage: 1 } }, approved: 7e6 }; assert.ok(e2.handle('POST', '/api/v1/decisions', {}, b).status === 400 && e2.handle('POST', '/api/v1/decisions', {}, Object.assign({ by: 'لجنة التقييم' }, b)).status === 201); }
 }
+// فصل الأدوار: المقيّم يرسل، واللجنة تقرر أو تعيد، ومن يقرر غير من قيّم
+{ const w = createEngine(), q = w.saveRequest({ type: 'residential', districtId: 'rnc', summary: 'شقة', estimate: 1e6, docs: {}, user: true }, 'سلمى'), st = () => w.workList()[0].status, dec = { type: 'residential', districtId: 'rnc', summary: 'شقة', estimate: 1e6, approved: 9e5, reason: 'اختبار', by: 'منار' };
+  assert.ok(st() === 'draft' && !w.decideRequest(q.id, dec).ok && !w.sendRequest(q.id, { by: '' }).ok && w.sendRequest(q.id, { by: 'سلمى', note: 'ملاحظة' }).ok && st() === 'sent' && !w.sendRequest(q.id, { by: 'سلمى' }).ok);
+  w.saveRequest({ id: q.id, type: 'residential', districtId: 'rnc', summary: 'شقة', estimate: 5e6, docs: {} }, 'سلمى'); assert.strictEqual(q.estimate, 1e6, 'لا تعديل والطلب عند اللجنة');
+  assert.ok(w.returnRequest(q.id, { by: 'منار', why: '' }).field === 'why' && w.returnRequest(q.id, { by: 'سلمي', why: 'أرفق الصور' }).field === 'by' && w.returnRequest(q.id, { by: 'منار', why: 'أرفق الصور' }).ok && st() === 'back' && q.back.why === 'أرفق الصور');
+  assert.ok(w.sendRequest(q.id, { by: 'سلمى' }).ok && q.back === null && w.decideRequest(q.id, Object.assign({}, dec, { by: 'سلمى' })).field === 'by' && w.state.decisions.length === 0 && w.decideRequest(q.id, dec).ok && st() === 'decided' && !w.returnRequest(q.id, { by: 'منار', why: 'أرفق الصور' }).ok);
+  const w2 = createEngine(); w2.saveRequest(JSON.parse(JSON.stringify(Object.assign({}, q, { decisionId: null })))); assert.ok(w2.workList()[0].status === 'sent' && w2.handle('GET', '/api/v1/requests', {}).json.requests[0].sentAt, 'الإرسال يبقى بعد إعادة الفتح'); }
 console.log('decisions', e.state.decisions.length, 'audit', e.state.audit.length, 'total ms', Date.now() - t0, '\nALL OK');

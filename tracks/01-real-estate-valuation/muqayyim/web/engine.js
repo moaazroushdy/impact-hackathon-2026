@@ -542,17 +542,37 @@ function createEngine(opts) {
   const qualityDeals = items => { const d = items.filter(x => x.ok && x.basis === 'deal'), T = {}; d.forEach(x => { (T[x.input.type] = T[x.input.type] || []).push({ est: x.est, value: x.value }); }); return Object.keys(T).map(t => Object.assign({ type: t, ar: TYPES[t].ar }, qualityOf(T[t]))); };
 
   /* ---------- الطلبات: قائمة شغل ومتابعة حالة ---------- */
-  const REQ_ST = { docs: 'ناقص مستندات', committee: 'ينتظر قرار اللجنة', decided: 'صدر قرار اللجنة', objection: 'اعتراض قيد المراجعة', final: 'قرار نهائي بعد اعتراض' };
+  const REQ_ST = { draft: 'لم يُرسل إلى اللجنة بعد', back: 'أعادته اللجنة للمقيّم', sent: 'ينتظر قرار اللجنة', decided: 'صدر قرار اللجنة', objection: 'اعتراض قيد المراجعة', final: 'قرار نهائي بعد اعتراض' };
   const docLog = (q, by) => { const L = docsFor(q.type), t = `المستندات: ${L.filter(d => q.docs[d.key]).length} من ${L.length}`, last = q.log[q.log.length - 1], at = new Date().toISOString(); if (last && /^المستندات:/.test(last.t)) Object.assign(last, { at, by, t }); else q.log.push({ at, by, t }); };
   function saveRequest(r, by) {
     let q = r.id && state.requests.find(x => x.id === r.id); const now = new Date().toISOString(), at = r.at || now;
-    if (!q) { q = { id: r.id || nextId('T', state.requests), at, by: by || r.by || 'مقيّم', log: r.log || [{ at, by: by || 'مقيّم', t: 'حُفظ الطلب' }], decisionId: r.decisionId || null, user: !!r.user }; state.requests.unshift(q); }
+    if (q && q.sent) return q;   // الطلب عند اللجنة: لا يتغير حتى تعيده
+    if (!q) { q = { id: r.id || nextId('T', state.requests), at, by: by || r.by || 'مقيّم', log: r.log || [{ at, by: by || 'مقيّم', t: 'حُفظ الطلب' }], decisionId: r.decisionId || null, sent: r.sent || null, back: r.back || null, user: !!r.user }; state.requests.unshift(q); }
     else if (q.estimate && Math.abs(q.estimate / r.estimate - 1) > 5e-4) q.log.push({ at: now, by: by || 'مقيّم', t: 'أُعيد الحساب بعد تعديل البيانات' });
     const had = q.docs ? docsFor(q.type).filter(d => q.docs[d.key]).length : 0;
-    Object.assign(q, { type: r.type, districtId: r.districtId, summary: r.summary, estimate: r.estimate, gap: r.gap || 0, letter: r.letter, form: r.form || null, docs: Object.assign({}, r.docs), inspect: r.inspect || null });
+    Object.assign(q, { type: r.type, districtId: r.districtId, summary: r.summary, estimate: r.estimate, gap: r.gap || 0, letter: r.letter, form: r.form || null, docs: Object.assign({}, r.docs), inspect: r.inspect || null, pm: r.pm || '' });
     if (docsFor(q.type).filter(d => q.docs[d.key]).length !== had && !r.log) docLog(q, by || 'مقيّم');
     if (q.inspect && q.inspect.by && !q.inspected) { q.inspected = true; if (!r.log) q.log.push({ at: now, by: q.inspect.by, t: 'سُجّلت معاينة المبنى' }); }
     return q;
+  }
+  /* المقيّم يرسل، واللجنة تقرر أو تعيد. ومن يقرر غير من قيّم */
+  const reqStep = (id, o, sent) => { const q = state.requests.find(x => x.id === id), no = (error, field) => ({ ok: false, error, field }); return !q ? no('الطلب غير موجود.') : q.decisionId ? no('صدر قرار اللجنة في هذا الطلب.') : sent && !q.sent ? no('الطلب ليس عند اللجنة.') : !sent && q.sent ? no('الطلب عند اللجنة بالفعل.') : { ok: true, q, by: person((o || {}).by), no }; };
+  function sendRequest(id, o) {
+    const s = reqStep(id, o, false); if (!s.ok) return s; if (s.by.length < 2) return s.no('اكتب اسم المقيّم.', 'by');
+    const at = new Date().toISOString(), L = docsFor(s.q.type);
+    s.q.sent = { by: s.by, at, note: String(o.note || '').trim().slice(0, 300) }; s.q.back = null;
+    s.q.log.push({ at, by: s.by, t: `أُرسل إلى اللجنة، والمستندات ${L.filter(d => s.q.docs[d.key]).length} من ${L.length}` }); log('إرسال طلب إلى اللجنة', `${reqName(id)}: ${s.q.summary}`, s.by, at); return { ok: true, request: s.q };
+  }
+  function returnRequest(id, o) {
+    const s = reqStep(id, o, true); if (!s.ok) return s; const why = String(o.why || '').trim().slice(0, 300);
+    if (why.length < 5) return s.no('اكتب المطلوب من المقيّم.', 'why'); if (s.by.length < 2) return s.no('أدخل اسم عضو اللجنة.', 'by'); if (sameName(s.by, s.q.sent.by)) return s.no('من يراجع الطلب غير من قيّم العقار.', 'by');
+    const at = new Date().toISOString(); s.q.back = { by: s.by, at, why }; s.q.sent = null;
+    s.q.log.push({ at, by: s.by, t: 'أعادته اللجنة للمقيّم: ' + why }); log('إعادة طلب إلى المقيّم', `${reqName(id)}: ${why}`, s.by, at); return { ok: true, request: s.q };
+  }
+  function decideRequest(id, dec) {
+    const s = reqStep(id, dec, true); if (!s.ok) return s; if (s.by.length < 2) return s.no('أدخل اسم عضو اللجنة الذي أخذ القرار.', 'by'); if (sameName(s.by, s.q.sent.by)) return s.no('من يقرر غير من قيّم العقار. اكتب اسم عضو اللجنة.', 'by');
+    if (!(dec.approved > 0)) return s.no('أدخل القيمة المعتمدة كرقم أكبر من صفر.', 'approved');
+    const d = addDecision(Object.assign({}, dec, { by: s.by })); linkDecision(id, d); return { ok: true, decision: d };
   }
   const reqOf = d => state.requests.find(x => x.decisionId === d.id) || null;
   const reqName = id => { const q = state.requests.find(x => x.id === id || x.decisionId === id); return q ? 'طلب ' + q.id.slice(1) : 'قرار ' + String(id).slice(1); };   // الرموز T وD داخلية للربط، ولا تظهر للموظف
@@ -569,16 +589,16 @@ function createEngine(opts) {
   const agreed = d => Math.abs((d.first || d).approved / d.estimate - 1) < 5e-4;
   const outcomeAr = d => agreed(d) ? 'اللجنة وافقت على التقدير' : 'اللجنة عدّلت القيمة';
   function linkDecision(reqId, dec) { const q = state.requests.find(x => x.id === reqId); if (q) { q.decisionId = dec.id; q.log.push({ at: dec.at, by: dec.by, t: 'صدر قرار اللجنة' }); } return q; }
-  function workList() {
-    const st = (q, d) => d ? (!d.objection ? 'decided' : d.objection.status === 'open' ? 'objection' : 'final') : docsFor(q.type).some(x => !q.docs[x.key]) ? 'docs' : 'committee';
+  function workList(forCommittee) {   // الترتيب حسب من يفتح القائمة: ما ينتظره هو أولًا
+    const st = (q, d) => d ? (!d.objection ? 'decided' : d.objection.status === 'open' ? 'objection' : 'final') : q.sent ? 'sent' : q.back ? 'back' : 'draft';
     const L = state.requests.map(q => ({ q, d: state.decisions.find(d => d.id === q.decisionId) || null })), used = new Set(L.map(x => x.d && x.d.id)); state.decisions.forEach(d => { if (!used.has(d.id)) L.push({ q: null, d }); });
-    const rank = { objection: 0, committee: 1, docs: 2, decided: 3, final: 4 };
+    const rank = forCommittee ? { objection: 0, sent: 1, back: 2, draft: 3, decided: 4, final: 5 } : { back: 0, objection: 1, draft: 2, sent: 3, decided: 4, final: 5 };
     return L.map(({ q, d }) => { const b = q || d, docs = docsFor(b.type), s = st(q, d); return { id: q ? q.id : d.id, reqId: q && q.id, decisionId: d && d.id, type: b.type, districtId: b.districtId, summary: b.summary, at: b.at, by: b.by, estimate: d ? d.estimate : q.estimate, approved: d ? d.approved : null, status: s, statusAr: s === 'decided' ? outcomeAr(d) : REQ_ST[s], missing: q ? docs.filter(x => !q.docs[x.key]).map(x => x.ar) : [], due: s === 'objection' ? d.objection.due : null, docs: q ? [docs.filter(x => q.docs[x.key]).length, docs.length] : null, watch: !d && q && (q.letter === 'D' ? 'الموثوقية ضعيفة' : q.gap >= .22 ? `فرق ${Math.round(q.gap * 100)}% بين النموذج والعقارات المشابهة` : '') || '', log: q ? q.log : [], d, q }; })
-      .sort((a, b) => rank[a.status] - rank[b.status] || (a.status === 'objection' ? (a.due < b.due ? -1 : 1) : a.status === 'committee' || a.status === 'docs' ? (b.q.letter === 'D') - (a.q.letter === 'D') || b.q.gap - a.q.gap : a.at < b.at ? 1 : -1));
+      .sort((a, b) => rank[a.status] - rank[b.status] || (a.status === 'objection' ? (a.due < b.due ? -1 : 1) : a.status === 'sent' ? (b.q.letter === 'D') - (a.q.letter === 'D') || b.q.gap - a.q.gap : a.at < b.at ? 1 : -1));
   }
   function log(action, detail, by, at) { const e = { id: 'A' + (state.audit.length + 1), at: at || new Date().toISOString(), by: by || 'النظام', action, detail }; state.audit.unshift(e); return e; }
   function addDecision(d) {
-    const dec = { id: /^D\d+$/.test(d.id || '') && !decOf(d.id) ? d.id : nextId('D', state.decisions), at: d.at || new Date().toISOString(), by: d.by || 'مقيّم', recordedBy: d.recordedBy || null, type: d.type, districtId: d.districtId, summary: d.summary || '', rawEstimate: d.rawEstimate, estimate: d.estimate, approved: d.approved, reason: d.reason || '', notes: d.notes || '', reference: d.reference > 0 ? +d.reference : null, form: d.form || null, first: d.first || null, objection: d.objection || null, user: !!d.user };
+    const dec = { id: /^D\d+$/.test(d.id || '') && !decOf(d.id) ? d.id : nextId('D', state.decisions), at: d.at || new Date().toISOString(), by: d.by || 'مقيّم', recordedBy: d.recordedBy || null, type: d.type, districtId: d.districtId, summary: d.summary || '', rawEstimate: d.rawEstimate, estimate: d.estimate, approved: d.approved, reason: d.reason || '', notes: d.notes || '', reference: d.reference > 0 ? +d.reference : null, refSnap: d.refSnap || null, form: d.form || null, first: d.first || null, objection: d.objection || null, user: !!d.user };
     state.decisions.unshift(dec);
     const diff = (dec.approved / dec.estimate - 1) * 100;
     log(Math.abs(diff) < .5 ? 'اعتماد التقدير دون تعديل' : 'اعتماد قيمة معدّلة', `${TYPES[dec.type].ar} — ${D[dec.districtId].ar}: ${Math.round(dec.approved).toLocaleString('en-US')} جنيه (${diff >= 0 ? '+' : ''}${diff.toFixed(1)}% عن التقدير). السبب: ${dec.reason}`, dec.by, dec.at);
@@ -1347,8 +1367,8 @@ function createEngine(opts) {
     if (method === 'GET' && p === '/api/v1/building-materials') return { status: 200, json: { months: matMonths().map(m => ({ month: m.month, source: m.src, url: m.url || (m.links[0] || [])[0] || null, prices: MATS.items.filter(x => m.p[x.id]).map(x => ({ id: x.id, name: x.ar, unit: x.unit, price: +m.p[x.id].toFixed(2), computed: !!(m.calc && m.calc[x.id]) })) })) } };
     if (method === 'POST' && p === '/api/v1/building-materials') { const b = body || {}, r = addMaterials({ month: b.month, source: b.source, url: b.url, by: b.entity, prices: b.prices, confirm: b.confirm === true }); return r.ok ? { status: 201, json: { saved: r.n } } : bad(400, r.errors.join(' ')); }
     if (method === 'GET' && p === '/api/v1/quality') { const a = qualityAsk(), o = x => ({ records: x.n, medianRatio: x.ok ? +x.ratio.toFixed(3) : null, cod: x.ok ? +x.cod.toFixed(1) : null, prd: x.ok ? +x.prd.toFixed(3) : null }); return { status: 200, json: { basis: 'أسعار عرض لا أسعار بيع', standard: { source: 'IAAO Standard on Ratio Studies (2013)', url: IAAO.url, codResidentialMax: IAAO.cod.residential, prd: IAAO.prd }, all: o(a.all), byUnitType: a.byCls.map(x => Object.assign({ unitType: x.cls }, o(x))) } }; }
-    if (method === 'GET' && p === '/api/v1/requests') return { status: 200, json: { statuses: REQ_ST, requests: workList().map(x => ({ id: x.id, decisionId: x.decisionId, property: x.summary, status: x.status, estimate: Math.round(x.estimate), approved: x.approved, documents: x.docs && { received: x.docs[0], required: x.docs[1] }, objectionDue: x.due, attention: x.watch || null, history: x.log })) } };
-    if (method === 'GET' && p === '/api/v1/decisions') return { status: 200, json: state.decisions };
+    if (method === 'GET' && p === '/api/v1/requests') return { status: 200, json: { statuses: REQ_ST, requests: workList().map(x => ({ id: x.id, decisionId: x.decisionId, property: x.summary, status: x.status, estimate: Math.round(x.estimate), approved: x.approved, documents: x.docs && { received: x.docs[0], required: x.docs[1] }, objectionDue: x.due, attention: x.watch || null, sentAt: x.q && x.q.sent ? x.q.sent.at : null, returnedFor: x.q && x.q.back ? x.q.back.why : null, history: x.log })) } };
+    if (method === 'GET' && p === '/api/v1/decisions') return { status: 200, json: state.decisions.map(d => Object.assign({}, d, { refSnap: undefined })) };
     if (method === 'POST' && p === '/api/v1/decisions') {
       const v = valuate(body && body.property); if (!v.ok) return { status: 422, json: v };
       const approved = +(body.approved); if (!(approved > 0)) return bad(400, 'أرسل القيمة المعتمدة في الحقل approved كرقم أكبر من صفر.');
@@ -1372,7 +1392,7 @@ function createEngine(opts) {
   return {
     SNAPSHOT, TYPES, USAGE, FINISH, COMPLETION, VIEW, SOURCES, RATE, DATA, real: RL, cities: RL.cities, land: LD, landCities: LD.cities,
     districts, D, P, stats, models, state, toXY,
-    valuate, priceMap, evaluate, points, checkPoint, extraPlaces, priceSeries, addMonthly, addContracts, contractStat, rentList, rentAvg, avgRentOf, rentPlaces, rentCities, rentFactors, rentEstimate, RENTM, MATS, matMonths, readBulletin, addMaterials, buildProposal, sendProposal, updates, oldMarket, priceMonths, priceAt, ymAr, qualityOf, qualityAsk, qualityDeals, saveRequest, linkDecision, workList, pastDecisions, reqOf, reqName, setDoc, adoptDecisions, removeRequest, agreed, outcomeAr, REQ_ST, DOCS, docsFor, INSPECT, IAAO, MAP_MIN, clsOfUnit, addDecision, addObjection, resolveObjection, OBJ_REASONS, log, handle, meta, parseKnown, scoreKnown, REF_GROUPS, COND, refRows, refAt, refKey, refPlaces, refCheck, refProof, addLand, LAND_BASIS, setRef, approveRef, unapproveRef, resetRef, UNIT_CLS, reference, condRatio, badYear,
+    valuate, priceMap, evaluate, points, checkPoint, extraPlaces, priceSeries, addMonthly, addContracts, contractStat, rentList, rentAvg, avgRentOf, rentPlaces, rentCities, rentFactors, rentEstimate, RENTM, MATS, matMonths, readBulletin, addMaterials, buildProposal, sendProposal, updates, oldMarket, priceMonths, priceAt, ymAr, qualityOf, qualityAsk, qualityDeals, saveRequest, sendRequest, returnRequest, decideRequest, linkDecision, workList, pastDecisions, reqOf, reqName, setDoc, adoptDecisions, removeRequest, agreed, outcomeAr, REQ_ST, DOCS, docsFor, INSPECT, IAAO, MAP_MIN, clsOfUnit, addDecision, addObjection, resolveObjection, OBJ_REASONS, log, handle, meta, parseKnown, scoreKnown, REF_GROUPS, COND, refRows, refAt, refKey, refPlaces, refCheck, refProof, addLand, LAND_BASIS, setRef, approveRef, unapproveRef, resetRef, UNIT_CLS, reference, condRatio, badYear,
     parseListing: t => parseListing(t, districts, RL.cities, rateNow(), LD.cities), cashEq: (price, pay) => cashEq(price, pay, rateNow()), rateNow, describe
   };
 }
