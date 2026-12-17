@@ -403,3 +403,53 @@ document.getElementById("simBtn").onclick=simulate;
 if(new URLSearchParams(location.search).get("demo")==="simulate"){
   setTimeout(()=>{document.getElementById("simCard").scrollIntoView();simulate();},1200);
 }
+
+// ---- LLM description box: Arabic text -> structured params -> form
+const FIELD_ID = {city:"city",ptype:"ptype",area:"area",bed:"bed",
+  bath:"bath",finish:"finish",completion:"completion",
+  district:"district",compound:"compound",developer:"developer",
+  furnished:"furnished",seller:"seller",installment_years:"years",
+  down_payment_pct:"down",delivery:"delivery",
+  location_type:"locationType",view:"view",floor:"floor",
+  garden_area:"gardenArea",land_area:"landArea",corner:"corner",
+  distinctive:"distinctive",private_pool:"privatePool",
+  private_garden:"privateGarden",roof_terrace:"roofTerrace",
+  basement:"basement",maid_room:"maidRoom",driver_room:"driverRoom",
+  main_road:"mainRoad",orientation:"orientation",
+  balcony_count:"balconyCount",elevator:"elevator",
+  legal_status:"legalStatus",sea_row:"seaRow",
+  parking_spaces:"parking",storage:"storage"};
+async function describeFlow() {
+  const text = $("describeText").value.trim();
+  if (text.length < 3) { $("describeOut").textContent =
+    "اكتب وصف العقار الأول."; return; }
+  $("describeBtn").disabled = true;
+  $("describeOut").textContent = "جارٍ فهم الوصف…";
+  try {
+    const r = await api("/describe", {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({text, value_now:true})});
+    const p = r.parsed;
+    for (const [field, id] of Object.entries(FIELD_ID)) {
+      if (!(field in p.params) || !$(id)) continue;
+      if ($(id).type === "checkbox") $(id).checked = !!p.params[field];
+      else $(id).value = p.params[field];
+    }
+    if ($("city")) $("city").dispatchEvent(new Event("change"));
+    const understood = Object.entries(p.params)
+      .map(([k,v]) => `${k}: ${v} (${Math.round(100*(p.confidence[k]||0))}%)`)
+      .join(" • ");
+    $("describeOut").innerHTML =
+      `<p class="step">✅ فهمنا (${p.source}): ${understood}</p>` +
+      (p.questions_ar.length
+        ? `<p class="step missing">❓ عشان نضيّق النطاق: ` +
+          p.questions_ar.join(" ") + `</p>` : "") +
+      (r.explanation ? `<p class="step">🧠 ${r.explanation.text_ar}</p>` : "");
+    if (p.ready_to_value) await predict();
+    else $("describeOut").innerHTML +=
+      `<p class="step missing">⚠️ ناقص ${p.missing_required.join("، ")} — ` +
+      `كمّل الوصف أو املأ الخانات تحت.</p>`;
+  } catch (e) { $("describeOut").textContent = e.message; }
+  $("describeBtn").disabled = false;
+}
+$("describeBtn").onclick = describeFlow;
