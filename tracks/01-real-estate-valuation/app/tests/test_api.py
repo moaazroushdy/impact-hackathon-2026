@@ -210,3 +210,50 @@ def test_completeness_layer():
     assert inst["sensitivity"]
     assert meta["by_city"]["New Cairo"]["compounds"]
     assert len(variables["groups"]) == 6
+
+
+def test_describe_arabic_rules_fallback():
+    with client:
+        r = client.post("/describe", json=dict(text=(
+            "شقة 150 متر في التجمع الخامس، 3 غرف و2 حمام، دور تالت بحري، "
+            "فيو حديقة، ناصية، سوبر لوكس، جاهزة للسكن، بلكونة")))
+    assert r.status_code == 200
+    b = r.json()
+    p = b["parsed"]["params"]
+    assert p["city"] == "New Cairo" and p["area"] == 150
+    assert p["bed"] == 3 and p["bath"] == 2 and p["floor"] == 3
+    assert p["orientation"] == "Bahari" and p["view"] == "Garden"
+    assert p["corner"] is True and p["finish"] == "Fully Finished"
+    assert b["parsed"]["ready_to_value"] is True
+    assert b["valuation"]["value_egp"] > 0
+    assert b["explanation"]["text_ar"]
+
+
+def test_describe_missing_asks_questions():
+    with client:
+        r = client.post("/describe", json=dict(
+            text="شقة حلوة أوي فيو حديقة"))
+    b = r.json()
+    assert b["parsed"]["ready_to_value"] is False
+    assert set(b["parsed"]["missing_required"]) == {"city", "area"}
+    assert b["valuation"] is None
+    assert b["parsed"]["questions_ar"]
+
+
+def test_describe_installment_and_villa():
+    with client:
+        r = client.post("/describe", json=dict(text=(
+            "فيلا 500 متر في العاصمة الإدارية، 5 غرف، بول خاص، "
+            "تقسيط على 10 سنين بمقدم 10%")))
+    p = r.json()["parsed"]["params"]
+    assert p["ptype"] == "Villa" and p["private_pool"] is True
+    assert p["installment_years"] == 10 and p["down_payment_pct"] == 10
+    assert r.json()["valuation"]["payment"]["mode"] != "cash"
+
+
+def test_ai_status_llm_modes():
+    with client:
+        r = client.get("/ai-status")
+    b = r.json()
+    assert b["llm"]["mode"] in ("sandbox-llm", "local-rules-fallback")
+    assert "/describe" in b["describe_endpoint"]
