@@ -25,6 +25,8 @@ API docs (Swagger): http://127.0.0.1:8000/docs
 Browser (Arabic RTL, frontend/app.js + style.css, no build step, no CDN)
    │  fetch JSON
 FastAPI backend (backend/main.py)
+   ├─ POST /describe     Arabic description -> LLM/rules -> structured
+   │                     params -> same valuation + Arabic explanation
    ├─ POST /predict      LightGBM value + OR-Tools comparables blend,
    │                     80% interval, confidence grade, SHAP factors
    ├─ GET  /comparables  CP-SAT optimal evidence set (diversity constraints)
@@ -115,3 +117,22 @@ curl -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' \
   maintenance deposit EGP 19.5M on top.
 - Demo presets: `?demo=luxury-north-coast`, `?demo=luxury-new-capital`,
   `?demo=corner-apartment`. Tests: 13 passed.
+
+
+## Open-source LLM layer (Sandbox-ready)
+
+`POST /describe` accepts a natural Arabic property description
+("شقة 150 متر في التجمع الخامس، دور تالت بحري، فيو حديقة، ناصية…").
+The LLM only *understands* the description into the engine's structured
+parameters (validated enums/ranges, per-field confidence, Arabic
+follow-up questions for missing city/area) and writes the Arabic
+explanation; pricing stays with the ensemble + OR-Tools comparables.
+
+- Sandbox: set `QIMA_LLM_BASE_URL` + `QIMA_LLM_MODEL`
+  (e.g. `Qwen3.8-27B`, `Karnak-6B-v1.0`) and `QIMA_LLM_API_KEY` if
+  issued — environment only, never committed. Any OpenAI-compatible
+  endpoint works (including local Ollama, keyless).
+- No config: a local Egyptian-Arabic rule parser runs offline, and it
+  also cross-checks explicit numbers in LLM output.
+- Check mode at `GET /ai-status`. Full Arabic guide:
+  `AI_ACTIVATION_AR.md`. Code: `backend/llm.py`.
