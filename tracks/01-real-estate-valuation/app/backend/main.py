@@ -26,6 +26,7 @@ from .simulation import monte_carlo
 from .payment import payment_breakdown
 from .premium import (LOCATION_TYPES, VIEWS, extra_area_value,
                       premium_adjustments, segment_and_warnings)
+from .llm import describe as llm_describe, explain_ar, llm_status
 
 APP = pathlib.Path(__file__).resolve().parents[1]
 STATE = {}
@@ -152,6 +153,16 @@ class OptimizeIn(BaseModel):
     max_per_city: int = Field(default=2, ge=1, le=10)
     city: str | None = None
     ptype: str | None = None
+
+
+class DescribeIn(BaseModel):
+    """Natural Arabic description -> structured params -> valuation."""
+    text: str = Field(min_length=3, max_length=4000, examples=[
+        "شقة 150 متر في التجمع الخامس، 3 غرف و2 حمام، دور تالت بحري، "
+        "فيو حديقة، ناصية، سوبر لوكس، جاهزة للسكن"])
+    overrides: dict = Field(default_factory=dict,
+        description="Explicit fields that win over the description")
+    value_now: bool = True
 
 
 def _predict_ppm(subject):
@@ -544,16 +555,40 @@ def simulate(body: SimulateIn):
     return result
 
 
+@app.post("/describe")
+def describe_endpoint(body: DescribeIn):
+    """LLM/rules understand the Arabic description; the pricing engine
+    (ensemble + OR-Tools comparables + premium layer) does the pricing.
+    Missing required fields return Arabic follow-up questions instead
+    of a silently-defaulted valuation."""
+    parsed = llm_describe(body.text)
+    params = dict(parsed["params"])
+    from .llm import validate as _validate
+    overrides, _ = _validate(body.overrides or {})
+    params.update(overrides)
+    parsed["params"] = params
+    parsed["missing_required"] = [f for f in ("city", "area")
+                                  if f not in params]
+    parsed["ready_to_value"] = not parsed["missing_required"]
+    result = dict(parsed=parsed, valuation=None, explanation=None)
+    if body.value_now and parsed["ready_to_value"]:
+        valuation = predict(PredictIn(**params))
+        result["valuation"] = valuation
+        result["explanation"] = explain_ar(valuation, parsed)
+    return result
+
+
 @app.get("/ai-status")
 def ai_status():
-    import os
     return dict(
         local_ml_model="active (LightGBM + Optuna + OR-Tools + SHAP, no key needed)",
-        llm_explanations=("enabled" if os.environ.get("QIMA_LLM_API_KEY")
-                          else "disabled (optional)"),
-        how_to_enable="Set QIMA_LLM_API_KEY (+ optional QIMA_LLM_BASE_URL, "
-                      "QIMA_LLM_MODEL) in environment, restart server. "
-                      "See AI_ACTIVATION_AR.md. Never commit keys to GitHub.")
+        llm=llm_status(),
+        describe_endpoint="POST /describe {text: 'وصف العقار بالعربي'}",
+        how_to_enable="Sandbox: set QIMA_LLM_BASE_URL + QIMA_LLM_MODEL "
+                      "(+ QIMA_LLM_API_KEY if issued), restart server. "
+                      "Without them /describe uses the local Arabic "
+                      "parser. See AI_ACTIVATION_AR.md. "
+                      "Never commit keys to GitHub.")
 
 
 @app.get("/stats")
@@ -593,6 +628,15 @@ INDEX_SHELL = """<!DOCTYPE html>
 <section class="card"><h2>🏠 عقارك يساوي كام دلوقتي؟</h2>
 <p class="mut">املى <b>المطلوب</b> بس وهنديك السعر فوراً. كل خانة اختيارية
 تملاها بتضيّق نطاق السعر وترفع الثقة — ومكتوب جنبها تأثيرها.</p>
+<h3 class="formhead">✍️ أو اوصف عقارك بكلامك والـLLM يفهمه</h3>
+<p class="mut">اكتب زي ما بتتكلم: «شقة 150 متر في التجمع الخامس، دور تالت
+بحري، فيو حديقة، ناصية، سوبر لوكس». الذكاء الاصطناعي يحوّل الوصف
+لبيانات منظمة، والتسعير من النموذج والمقارنات — ولو ناقص معلومة
+أساسية هيسألك بدل ما يخمّن.</p>
+<textarea id="describeText" rows="3" style="width:100%"
+placeholder="مثال: فيلا 500 متر في العاصمة الإدارية، 5 غرف، بول خاص، حديقة، تشطيب كامل، تقسيط على 10 سنين بمقدم 10%"></textarea>
+<button id="describeBtn" type="button">🧠 افهم الوصف وقيّم</button>
+<div id="describeOut" class="mut" aria-live="polite"></div>
 <h3 class="formhead">١) بيانات مطلوبة <span class="req">لازم</span></h3>
 <label>المدينة <span class="req">مطلوب</span> <span class="impact">تأثير عالي</span></label><select id="city"></select>
 <label>نوع العقار <span class="req">مطلوب</span> <span class="impact">تأثير عالي</span></label><select id="ptype"></select>
